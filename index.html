@@ -106,6 +106,27 @@
     transition: all .22s; z-index: 200; max-width: 92vw; text-align: center;
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  .auth-tabs {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px;
+    background: var(--bg); padding: 4px; border-radius: 9px; border: 1px solid var(--card-border);
+  }
+  .auth-tab {
+    background: transparent; border: none; color: var(--muted); padding: 7px 10px;
+    border-radius: 6px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+  }
+  .auth-tab.active { background: rgba(56,189,248,0.2); color: var(--accent); }
+  .guide-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0 16px;
+  }
+  .guide-item {
+    background: rgba(15,23,42,0.65); border: 1px solid var(--card-border);
+    border-radius: 11px; padding: 11px 12px;
+  }
+  .guide-item b { display: block; font-size: 0.86rem; color: #fff; margin-bottom: 4px; }
+  .guide-item span { font-size: 0.78rem; color: var(--muted); line-height: 1.48; display: block; }
+  @media (max-width: 600px) {
+    .guide-grid { grid-template-columns: 1fr; gap: 8px; }
+  }
 
   /* Top Mode Switcher: Evaluate vs Learn */
   .app-mode-bar {
@@ -369,7 +390,8 @@
       <span>已学待验 <b class="b" id="statLearned">0</b></span>
       <span>不熟错词 <b class="r" id="statHard">0</b></span>
       <span>当前进度 <b id="statGroupProg">0/0</b></span>
-      <button class="sync-btn" id="btnOpenSync" onclick="openSyncModal()">👤 <span id="profileLabel">默认用户</span></button>
+      <button class="sync-btn" onclick="openGuideModal()" title="30秒一页上手指南">❓ 指南</button>
+      <button class="sync-btn" id="btnOpenSync" onclick="openSyncModal()">👤 <span id="profileLabel">登录 / 同步</span></button>
     </div>
   </header>
 
@@ -513,53 +535,95 @@
   </div>
 </div>
 
+<!-- One-Page Quick Guide Modal -->
+<div class="modal-backdrop" id="guideModal" onclick="if(event.target===this) closeGuideModal()">
+  <div class="modal-card" style="max-width:560px;">
+    <div class="modal-head">
+      <h3>📖 30 秒上手指南（一页看懂）</h3>
+      <button class="modal-close" onclick="closeGuideModal()">✕</button>
+    </div>
+    <div class="guide-grid">
+      <div class="guide-item">
+        <b>1. ⚡ 3秒快筛（Evaluate）</b>
+        <span>每词倒计时 3 秒：认识按 <kbd>Space</kbd>（亮中文 1 秒核对，想错按 <kbd>Enter</kbd> 改标不熟）；不认识放手等超时自动收进「待学池」。</span>
+      </div>
+      <div class="guide-item">
+        <b>2. 📖 无压闭环（Learn）</b>
+        <span>每攒满 <b>10 个不熟词</b> 自动进入学习：先看音义初识 → 乱序翻卡抽测全过 → 3 秒验收升级为「已熟」。</span>
+      </div>
+      <div class="guide-item">
+        <b>3. ⌨️ 全程双键零鼠标</b>
+        <span>电脑端全程只需 <kbd>Space</kbd>（认识/下一步）和 <kbd>Enter</kbd>（重听/想错打回）；手机端直接点底部大按钮即可。</span>
+      </div>
+      <div class="guide-item">
+        <b>4. 👤 注册登录自动续刷</b>
+        <span>点右上角注册独立账号（用户名 + 密码），手机与电脑自动同步进度，每次打开直接从上次位置继续。</span>
+      </div>
+    </div>
+    <div class="overlay-btns">
+      <button class="btn-start-big" onclick="closeGuideModal()">▶ 开始刷词（Space）</button>
+      <button class="btn-start-sec" onclick="closeGuideModal(); openSyncModal('register');">👤 注册 / 登录账号</button>
+    </div>
+  </div>
+</div>
+
 <!-- Account / Sync Modal -->
 <div class="modal-backdrop" id="syncModal" onclick="if(event.target===this) closeSyncModal()">
   <div class="modal-card">
     <div class="modal-head">
-      <h3>👤 用户档案与云端同步</h3>
+      <h3>👤 账号登录与云端同步</h3>
       <button class="modal-close" onclick="closeSyncModal()">✕</button>
     </div>
 
     <div class="modal-sec" id="localMigrateBox" style="display:none;border-color:rgba(34,197,94,0.5);">
       <h4>🚀 一键把当前进度迁移到线上版</h4>
-      <p>检测到你当前在本地文件打开。点击下方按钮，自动携带你已刷的所有记录直达线上网页，不用从头开始！</p>
+      <p>检测到你当前在本地文件打开。点击下方按钮，自动携带已刷记录直达线上网页，不用从头开始。</p>
       <div class="modal-row">
         <button class="modal-btn green" onclick="openOnlineWithProgress()">🚀 携带进度打开线上版</button>
       </div>
     </div>
 
     <div class="modal-sec">
-      <h4>👥 切换用户档案（互不干扰）</h4>
-      <p>同一台设备可为自己和弟弟分别建档，每次打开自动从上次位置续刷。</p>
-      <div class="modal-row">
-        <select id="selProfile" class="modal-input" onchange="switchProfile(this.value)"></select>
-        <button class="modal-btn" onclick="createNewProfile()">+ 新建档案</button>
+      <h4>☁️ 云端账号（跨设备自动保存） <span id="cloudBadge" style="font-size:0.74rem;color:var(--muted);">未登录</span></h4>
+      <div id="authLoggedInBox" style="display:none;">
+        <p id="authLoggedInDesc" style="color:#86efac;font-weight:600;"></p>
+        <div class="modal-row">
+          <button class="modal-btn green" onclick="pullAndMergeFromCloud(false)">🔄 立即同步</button>
+          <button class="modal-btn" onclick="logoutCloudAccount()">退出登录</button>
+        </div>
       </div>
-    </div>
-
-    <div class="modal-sec">
-      <h4>☁️ Google Firebase 云端自动同步 <span id="cloudBadge" style="font-size:0.74rem;color:var(--muted);">未开启</span></h4>
-      <p>输入同一个同步口令（如 <code>jarfield</code> 或 <code>didi</code>），手机/电脑自动双向合并进度，换设备永不从头开始。</p>
-      <div class="modal-row">
-        <input id="inpCloudId" class="modal-input" placeholder="输入同步口令（如 jarfield / didi）">
-        <button class="modal-btn green" onclick="connectAndSyncCloud()">☁️ 登录并同步</button>
+      <div id="authFormBox">
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tabAuthLogin" onclick="setAuthTab('login')">🔑 登录</button>
+          <button class="auth-tab" id="tabAuthReg" onclick="setAuthTab('register')">✨ 新用户注册</button>
+        </div>
+        <div class="modal-row">
+          <input id="inpCloudUser" class="modal-input" placeholder="用户名（英文/数字/中文）" autocomplete="username">
+          <input id="inpCloudPass" class="modal-input" type="password" placeholder="密码（至少4位）" autocomplete="current-password">
+        </div>
+        <div class="modal-row" style="margin-top:8px;">
+          <button class="modal-btn green" style="width:100%;padding:9px;" id="btnAuthSubmit" onclick="submitCloudAuth()">🔑 登录并同步进度</button>
+        </div>
       </div>
       <details id="firebaseCfgDetails" style="margin-top:8px;">
-        <summary style="cursor:pointer;font-size:0.76rem;color:var(--muted);">Firebase 项目配置（只需配一次）</summary>
+        <summary style="cursor:pointer;font-size:0.75rem;color:var(--muted);">管理员：配置 Google Firebase 云服务</summary>
         <div class="modal-row" style="margin-top:8px;">
           <input id="inpFbProjectId" class="modal-input" placeholder="Firebase Project ID">
           <input id="inpFbApiKey" class="modal-input" placeholder="Firebase Web API Key">
         </div>
       </details>
-      <div class="sync-status-line" id="cloudStatusText">提示：未连接云端时，当前浏览器也会自动记住进度。</div>
+      <div class="sync-status-line" id="cloudStatusText">注册登录后，换手机/电脑自动同步，永远不从头开始。</div>
     </div>
 
     <div class="modal-sec">
-      <h4>🔑 免注册进度同步码（随时跨设备导入/导出）</h4>
+      <h4>👥 本机多档案 &amp; 进度码备份</h4>
       <div class="modal-row">
+        <select id="selProfile" class="modal-input" onchange="switchProfile(this.value)"></select>
+        <button class="modal-btn" onclick="createNewProfile()">+ 新建本机档案</button>
+      </div>
+      <div class="modal-row" style="margin-top:8px;">
         <button class="modal-btn" onclick="copySyncCode()">📋 复制进度码</button>
-        <button class="modal-btn amber" onclick="copyOnlineShareLink()">🔗 复制带进度直达链接</button>
+        <button class="modal-btn amber" onclick="copyOnlineShareLink()">🔗 复制带进度链接</button>
       </div>
       <div class="modal-row" style="margin-top:8px;">
         <input id="inpImportCode" class="modal-input" placeholder="粘贴进度码（VS1:...）或迁移链接">
@@ -581,14 +645,17 @@ const CARD_LIMIT_MS = 3000;
 const BASE_STORAGE_KEY = "cet6_atomic_vocab_v1";
 const PROFILES_KEY = "cet6_vocab_profiles_v1";
 const CLOUD_CFG_KEY = "cet6_firebase_cfg_v1";
+const GUIDE_SEEN_KEY = "cet6_guide_seen_v1";
 const ONLINE_APP_URL = "https://jarfield.github.io/vocab-trainer/";
 // Configure once to enable zero-setup Google Firebase cloud sync for all visitors:
 const DEFAULT_FIREBASE_CONFIG = { projectId: "", apiKey: "" };
 
 let profilesMeta = { active: "default", list: [{ id: "default", name: "默认用户" }] };
-let cloudCfg = { projectId: "", apiKey: "", syncId: "" };
+let cloudCfg = { projectId: "", apiKey: "", syncId: "", displayName: "", passHash: "" };
 let cloudPushTimer = null;
 let syncModalOpen = false;
+let guideModalOpen = false;
+let authMode = "login";
 let toastTimer = null;
 
 let state = {
@@ -646,8 +713,24 @@ function getEffectiveFirebaseCfg() {
   return {
     projectId: (cloudCfg.projectId || DEFAULT_FIREBASE_CONFIG.projectId || "").trim(),
     apiKey: (cloudCfg.apiKey || DEFAULT_FIREBASE_CONFIG.apiKey || "").trim(),
-    syncId: (cloudCfg.syncId || "").trim()
+    syncId: (cloudCfg.syncId || "").trim(),
+    displayName: (cloudCfg.displayName || cloudCfg.syncId || "").trim(),
+    passHash: (cloudCfg.passHash || "").trim()
   };
+}
+
+function openGuideModal() {
+  if (appMode === "evaluate" && (evalPhase === "counting" || evalPhase === "known_flash" || evalPhase === "timeout_reveal")) {
+    togglePause();
+  }
+  guideModalOpen = true;
+  document.getElementById("guideModal").classList.add("open");
+}
+
+function closeGuideModal() {
+  guideModalOpen = false;
+  document.getElementById("guideModal").classList.remove("open");
+  try { localStorage.setItem(GUIDE_SEEN_KEY, "1"); } catch (e) {}
 }
 
 function showToast(msg, ms = 3200) {
@@ -673,7 +756,15 @@ function loadProfilesAndCloudMeta() {
     const rawC = localStorage.getItem(CLOUD_CFG_KEY);
     if (rawC) {
       const c = JSON.parse(rawC);
-      if (c) cloudCfg = { projectId: c.projectId || "", apiKey: c.apiKey || "", syncId: c.syncId || "" };
+      if (c) {
+        cloudCfg = {
+          projectId: c.projectId || "",
+          apiKey: c.apiKey || "",
+          syncId: c.syncId || "",
+          displayName: c.displayName || c.syncId || "",
+          passHash: c.passHash || ""
+        };
+      }
     }
   } catch (e) {}
   refreshProfileUI();
@@ -691,7 +782,7 @@ function refreshProfileUI() {
   const activeObj = profilesMeta.list.find(x => x.id === profilesMeta.active) || profilesMeta.list[0];
   const cfg = getEffectiveFirebaseCfg();
   const cloudReady = !!(cfg.projectId && cfg.apiKey && cfg.syncId);
-  const label = cloudReady ? `${activeObj.name} · ☁️` : activeObj.name;
+  const label = cloudReady ? `${cfg.displayName} · ☁️` : (profilesMeta.active === "default" ? "登录 / 同步" : activeObj.name);
   const lblEl = document.getElementById("profileLabel");
   if (lblEl) lblEl.textContent = label;
   const btn = document.getElementById("btnOpenSync");
@@ -710,8 +801,17 @@ function refreshProfileUI() {
   }
   const badge = document.getElementById("cloudBadge");
   if (badge) {
-    badge.textContent = cloudReady ? `已开启 (${cfg.syncId})` : "未开启";
+    badge.textContent = cloudReady ? `已登录 (${cfg.displayName})` : "未登录";
     badge.style.color = cloudReady ? "#86efac" : "var(--muted)";
+  }
+  const loggedInBox = document.getElementById("authLoggedInBox");
+  const authFormBox = document.getElementById("authFormBox");
+  if (loggedInBox && authFormBox) {
+    loggedInBox.style.display = cloudReady ? "block" : "none";
+    authFormBox.style.display = cloudReady ? "none" : "block";
+    if (cloudReady) {
+      document.getElementById("authLoggedInDesc").textContent = `当前已登录：${cfg.displayName}（每刷一词自动云端保存）`;
+    }
   }
 }
 
@@ -820,18 +920,30 @@ function checkUrlImportOnLoad() {
   return false;
 }
 
-function openSyncModal() {
+function setAuthTab(mode) {
+  authMode = mode === "register" ? "register" : "login";
+  document.getElementById("tabAuthLogin").classList.toggle("active", authMode === "login");
+  document.getElementById("tabAuthReg").classList.toggle("active", authMode === "register");
+  document.getElementById("btnAuthSubmit").textContent = authMode === "register" ? "✨ 立即注册并开启云同步" : "🔑 登录并同步进度";
+}
+
+function openSyncModal(initialTab) {
   if (appMode === "evaluate" && (evalPhase === "counting" || evalPhase === "known_flash" || evalPhase === "timeout_reveal")) {
     togglePause();
   }
   syncModalOpen = true;
+  if (initialTab) setAuthTab(initialTab);
   const isFile = window.location.protocol === "file:";
   document.getElementById("localMigrateBox").style.display = isFile ? "block" : "none";
   const cfg = getEffectiveFirebaseCfg();
-  document.getElementById("inpCloudId").value = cfg.syncId;
+  document.getElementById("inpCloudUser").value = cfg.displayName || "";
+  document.getElementById("inpCloudPass").value = "";
   document.getElementById("inpFbProjectId").value = cloudCfg.projectId || DEFAULT_FIREBASE_CONFIG.projectId || "";
   document.getElementById("inpFbApiKey").value = cloudCfg.apiKey || DEFAULT_FIREBASE_CONFIG.apiKey || "";
-  document.getElementById("firebaseCfgDetails").open = !(DEFAULT_FIREBASE_CONFIG.projectId && DEFAULT_FIREBASE_CONFIG.apiKey) && !cloudCfg.projectId;
+  const hasBuiltIn = !!(DEFAULT_FIREBASE_CONFIG.projectId && DEFAULT_FIREBASE_CONFIG.apiKey);
+  const fbDetails = document.getElementById("firebaseCfgDetails");
+  fbDetails.style.display = hasBuiltIn ? "none" : "block";
+  fbDetails.open = false;
   refreshProfileUI();
   document.getElementById("syncModal").classList.add("open");
 }
@@ -937,26 +1049,49 @@ function setCloudStatus(msg, cls = "") {
   el.className = "sync-status-line" + (cls ? " " + cls : "");
 }
 
+async function hashPassword(user, pass) {
+  const input = `vs_v1:${user.trim().toLowerCase()}:${pass}`;
+  if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+    try {
+      const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(input));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    } catch (e) {}
+  }
+  // Fallback deterministic hash for non-HTTPS file:// contexts
+  let h1 = 0xdeadbeef ^ input.length, h2 = 0x41c6ce57 ^ input.length;
+  for (let i = 0; i < input.length; i++) {
+    const ch = input.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+}
+
 async function pushStateToCloud(silent) {
   const cfg = getEffectiveFirebaseCfg();
   if (!cfg.projectId || !cfg.apiKey || !cfg.syncId) return false;
   try {
     const payloadStr = JSON.stringify(buildCompactPayload());
+    const fields = {
+      payload: { stringValue: payloadStr },
+      displayName: { stringValue: cfg.displayName || cfg.syncId },
+      updatedAt: { integerValue: String(Date.now()) }
+    };
+    if (cfg.passHash) {
+      fields.passHash = { stringValue: cfg.passHash };
+    }
     const resp = await fetch(getFirestoreDocUrl(cfg), {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        fields: {
-          payload: { stringValue: payloadStr },
-          updatedAt: { integerValue: String(Date.now()) }
-        }
-      })
+      body: JSON.stringify({ fields })
     });
     if (!resp.ok) throw new Error("HTTP " + resp.status);
-    if (!silent) setCloudStatus(`☁️ 已同步至 Google Firebase（${new Date().toLocaleTimeString()}）`, "ok");
+    if (!silent) setCloudStatus(`☁️ 已同步至云端（${new Date().toLocaleTimeString()}）`, "ok");
     return true;
   } catch (e) {
-    if (!silent) setCloudStatus(`云端同步失败（${e.message}），当前仍已安全保存到本地。`, "err");
+    if (!silent) setCloudStatus(`云端同步失败（${e.message}），当前进度已安全保存在本机。`, "err");
     return false;
   }
 }
@@ -967,13 +1102,17 @@ async function pullAndMergeFromCloud(silent) {
   try {
     const resp = await fetch(getFirestoreDocUrl(cfg));
     if (resp.status === 404) {
-      // First time for this syncId -> upload local state
       const ok = await pushStateToCloud(silent);
-      if (ok && !silent) showToast(`☁️ 已创建云端档案「${cfg.syncId}」并上传当前进度`);
+      if (ok && !silent) showToast(`☁️ 已同步云端账号「${cfg.displayName}」`);
       return ok;
     }
     if (!resp.ok) throw new Error("HTTP " + resp.status);
     const doc = await resp.json();
+    const remoteHash = doc && doc.fields && doc.fields.passHash && doc.fields.passHash.stringValue;
+    if (remoteHash && cfg.passHash && remoteHash !== cfg.passHash) {
+      if (!silent) setCloudStatus("❌ 登录凭证已失效，请重新登录。", "err");
+      return false;
+    }
     const rawStr = doc && doc.fields && doc.fields.payload && doc.fields.payload.stringValue;
     if (rawStr) {
       const remoteObj = JSON.parse(rawStr);
@@ -988,10 +1127,10 @@ async function pullAndMergeFromCloud(silent) {
       }
     }
     await pushStateToCloud(silent);
-    if (!silent) showToast(`☁️ 已与云端「${cfg.syncId}」双向同步完成`);
+    if (!silent) showToast(`☁️ 已与云端「${cfg.displayName}」双向同步完成`);
     return true;
   } catch (e) {
-    if (!silent) setCloudStatus(`连接 Firebase 失败（${e.message}），请检查项目配置或网络。`, "err");
+    if (!silent) setCloudStatus(`连接云端失败（${e.message}），请检查网络或稍后再试。`, "err");
     return false;
   }
 }
@@ -1006,24 +1145,84 @@ function scheduleCloudPush() {
   }, 1500);
 }
 
-async function connectAndSyncCloud() {
-  const syncId = document.getElementById("inpCloudId").value.trim();
+async function submitCloudAuth() {
+  const username = document.getElementById("inpCloudUser").value.trim();
+  const password = document.getElementById("inpCloudPass").value;
   const projectId = document.getElementById("inpFbProjectId").value.trim();
   const apiKey = document.getElementById("inpFbApiKey").value.trim();
-  if (!syncId) { setCloudStatus("请先输入同步口令（如 jarfield 或 didi）", "err"); return; }
-  cloudCfg.syncId = syncId;
-  if (projectId) cloudCfg.projectId = projectId;
-  if (apiKey) cloudCfg.apiKey = apiKey;
-  saveCloudMeta();
-  refreshProfileUI();
-  const eff = getEffectiveFirebaseCfg();
-  if (!eff.projectId || !eff.apiKey) {
-    setCloudStatus("请展开上方「Firebase 项目配置」，填入 Project ID 与 Web API Key 即可激活云同步。", "err");
+  if (username.length < 2) { setCloudStatus("用户名至少需要 2 个字符", "err"); return; }
+  if (password.length < 4) { setCloudStatus("密码至少需要 4 位", "err"); return; }
+
+  const effProjectId = projectId || cloudCfg.projectId || DEFAULT_FIREBASE_CONFIG.projectId || "";
+  const effApiKey = apiKey || cloudCfg.apiKey || DEFAULT_FIREBASE_CONFIG.apiKey || "";
+  if (!effProjectId || !effApiKey) {
+    setCloudStatus("云端服务尚未完成初始化配置：请由站长在下方填入 Firebase Project ID 与 API Key。", "err");
+    document.getElementById("firebaseCfgDetails").style.display = "block";
     document.getElementById("firebaseCfgDetails").open = true;
     return;
   }
-  setCloudStatus("正在连接 Google Firebase 双向合并进度…");
-  await pullAndMergeFromCloud(false);
+
+  const pHash = await hashPassword(username, password);
+  const testCfg = { projectId: effProjectId, apiKey: effApiKey, syncId: username, displayName: username, passHash: pHash };
+  setCloudStatus(authMode === "register" ? "正在注册账号…" : "正在验证登录…");
+
+  try {
+    const resp = await fetch(getFirestoreDocUrl(testCfg));
+    if (authMode === "register") {
+      if (resp.ok) {
+        setCloudStatus("❌ 该用户名已被注册，请换一个或切换到「登录」。", "err");
+        return;
+      }
+      if (resp.status !== 404) throw new Error("HTTP " + resp.status);
+      cloudCfg = { projectId: projectId || cloudCfg.projectId, apiKey: apiKey || cloudCfg.apiKey, syncId: username, displayName: username, passHash: pHash };
+      saveCloudMeta();
+      const ok = await pushStateToCloud(false);
+      if (ok) {
+        refreshProfileUI();
+        showToast(`🎉 注册成功！欢迎你，${username}，进度将自动云端保存`);
+        closeSyncModal();
+      }
+    } else {
+      if (resp.status === 404) {
+        setCloudStatus("❌ 账号不存在，请先点击上方「新用户注册」。", "err");
+        return;
+      }
+      if (!resp.ok) throw new Error("HTTP " + resp.status);
+      const doc = await resp.json();
+      const remoteHash = doc && doc.fields && doc.fields.passHash && doc.fields.passHash.stringValue;
+      if (remoteHash && remoteHash !== pHash) {
+        setCloudStatus("❌ 密码不正确，请重试。", "err");
+        return;
+      }
+      cloudCfg = { projectId: projectId || cloudCfg.projectId, apiKey: apiKey || cloudCfg.apiKey, syncId: username, displayName: username, passHash: pHash };
+      saveCloudMeta();
+      const rawStr = doc && doc.fields && doc.fields.payload && doc.fields.payload.stringValue;
+      if (rawStr) {
+        mergeCompactPayload(JSON.parse(rawStr));
+        saveState(true);
+      }
+      await pushStateToCloud(true);
+      savedEvalSnapshot = null;
+      appMode = "evaluate";
+      updateModeChrome();
+      loadEvalGroup(state.groupIdx);
+      refreshProfileUI();
+      showToast(`✅ 欢迎回来，${username}！已同步云端进度`);
+      closeSyncModal();
+    }
+  } catch (e) {
+    setCloudStatus(`无法连接云端（${e.message}），请确认网络可访问 Google 服务。`, "err");
+  }
+}
+
+function logoutCloudAccount() {
+  cloudCfg.syncId = "";
+  cloudCfg.displayName = "";
+  cloudCfg.passHash = "";
+  saveCloudMeta();
+  refreshProfileUI();
+  setCloudStatus("已退出云端账号（本机进度仍保留）。");
+  showToast("已退出登录");
 }
 
 function getPool(mode) {
@@ -2111,6 +2310,13 @@ document.getElementById("chkShowZh").addEventListener("change", () => {
 });
 
 document.addEventListener("keydown", (e) => {
+  if (guideModalOpen) {
+    if (e.code === "Escape" || e.code === "Space") {
+      e.preventDefault();
+      closeGuideModal();
+    }
+    return;
+  }
   if (syncModalOpen) {
     if (e.code === "Escape") closeSyncModal();
     return;
@@ -2135,7 +2341,7 @@ document.addEventListener("keydown", (e) => {
 // Init
 loadProfilesAndCloudMeta();
 loadState();
-checkUrlImportOnLoad();
+const didImportUrl = checkUrlImportOnLoad();
 document.querySelectorAll(".mode-btn").forEach(b => {
   b.classList.toggle("active", b.dataset.mode === state.mode);
 });
@@ -2143,6 +2349,10 @@ updateModeChrome();
 loadEvalGroup(state.groupIdx);
 if (getEffectiveFirebaseCfg().projectId && getEffectiveFirebaseCfg().apiKey && getEffectiveFirebaseCfg().syncId) {
   pullAndMergeFromCloud(true);
+}
+const hasAnyProgress = Object.keys(state.known).length + Object.keys(state.hard).length + Object.keys(state.learned).length > 0;
+if (!didImportUrl && !hasAnyProgress && !localStorage.getItem(GUIDE_SEEN_KEY)) {
+  openGuideModal();
 }
 </script>
 </body>
