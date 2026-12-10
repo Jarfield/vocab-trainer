@@ -414,6 +414,7 @@
     <button class="mode-btn" data-mode="all" onclick="setDeckMode('all')">📚 全词书 (<span id="cntAll">0</span>)</button>
     <button class="mode-btn" data-mode="traps" onclick="setDeckMode('traps')">⚠️ 熟词僻义陷阱 (<span id="cntTraps">0</span>)</button>
     <button class="mode-btn" data-mode="multi" onclick="setDeckMode('multi')">🎯 多义词 (<span id="cntMulti">0</span>)</button>
+    <button class="mode-btn" data-mode="learned" onclick="setDeckMode('learned')">📘 已学待验 (<span id="cntLearned">0</span>)</button>
     <button class="mode-btn" data-mode="hard" onclick="setDeckMode('hard')">❌ 不熟错词本 (<span id="cntHard">0</span>)</button>
   </div>
 
@@ -873,7 +874,7 @@ function mergeCompactPayload(obj) {
   state.learned = learned;
   state.hard = hard;
   state.learnPool = Array.from(poolSet);
-  if (obj.m && ["tier1", "all", "traps", "multi", "hard"].includes(obj.m)) {
+  if (obj.m && ["tier1", "all", "traps", "multi", "learned", "hard"].includes(obj.m)) {
     if (obj.m === state.mode) {
       state.groupIdx = Math.max(state.groupIdx, Number(obj.g) || 0);
     } else if (Object.keys(known).length + Object.keys(hard).length > 0 && (obj.t || 0) >= (state.updatedAt || 0)) {
@@ -1232,6 +1233,7 @@ function getPool(mode) {
   if (mode === "tier1") return ALL_CARDS.filter(c => c.tier === 1);
   if (mode === "traps") return ALL_CARDS.filter(c => c.trap === 1);
   if (mode === "multi") return ALL_CARDS.filter(c => c.st > 1);
+  if (mode === "learned") return ALL_CARDS.filter(c => state.learned[c.id]);
   if (mode === "hard")  return ALL_CARDS.filter(c => state.hard[c.id]);
   return ALL_CARDS;
 }
@@ -1251,6 +1253,7 @@ function updateCounts() {
   document.getElementById("cntAll").textContent = ALL_CARDS.length;
   document.getElementById("cntTraps").textContent = ALL_CARDS.filter(c => c.trap === 1).length;
   document.getElementById("cntMulti").textContent = ALL_CARDS.filter(c => c.st > 1).length;
+  document.getElementById("cntLearned").textContent = Object.keys(state.learned).length;
   document.getElementById("cntHard").textContent = Object.keys(state.hard).length;
 
   document.getElementById("statKnown").textContent = Object.keys(state.known).length;
@@ -1284,9 +1287,12 @@ function rebuildGroupSelector() {
     const end = Math.min((i + 1) * GROUP_SIZE, pool.length);
     const slice = pool.slice(i * GROUP_SIZE, (i + 1) * GROUP_SIZE);
     const doneCnt = slice.filter(c => state.known[c.id]).length;
+    const learnedCnt = slice.filter(c => state.learned[c.id]).length;
     const opt = document.createElement("option");
     opt.value = i;
-    opt.textContent = `第 ${i + 1} 组 (${start}-${end}) · 已熟 ${doneCnt}/${slice.length}`;
+    opt.textContent = learnedCnt > 0
+      ? `第 ${i + 1} 组 (${start}-${end}) · 已熟 ${doneCnt}/${slice.length} (待验 ${learnedCnt})`
+      : `第 ${i + 1} 组 (${start}-${end}) · 已熟 ${doneCnt}/${slice.length}`;
     if (i === state.groupIdx) opt.selected = true;
     sel.appendChild(opt);
   }
@@ -1399,7 +1405,7 @@ function loadEvalGroup(groupIdx) {
   const start = state.groupIdx * GROUP_SIZE;
   activeList = pool.slice(start, start + GROUP_SIZE);
   let listToUse;
-  if (state.mode === "hard") {
+  if (state.mode === "hard" || state.mode === "learned") {
     listToUse = activeList;
   } else {
     const unseen = activeList.filter(c => !state.known[c.id] && !state.hard[c.id] && !state.learned[c.id]);
@@ -1602,18 +1608,33 @@ function renderEvalUI() {
       }
       document.getElementById("doneActions").innerHTML = acts;
     } else {
+      const knownInGroup = activeList.filter(c => state.known[c.id]).length;
       const hardInGroup = activeList.filter(c => state.hard[c.id]).length;
+      const learnedInGroupCards = activeList.filter(c => state.learned[c.id]);
+      const learnedInGroup = learnedInGroupCards.length;
       const hasPendingHard = state.learnPool.length > 0 || Object.keys(state.hard).length > 0;
       document.getElementById("doneTitle").textContent = "🎉 本组卡片已快筛完毕！";
       document.getElementById("doneSummary").textContent =
         queue.length === 0
-          ? "当前模式下没有待筛卡片（错词本已清空或该组为空）。"
-          : `本组共 ${activeList.length} 张单义卡，当前仍标记「不熟」的有 ${hardInGroup} 张，待学池累计 ${state.learnPool.length} 词。`;
+          ? "当前模式下没有待筛卡片（已清空或该组为空）。"
+          : `本组共 ${activeList.length} 张单义卡：已熟 ${knownInGroup} 张 · 已学待验 ${learnedInGroup} 张 · 仍不熟 ${hardInGroup} 张。`;
       let acts = "";
       if (hasPendingHard) {
         doneSpaceAction = () => startLearnFromPool();
-        doneEnterAction = () => nextGroup();
+        doneEnterAction = learnedInGroup > 0
+          ? () => startVerifyBatch(learnedInGroupCards)
+          : () => nextGroup();
         acts += `<button class="btn-purple" onclick="doneSpaceAction()">📖 进入 Learn 模式学不熟词 <kbd>Space</kbd></button>`;
+        if (learnedInGroup > 0) {
+          acts += `<button class="btn-amber" onclick="doneEnterAction()">⚡ 3秒验收本组 ${learnedInGroup} 个已学词 <kbd>Enter</kbd></button>`;
+          acts += `<button class="btn-primary" onclick="nextGroup()">继续下一组 →</button>`;
+        } else {
+          acts += `<button class="btn-primary" onclick="doneEnterAction()">继续下一组 → <kbd>Enter</kbd></button>`;
+        }
+      } else if (learnedInGroup > 0) {
+        doneSpaceAction = () => startVerifyBatch(learnedInGroupCards);
+        doneEnterAction = () => nextGroup();
+        acts += `<button class="btn-amber" onclick="doneSpaceAction()">⚡ 3秒验收本组 ${learnedInGroup} 个已学词（升级已熟） <kbd>Space</kbd></button>`;
         acts += `<button class="btn-primary" onclick="doneEnterAction()">继续下一组 → <kbd>Enter</kbd></button>`;
       } else {
         doneSpaceAction = () => nextGroup();
@@ -1778,8 +1799,8 @@ function onCardTimeout() {
   state.hard[c.id] = true;
   delete state.known[c.id];
   delete state.learned[c.id];
+  addToLearnPool(c.id);
   if (!isVerifyRun) {
-    addToLearnPool(c.id);
     // Only requeue in Evaluate if auto-Learn micro-batch is disabled
     if (state.batchSize === 0) {
       const insertAt = Math.min(qPos + 12, queue.length);
@@ -1887,7 +1908,7 @@ function startLearnFromCurrentDeck() {
   if (candidates.length === 0) candidates = slice.filter(c => !state.known[c.id]);
   if (candidates.length === 0) candidates = slice;
   const picked = candidates.slice(0, limit);
-  const labelMap = { tier1: "高频核心", all: "全词书", traps: "熟词僻义陷阱", multi: "多义词", hard: "不熟错词本" };
+  const labelMap = { tier1: "高频核心", all: "全词书", traps: "熟词僻义陷阱", multi: "多义词", learned: "已学待验", hard: "不熟错词本" };
   startLearnFromCards(picked, `${labelMap[state.mode] || "词书"} 第${state.groupIdx + 1}组`);
 }
 
