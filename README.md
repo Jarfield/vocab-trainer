@@ -1,7 +1,15 @@
-﻿# Word Sprint · 原子刷词器
+﻿# 原子刷词器 · Word Sprint（小学 · 初中 · 高中 · 四级 · 六级）
 
 在线访问：https://jarfield.github.io/vocab-trainer/
 
-- **Evaluate 3秒快筛**：3.0秒倒计时识别，按 \Space\ 标熟并即时展示中文核对，想错按 \Enter\ 改标不熟，超时自动入待学池。
-- **Learn 无压学习闭环**：先初识（发音 + 单义中文），再乱序抽测通关，最后 3 秒突击验收。
-- **双键零鼠标操作**：全程仅用 \Space\ 与 \Enter\ 完成切换与过关，支持电脑与手机访问。
+### 五大词库直达链接
+- **🎒 小学英语（浙江/人教 PEP 3–6 年级 + 2024 新课标）**：https://jarfield.github.io/vocab-trainer/?book=primary
+- **📗 初中英语（人教 7–9 年级 + 中考核心）**：https://jarfield.github.io/vocab-trainer/?book=middle
+- **📙 高中英语（新课标高考 3500）**：https://jarfield.github.io/vocab-trainer/?book=high
+- **📕 大学四级（CET-4）**：https://jarfield.github.io/vocab-trainer/?book=cet4
+- **⚡ 大学六级（CET-6）**：https://jarfield.github.io/vocab-trainer/?book=cet6
+
+### 核心特性
+- **五本词库按需加载**：单本进度独立隔离，切词书不串数据；
+- **Evaluate 3 秒快筛 + Learn 无压闭环**：攒满 10 个不熟词自动切入学习，学完 3 秒验收；
+- **云端注册登录同步**：Google Firebase 跨设备自动双向同步，电脑与手机无缝续刷。
