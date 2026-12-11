@@ -440,11 +440,32 @@
     state.rafId = requestAnimationFrame(loopTick);
   }
 
+  function exportCache() {
+    if (!state.peaks.length || !state.duration) return null;
+    return {
+      duration: Number(state.duration.toFixed(2)),
+      peaks: state.peaks.map(p => Number(p.toFixed(3))),
+      sentences: state.sentences
+    };
+  }
+
+  function restoreCache(obj) {
+    if (!obj || !Array.isArray(obj.peaks) || !obj.peaks.length || !obj.duration) return false;
+    state.peaks = obj.peaks;
+    state.duration = Number(obj.duration);
+    state.sentences = Array.isArray(obj.sentences) ? obj.sentences : [];
+    state.decoding = false;
+    state.error = "";
+    return true;
+  }
+
   global.ExamWaveform = {
     state,
     reset,
     decodeFile,
     decodeUrl,
+    exportCache,
+    restoreCache,
     findSentenceIndex,
     jumpSentence,
     toggleSentenceLoop,

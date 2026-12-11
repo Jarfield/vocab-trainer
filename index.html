@@ -3040,6 +3040,9 @@ async function switchBook(bookId, opts = {}) {
   if (!didImportUrl && !hasAnyProgress && !localStorage.getItem(GUIDE_SEEN_KEY)) {
     openGuideModal();
   }
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
 })();
 </script>
 </body>

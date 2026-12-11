@@ -267,14 +267,31 @@
     try { localStorage.setItem(CUSTOM_PAPERS_KEY, JSON.stringify(customPapers)); } catch (e) {}
   }
 
+  const PAPER_CACHE_PREFIX = "cet6_paper_cache_v2_";
+  const WAVE_CACHE_PREFIX = "cet6_wave_cache_v1_";
+
   function loadPaperScript(paperId) {
     return new Promise((resolve, reject) => {
       if (global.__CET6_EXAMS__[paperId]) return resolve(normalizePaperDirections(global.__CET6_EXAMS__[paperId]));
+      // Instant 0ms load from localStorage cache on repeat visits
+      try {
+        const cached = localStorage.getItem(PAPER_CACHE_PREFIX + paperId);
+        if (cached) {
+          const parsed = normalizePaperDirections(JSON.parse(cached));
+          if (parsed && parsed.id === paperId) {
+            global.__CET6_EXAMS__[paperId] = parsed;
+            return resolve(parsed);
+          }
+        }
+      } catch (e) {}
       const s = document.createElement("script");
       s.src = `exams/${paperId}.js`;
       s.onload = () => {
-        if (global.__CET6_EXAMS__[paperId]) resolve(normalizePaperDirections(global.__CET6_EXAMS__[paperId]));
-        else reject(new Error("题库加载失败"));
+        if (global.__CET6_EXAMS__[paperId]) {
+          const normalized = normalizePaperDirections(global.__CET6_EXAMS__[paperId]);
+          try { localStorage.setItem(PAPER_CACHE_PREFIX + paperId, JSON.stringify(normalized)); } catch (e) {}
+          resolve(normalized);
+        } else reject(new Error("题库加载失败"));
       };
       s.onerror = () => reject(new Error(`无法加载 exams/${paperId}.js`));
       document.head.appendChild(s);
@@ -1271,15 +1288,42 @@
       lastAudioTime = nowT;
     });
 
-    // Auto-decode bundled MP3 waveform in background without interrupting playback
-    if (audioSrcUrl && audioDecodedUrl !== audioSrcUrl && global.ExamWaveform && global.ExamWaveform.decodeUrl) {
+    // Auto-decode bundled MP3 waveform in background without blocking tab render
+    // Restore cached waveform peaks/sentences in 0ms if previously decoded!
+    if (audioSrcUrl && audioDecodedUrl !== audioSrcUrl && global.ExamWaveform) {
       audioDecodedUrl = audioSrcUrl;
-      global.ExamWaveform.decodeUrl(audioSrcUrl, () => {
+      const wCacheKey = WAVE_CACHE_PREFIX + currentPaperId;
+      let restored = false;
+      if (!audioObjectUrl && global.ExamWaveform.restoreCache) {
+        try {
+          const raw = localStorage.getItem(wCacheKey);
+          if (raw) restored = global.ExamWaveform.restoreCache(JSON.parse(raw));
+        } catch (e) {}
+      }
+      if (restored) {
         const st = document.getElementById("waveStatusText");
         if (st && global.ExamWaveform.state.sentences.length) {
-          st.textContent = `🎧 已自动导入音频与波形（智能断句 ${global.ExamWaveform.state.sentences.length} 句）`;
+          st.textContent = `🎧 音频与波形已就绪（智能断句 ${global.ExamWaveform.state.sentences.length} 句）`;
         }
-      });
+      } else if (global.ExamWaveform.decodeUrl) {
+        const urlToDecode = audioSrcUrl;
+        const pid = currentPaperId;
+        setTimeout(() => {
+          if (audioDecodedUrl !== urlToDecode || currentPaperId !== pid) return;
+          global.ExamWaveform.decodeUrl(urlToDecode, () => {
+            if (!audioObjectUrl && global.ExamWaveform.exportCache) {
+              const snap = global.ExamWaveform.exportCache();
+              if (snap) {
+                try { localStorage.setItem(WAVE_CACHE_PREFIX + pid, JSON.stringify(snap)); } catch (e) {}
+              }
+            }
+            const st = document.getElementById("waveStatusText");
+            if (st && global.ExamWaveform.state.sentences.length) {
+              st.textContent = `🎧 已自动导入音频与波形（智能断句 ${global.ExamWaveform.state.sentences.length} 句）`;
+            }
+          });
+        }, 250);
+      }
     }
 
     if (canvas && global.ExamWaveform) {
@@ -2896,10 +2940,12 @@
     }
     loadAttempts();
     loadCloudCfg();
-    loadCloudAiConfig();
     await onSwitchPaper(currentPaperId);
     if (getEffectiveCfg().syncId) pullCloudAttempts(true);
-    ensureCet6Index().then(() => { if (currentTab === "report") renderMainPreserveScroll(); });
+    // Only lazy-load 424KB CET-6 vocab book when user actually has marked words on report view
+    if (currentTab === "report" && session.vocab && session.vocab.length > 0) {
+      ensureCet6Index().then(() => { if (currentTab === "report") renderMainPreserveScroll(); });
+    }
   }
 
   if (!global.__DISABLE_EXAM_AUTOBOOT__) init();
