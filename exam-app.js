@@ -49,11 +49,12 @@
   let customPapers = [];
   let currentPaperId = BUILTIN_PAPERS[0].id;
   let currentPaper = null;
-  let currentTab = "writing";
+  let workspaceMode = "exam"; // "exam" | "review"
+  let currentTab = "writing"; // exam section id
   let activeBlankNum = 26;
   let focusedQNum = null;
   let reviewFilter = "all";
-  let reportSubTab = "overview"; // overview | writing | translation | readingC | readingB | readingA
+  let reportSubTab = "overview"; // overview | writing | translation | readingC | readingB | readingA | growth
   let reviewOnlyFocus = true;
   let aiLoadingKey = "";
   let aiErrorByMod = {};
@@ -163,7 +164,7 @@
     try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
     const btn = document.getElementById("btnTheme");
     if (btn) btn.textContent = t === "dark" ? "☀️ 日间" : "🌙 夜间";
-    if (currentTab === "growth") renderMainPreserveScroll();
+    if (workspaceMode === "review" && reportSubTab === "growth") renderMainPreserveScroll();
   }
 
   function toggleTheme() {
@@ -1378,6 +1379,7 @@
   }
 
   function jumpToHotspot(startSec, endSec) {
+    workspaceMode = "exam";
     currentTab = "listening";
     renderSectionNav();
     renderMain();
@@ -1392,14 +1394,12 @@
   // --- Submit & Persist ---
   function submitExam() {
     if (session.submitted) {
-      currentTab = "report";
-      renderSectionNav();
-      renderMain();
+      setWorkspaceMode("review");
       return;
     }
     const answered = Object.keys(session.answers).length;
     if (answered < 55) {
-      if (!confirm(`当前客观题已作答 ${answered}/55 题，确定立刻交卷并生成诊断报告吗？`)) return;
+      if (!confirm(`当前客观题已作答 ${answered}/55 题，确定立刻交卷批改吗？`)) return;
     }
     if (focusedQNum) touchQuestion(focusedQNum);
     flushVisibleParagraphs();
@@ -1409,12 +1409,26 @@
     saveDraft();
     persistCurrentIntoAttempts();
     pushCloudAttempts(true);
-    ensureCet6Index().then(() => { if (currentTab === "report") renderMainPreserveScroll(); });
-    currentTab = "report";
+    if (session.vocab && session.vocab.length > 0) {
+      ensureCet6Index().then(() => { if (workspaceMode === "review") renderMainPreserveScroll(); });
+    }
+    // Stay on graded exam paper in exam mode; show modal asking whether to jump to Review Mode
+    workspaceMode = "exam";
     updateTimerUI();
     renderSectionNav();
-    renderMain();
-    showToast("🏁 已交卷！现已解锁复盘诊断与生词双向同步");
+    renderMainPreserveScroll();
+
+    const a = global.ExamAnalytics.analyzeSession(session, currentPaper);
+    const sumEl = document.getElementById("submitDoneSummary");
+    if (sumEl) {
+      sumEl.innerHTML =
+        `当前卷面已批改完成（红绿标注已直接显示在原题上）：<br>` +
+        `• 预估总分：<b style="color:var(--accent);font-size:1.05rem;">${a.total710}</b> / 710（用时 ${fmtSec(session.elapsedSec)}）<br>` +
+        `• 客观对题：<b>${a.totalRight}/55</b>（听力 ${a.secStats.listening.right}/25 · 阅读 ${a.secStats.readingA.right + a.secStats.readingB.right + a.secStats.readingC.right}/30）<br>` +
+        `• 是否现在切换到<b>复盘模式</b>，查看过程诊断与 AI 精批报告？`;
+    }
+    const modal = document.getElementById("submitDoneModal");
+    if (modal) modal.classList.add("open");
   }
 
   function persistCurrentIntoAttempts() {
@@ -1438,47 +1452,112 @@
     saveAttempts();
   }
 
-  // --- Rendering ---
-  function renderSectionNav() {
-    const nav = document.getElementById("sectionNav");
-    const countDone = (from, to) => {
-      let c = 0;
-      for (let n = from; n <= to; n++) if (session.answers[String(n)]) c++;
-      return c;
-    };
-    const badgeFor = (id) => {
-      if (id === "writing") return `${countEnglishWords(session.writingText)}词`;
-      if (id === "listening") return `${countDone(1, 25)}/25`;
-      if (id === "readingA") return `${countDone(26, 35)}/10`;
-      if (id === "readingB") return `${countDone(36, 45)}/10`;
-      if (id === "readingC") return `${countDone(46, 55)}/10`;
-      if (id === "translation") return `${countEnglishWords(session.translationText)}词`;
-      return "";
-    };
-    let html = SECTIONS.map(s => `
-      <button class="sec-tab ${currentTab === s.id ? "active" : ""}" onclick="switchTab('${s.id}')">
-        <span>${s.label}</span>
-        <span class="sub-badge">${badgeFor(s.id)} · ${fmtSec(session.sectionSec[s.id] || 0)}</span>
-      </button>
-    `).join("");
-    if (session.submitted) {
-      html += `<button class="sec-tab report-tab ${currentTab === "report" ? "active" : ""}" onclick="switchTab('report')">📊 本卷诊断</button>`;
+  // --- Workspace Mode & Navigation (Strict 1-Row Separation: Exam vs Review) ---
+  function updateModeSwitchUI() {
+    const msExam = document.getElementById("msExam");
+    const msRev = document.getElementById("msReview");
+    if (msExam) msExam.classList.toggle("active", workspaceMode === "exam");
+    if (msRev) {
+      msRev.classList.toggle("active", workspaceMode === "review");
+      msRev.classList.toggle("review-on", workspaceMode === "review");
     }
-    html += `<button class="sec-tab growth-tab ${currentTab === "growth" ? "active" : ""}" onclick="switchTab('growth')">📈 跨卷成长 (${attempts.filter(a => a.submitted).length})</button>`;
-    nav.innerHTML = html;
-
     const btnSub = document.getElementById("btnSubmitExam");
-    if (btnSub) btnSub.textContent = session.submitted ? "📊 本卷诊断" : "✅ 交卷诊断";
-    // Show Vocab top button ONLY in review mode (after submission)
+    if (btnSub) {
+      btnSub.style.display = session.submitted ? "none" : "inline-flex";
+      btnSub.textContent = "✅ 交卷批改";
+    }
     const btnVocab = document.getElementById("btnVocabTop");
     if (btnVocab) btnVocab.style.display = session.submitted ? "inline-flex" : "none";
     const vc = document.getElementById("vocabCnt");
     if (vc) vc.textContent = session.vocab.length;
   }
 
+  function setWorkspaceMode(mode) {
+    if (mode !== "exam" && mode !== "review") return;
+    hideSelPopover();
+    detachParaObserver();
+    workspaceMode = mode;
+    if (mode === "review") {
+      if (!session.submitted) reportSubTab = "growth";
+      else if (reportSubTab === "growth" && !attempts.some(a => a.submitted)) reportSubTab = "overview";
+    }
+    renderSectionNav();
+    renderMain();
+    global.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function openGrowthTab() {
+    workspaceMode = "review";
+    reportSubTab = "growth";
+    renderSectionNav();
+    renderMain();
+    global.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function renderSectionNav() {
+    const nav = document.getElementById("sectionNav");
+    updateModeSwitchUI();
+    if (!nav) return;
+
+    if (workspaceMode === "exam") {
+      const countDone = (from, to) => {
+        let c = 0;
+        for (let n = from; n <= to; n++) if (session.answers[String(n)]) c++;
+        return c;
+      };
+      const badgeFor = (id) => {
+        if (id === "writing") return `${countEnglishWords(session.writingText)}词`;
+        if (id === "listening") return `${countDone(1, 25)}/25`;
+        if (id === "readingA") return `${countDone(26, 35)}/10`;
+        if (id === "readingB") return `${countDone(36, 45)}/10`;
+        if (id === "readingC") return `${countDone(46, 55)}/10`;
+        if (id === "translation") return `${countEnglishWords(session.translationText)}词`;
+        return "";
+      };
+      const tabsHtml = SECTIONS.map(s => `
+        <button class="sec-tab ${currentTab === s.id ? "active" : ""}" onclick="switchTab('${s.id}')">
+          <span>${s.label}</span>
+          <span class="sub-badge">${badgeFor(s.id)} · ${fmtSec(session.sectionSec[s.id] || 0)}</span>
+        </button>
+      `).join("");
+      const gradedHint = session.submitted
+        ? `<button class="pill-btn green" onclick="setWorkspaceMode('review')">📊 查看复盘报告 →</button>`
+        : "";
+      nav.innerHTML = `<div class="section-nav-tabs">${tabsHtml}</div>${gradedHint}`;
+      return;
+    }
+
+    // Review Mode: clean single-row review navigation (no nested subnav!)
+    const reps = session.aiReports || {};
+    const growthCnt = attempts.filter(a => a.submitted).length;
+    const revTabs = session.submitted ? [
+      { id: "overview", label: "📊 总览体检", dot: false },
+      { id: "writing", label: "✍️ 写作精批", dot: Boolean(reps.writing) },
+      { id: "translation", label: "🌏 翻译精批", dot: Boolean(reps.translation) },
+      { id: "readingC", label: "📖 精读报告", dot: Boolean(reps.readingC) },
+      { id: "readingB", label: "📑 匹配报告", dot: Boolean(reps.readingB) },
+      { id: "readingA", label: "🧩 选词报告", dot: Boolean(reps.readingA) },
+      { id: "growth", label: `📈 跨卷成长 (${growthCnt})`, dot: false }
+    ] : [
+      { id: "growth", label: `📈 跨卷成长 (${growthCnt})`, dot: false }
+    ];
+    const busy = Boolean(aiLoadingKey);
+    const tabsHtml = revTabs.map(t => `
+      <button class="sec-tab ${t.id === "growth" ? "growth-tab" : "report-tab"} ${reportSubTab === t.id ? "active" : ""}" onclick="setReportSubTab('${t.id}')">
+        <span>${t.label}</span>
+        ${t.dot ? `<span class="rv-ready-dot" style="width:6px;height:6px;border-radius:999px;background:var(--green);display:inline-block;"></span>` : ""}
+      </button>
+    `).join("");
+    const rightAction = session.submitted
+      ? `<button class="pill-btn green" ${busy ? "disabled" : ""} onclick="generateAllModuleReviews()">${busy ? "⏳ AI 生成中…" : "✨ 一键生成全部精批"}</button>`
+      : `<button class="pill-btn" onclick="setWorkspaceMode('exam')">← 返回当前作答卷面</button>`;
+    nav.innerHTML = `<div class="section-nav-tabs">${tabsHtml}</div>${rightAction}`;
+  }
+
   function switchTab(tabId) {
     hideSelPopover();
     detachParaObserver();
+    workspaceMode = "exam";
     currentTab = tabId;
     renderSectionNav();
     renderMain();
@@ -1652,10 +1731,13 @@
   }
 
   function scrollToQ(num) {
-    if (num <= 25 && currentTab !== "listening") { currentTab = "listening"; renderSectionNav(); renderMain(); }
-    else if (num >= 26 && num <= 35 && currentTab !== "readingA") { currentTab = "readingA"; activeBlankNum = num; renderSectionNav(); renderMain(); }
-    else if (num >= 36 && num <= 45 && currentTab !== "readingB") { currentTab = "readingB"; renderSectionNav(); renderMain(); }
-    else if (num >= 46 && num <= 55 && currentTab !== "readingC") { currentTab = "readingC"; renderSectionNav(); renderMain(); }
+    workspaceMode = "exam";
+    if (num <= 25) currentTab = "listening";
+    else if (num >= 26 && num <= 35) { currentTab = "readingA"; activeBlankNum = num; }
+    else if (num >= 36 && num <= 45) currentTab = "readingB";
+    else if (num >= 46 && num <= 55) currentTab = "readingC";
+    renderSectionNav();
+    renderMain();
     setTimeout(() => {
       if (num >= 26 && num <= 35) {
         activeBlankNum = num;
@@ -1971,49 +2053,34 @@
     `;
   }
 
-  function renderReportSubNav() {
-    const reps = session.aiReports || {};
-    const tabs = [
-      { id: "overview", label: "📊 总览体检", has: true },
-      { id: "writing", label: "✍️ 写作精批", has: Boolean(reps.writing) },
-      { id: "translation", label: "🌏 翻译精批", has: Boolean(reps.translation) },
-      { id: "readingC", label: "📖 精读报告", has: Boolean(reps.readingC) },
-      { id: "readingB", label: "📑 匹配报告", has: Boolean(reps.readingB) },
-      { id: "readingA", label: "🧩 选词报告", has: Boolean(reps.readingA) }
-    ];
-    const busy = Boolean(aiLoadingKey);
-    return `
-      <div class="rv-subnav">
-        <div class="rv-subnav-tabs">
-          ${tabs.map(t => `
-            <button class="rv-tab ${reportSubTab === t.id ? "active" : ""}" onclick="setReportSubTab('${t.id}')">
-              <span>${t.label}</span>
-              ${t.id !== "overview" && t.has ? `<span class="rv-ready-dot"></span>` : ""}
-            </button>
-          `).join("")}
-        </div>
-        <button class="pill-btn green" ${busy ? "disabled" : ""} onclick="generateAllModuleReviews()">
-          ${busy ? "⏳ AI 生成中…" : "✨ 一键生成全部精批"}
-        </button>
-      </div>
-    `;
-  }
-
   function renderReport() {
-    const subNav = renderReportSubNav();
+    if (reportSubTab === "growth") {
+      return global.ExamAnalytics.renderCrossPaperDashboard(attempts, getAllPapersMeta());
+    }
+    if (!session.submitted) {
+      return `
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">📊 本卷尚未交卷</div>
+            <button class="pill-btn" onclick="setWorkspaceMode('exam')">← 返回答题卷面</button>
+          </div>
+          <p style="font-size:0.86rem;color:var(--muted);">完成作答并点击「交卷批改」后，这里将解锁总览体检与写作/翻译/阅读 5 份精批报告。</p>
+        </div>
+      `;
+    }
     if (reportSubTab !== "overview" && global.ExamReview) {
       const err = aiErrorByMod[reportSubTab] || "";
       if (reportSubTab === "writing" || reportSubTab === "translation") {
-        return subNav + global.ExamReview.renderEssayModuleReport(reportSubTab, session, currentPaper, aiLoadingKey, err);
+        return global.ExamReview.renderEssayModuleReport(reportSubTab, session, currentPaper, aiLoadingKey, err);
       }
       if (reportSubTab === "readingC") {
-        return subNav + global.ExamReview.renderReadingCReport(session, currentPaper, aiLoadingKey, err, reviewOnlyFocus);
+        return global.ExamReview.renderReadingCReport(session, currentPaper, aiLoadingKey, err, reviewOnlyFocus);
       }
       if (reportSubTab === "readingB") {
-        return subNav + global.ExamReview.renderReadingBReport(session, currentPaper, aiLoadingKey, err);
+        return global.ExamReview.renderReadingBReport(session, currentPaper, aiLoadingKey, err);
       }
       if (reportSubTab === "readingA") {
-        return subNav + global.ExamReview.renderReadingAReport(session, currentPaper, aiLoadingKey, err);
+        return global.ExamReview.renderReadingAReport(session, currentPaper, aiLoadingKey, err);
       }
     }
 
@@ -2131,14 +2198,14 @@
       ? arr.slice(-6).map(p => `<div style="font-size:0.79rem;color:var(--amber-text);margin-top:4px;">⏸ 停顿 ${p.sec}s：<code>...${escapeHtml(p.snippet)}</code></div>`).join("")
       : `<div style="font-size:0.79rem;color:var(--muted);margin-top:4px;">未检测到 >5s 长停顿</div>`;
 
-    return subNav + `
+    return `
       <div class="card">
         <div class="card-head">
           <div class="card-title">📊 ${escapeHtml(currentPaper.title)} · 过程诊断总览</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="pill-btn green" onclick="copyAiDiagnosticPrompt()">🤖 复制 AI 深度复盘报告</button>
+            <button class="pill-btn green" onclick="copyAiDiagnosticPrompt()">🤖 复制 AI 复盘文本</button>
             <button class="pill-btn amber" onclick="openVocabModal()">📤 双向同步生词 (${session.vocab.length})</button>
-            <button class="pill-btn purple" onclick="switchTab('growth')">📈 看跨卷成长曲线</button>
+            <button class="pill-btn purple" onclick="setReportSubTab('growth')">📈 跨卷成长</button>
             <button class="pill-btn ghost" onclick="startFreshAttempt()">🔄 重考本卷</button>
           </div>
         </div>
@@ -2254,7 +2321,9 @@
   }
 
   function setReportSubTab(tab) {
+    workspaceMode = "review";
     reportSubTab = tab;
+    renderSectionNav();
     renderMain();
     global.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -2399,8 +2468,13 @@
     hlRawTextMap.clear();
     const root = document.getElementById("mainRoot");
     if (!root) return;
-    if (currentTab === "growth") {
-      root.innerHTML = global.ExamAnalytics.renderCrossPaperDashboard(attempts, getAllPapersMeta());
+    if (workspaceMode === "review") {
+      if (reportSubTab === "growth") {
+        root.innerHTML = global.ExamAnalytics.renderCrossPaperDashboard(attempts, getAllPapersMeta());
+        return;
+      }
+      if (!currentPaper) { root.innerHTML = `<div class="card">正在加载真题…</div>`; return; }
+      root.innerHTML = renderReport();
       return;
     }
     if (!currentPaper) { root.innerHTML = `<div class="card">正在加载真题…</div>`; return; }
@@ -2410,7 +2484,6 @@
     else if (currentTab === "readingB") { root.innerHTML = renderReadingB(); attachParaObserver(); }
     else if (currentTab === "readingC") { root.innerHTML = renderReadingC(); attachParaObserver(); }
     else if (currentTab === "translation") root.innerHTML = renderTranslation();
-    else if (currentTab === "report") root.innerHTML = renderReport();
   }
 
   function renderMainPreserveScroll() {
@@ -2598,7 +2671,7 @@
       if (msgEl) msgEl.textContent = summary;
       showToast(summary);
       if (document.getElementById("vocabModal").classList.contains("open")) renderVocabModalBody();
-      if (currentTab === "report") renderMainPreserveScroll();
+      if (workspaceMode === "review") renderMainPreserveScroll();
     } catch (e) {
       if (msgEl) msgEl.textContent = `同步失败：${e.message}`;
     }
@@ -2649,7 +2722,8 @@
     audioDecodedUrl = "";
     session = Object.assign(makeFreshSession(currentPaperId), JSON.parse(JSON.stringify(at)));
     timerRunning = false;
-    currentTab = "report";
+    workspaceMode = "review";
+    reportSubTab = "overview";
     updateTimerUI();
     renderSectionNav();
     renderMain();
@@ -2662,7 +2736,7 @@
     pushCloudAttempts(true);
     if (document.getElementById("historyModal").classList.contains("open")) openHistoryModal();
     renderSectionNav();
-    if (currentTab === "growth") renderMainPreserveScroll();
+    if (workspaceMode === "review" && reportSubTab === "growth") renderMainPreserveScroll();
   }
 
   function startFreshAttempt() {
@@ -2673,6 +2747,7 @@
     session = makeFreshSession(currentPaperId);
     saveDraft();
     timerRunning = false;
+    workspaceMode = "exam";
     currentTab = "writing";
     updateTimerUI();
     renderSectionNav();
@@ -2862,11 +2937,11 @@
               if (matchCloud.writingScore != null) session.writingScore = matchCloud.writingScore;
               if (matchCloud.translationScore != null) session.translationScore = matchCloud.translationScore;
               saveDraft();
-              if (currentTab === "report") renderMainPreserveScroll();
+              if (workspaceMode === "review") renderMainPreserveScroll();
             }
           }
           renderSectionNav();
-          if (currentTab === "growth") renderMainPreserveScroll();
+          if (workspaceMode === "review" && reportSubTab === "growth") renderMainPreserveScroll();
         }
       }
       if (!silent) showToast(`☁️ 已合并云端模考记录（共 ${attempts.length} 条）`);
@@ -2893,7 +2968,13 @@
       currentPaper = await loadPaperScript(paperId);
       audioSrcUrl = getDefaultAudioUrlForPaper(currentPaper);
       session = loadDraftOrNew(paperId);
-      currentTab = session.submitted ? "report" : "writing";
+      if (session.submitted) {
+        workspaceMode = "review";
+        reportSubTab = "overview";
+      } else {
+        workspaceMode = "exam";
+        currentTab = "writing";
+      }
       updateTimerUI();
       renderSectionNav();
       renderMain();
@@ -2913,7 +2994,7 @@
   });
 
   Object.assign(global, {
-    toggleTheme, toggleDirectionsBox,
+    toggleTheme, toggleDirectionsBox, setWorkspaceMode, openGrowthTab,
     onSwitchPaper, switchTab, toggleExamTimer, submitExam,
     touchQuestion, selectOption, toggleEliminate, toggleConfidence, toggleErrorCause,
     selectBlank, clearActiveBlank, fillBlank, setReviewFilter, scrollToQ,
@@ -2964,8 +3045,8 @@
     await onSwitchPaper(currentPaperId);
     if (getEffectiveCfg().syncId) pullCloudAttempts(true);
     // Only lazy-load 424KB CET-6 vocab book when user actually has marked words on report view
-    if (currentTab === "report" && session.vocab && session.vocab.length > 0) {
-      ensureCet6Index().then(() => { if (currentTab === "report") renderMainPreserveScroll(); });
+    if (workspaceMode === "review" && session.vocab && session.vocab.length > 0) {
+      ensureCet6Index().then(() => { if (workspaceMode === "review") renderMainPreserveScroll(); });
     }
   }
 

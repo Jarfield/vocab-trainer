@@ -142,6 +142,18 @@
   .pill-btn.ghost:hover { color: var(--text); border-color: var(--border-strong); background: var(--surface-sub); }
 
   .top-controls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .mode-switch {
+    display: inline-flex; align-items: center; padding: 2px; border-radius: 999px;
+    background: var(--surface-sub); border: 1px solid var(--border);
+  }
+  .ms-btn {
+    border: none; background: transparent; color: var(--muted);
+    padding: 4px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+    cursor: pointer; transition: all .14s; white-space: nowrap;
+  }
+  .ms-btn:hover { color: var(--text); }
+  .ms-btn.active { background: var(--accent); color: #ffffff; box-shadow: 0 1px 4px rgba(0,0,0,0.12); }
+  .ms-btn.active.review-on { background: var(--green); }
   .paper-select {
     background: var(--card); color: var(--text); border: 1px solid var(--border);
     border-radius: 9px; padding: 5px 10px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
@@ -154,11 +166,12 @@
   .timer-pill.warn { color: var(--amber-text); border-color: var(--amber); }
   .timer-pill.over { color: var(--red-text); border-color: var(--red); }
 
-  /* Section Tabs */
+  /* Section Tabs (Single Clean Row per Mode) */
   .section-nav {
     max-width: 1380px; margin: 10px auto 0; padding: 0 18px;
-    display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
+    display: flex; gap: 6px; flex-wrap: wrap; align-items: center; justify-content: space-between;
   }
+  .section-nav-tabs { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
   .sec-tab {
     background: var(--card); color: var(--muted); border: 1px solid var(--border);
     padding: 6px 11px; border-radius: 9px; font-size: 0.79rem; font-weight: 700;
@@ -816,6 +829,10 @@
       <button class="pill-btn ghost" onclick="openPaperToolsModal()" title="导入/导出通用 JSON 试卷">📂 试卷 JSON</button>
     </div>
     <div class="top-controls">
+      <div class="mode-switch" id="modeSwitch">
+        <button class="ms-btn active" id="msExam" onclick="setWorkspaceMode('exam')">📝 答题卷面</button>
+        <button class="ms-btn" id="msReview" onclick="setWorkspaceMode('review')">📊 复盘诊断</button>
+      </div>
       <button class="pill-btn ghost" id="btnTheme" onclick="toggleTheme()" title="切换日间纸质模式 / 夜间护眼模式">🌙 夜间</button>
       <div class="timer-pill" id="timerPill" title="点击暂停或继续计时" onclick="toggleExamTimer()">
         <span id="timerIcon">▶</span>
@@ -824,7 +841,7 @@
       <button class="pill-btn amber" id="btnVocabTop" style="display:none;" onclick="openVocabModal()">🔖 生词 (<span id="vocabCnt">0</span>)</button>
       <button class="pill-btn purple" onclick="openHistoryModal()">📜 记录 (<span id="histCnt">0</span>)</button>
       <button class="pill-btn" id="btnAuth" onclick="openAuthModal()">👤 <span id="authLabel">登录/同步</span></button>
-      <button class="pill-btn green" id="btnSubmitExam" onclick="submitExam()">✅ 交卷诊断</button>
+      <button class="pill-btn green" id="btnSubmitExam" onclick="submitExam()">✅ 交卷批改</button>
     </div>
   </div>
 </header>
@@ -887,7 +904,7 @@
       <button class="pill-btn ghost" onclick="closeModal('historyModal')">关闭</button>
     </div>
     <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
-      <button class="pill-btn purple" onclick="closeModal('historyModal');switchTab('growth')">📈 打开跨卷成长曲线</button>
+      <button class="pill-btn purple" onclick="closeModal('historyModal');openGrowthTab()">📈 打开跨卷成长曲线</button>
       <button class="pill-btn" onclick="pullCloudAttempts(false)">☁️ 拉取云端记录</button>
       <button class="pill-btn amber" onclick="startFreshAttempt()">🔄 本卷重新开考</button>
     </div>
@@ -920,6 +937,21 @@
       <p style="font-size:0.76rem;color:var(--muted);margin-top:8px;">新用户可在 <a href="index.html" style="color:var(--accent);text-decoration:underline;">刷词器首页</a> 注册，或直接输入新用户名/密码自动创建。</p>
     </div>
     <div id="authStatusMsg" style="font-size:0.8rem;margin-top:10px;color:var(--muted);"></div>
+  </div>
+</div>
+
+<!-- Post-Submit Prompt Modal -->
+<div class="modal-backdrop" id="submitDoneModal" onclick="if(event.target===this) closeModal('submitDoneModal')">
+  <div class="modal-box" style="max-width:440px;">
+    <div class="modal-head">
+      <h3>🏁 已交卷批改</h3>
+      <button class="pill-btn ghost" onclick="closeModal('submitDoneModal')">留在卷面</button>
+    </div>
+    <div id="submitDoneSummary" style="font-size:0.88rem;color:var(--text-body);margin-bottom:16px;line-height:1.7;"></div>
+    <div style="display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end;">
+      <button class="pill-btn ghost" onclick="closeModal('submitDoneModal')">留在当前批改卷面</button>
+      <button class="pill-btn green" onclick="closeModal('submitDoneModal');setWorkspaceMode('review')">📊 跳转至复盘模式</button>
+    </div>
   </div>
 </div>
 
