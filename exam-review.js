@@ -507,8 +507,8 @@ ${ansLines.join("\n")}
           </div>
           <div class="rv-q-stem">${escapeHtml(x.q.stem)}</div>
           <div class="rv-opt-compare">
-            ${!x.ok && x.u ? `<div class="rv-opt-line wrong"><b>${x.u})</b> ${escapeHtml(x.q.options[x.u] || "")}</div>` : ""}
-            <div class="rv-opt-line right"><b>${x.c})</b> ${escapeHtml(x.q.options[x.c] || "")}</div>
+            ${!x.ok && x.u ? `<div class="rv-opt-line wrong"><span class="rv-opt-key">${x.u}</span><span>${escapeHtml(x.q.options[x.u] || "")}</span></div>` : ""}
+            <div class="rv-opt-line right"><span class="rv-opt-key">${x.c}</span><span>${escapeHtml(x.q.options[x.c] || "")}</span></div>
           </div>
           ${it.evidence ? `
             <div class="rv-ev-box">
@@ -709,11 +709,11 @@ ${ansLines.join("\n")}
           <div style="flex:1;">
             <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:3px;">
               ${ok
-                ? `<span class="tag-chip good">正确 · ${c}) ${escapeHtml(secA.wordBank[c] || "")}</span>`
-                : `<span class="tag-chip bad">${u || "空"}) ${escapeHtml(secA.wordBank[u] || "未选")} → ${c}) ${escapeHtml(secA.wordBank[c] || "")}</span>`
+                ? `<span class="tag-chip good">正确 · ${c} ${escapeHtml(secA.wordBank[c] || "")}</span>`
+                : `<span class="tag-chip bad">${u ? `${u} ${escapeHtml(secA.wordBank[u] || "")}` : "未答"} → ${c} ${escapeHtml(secA.wordBank[c] || "")}</span>`
               }
               ${it.needPos ? `<span class="tag-chip info">需 ${escapeHtml(it.needPos)}</span>` : ""}
-              ${!ok && it.posWrong ? `<span class="tag-chip warn">词性判错 · 所填为 ${escapeHtml(it.userPos || "")}</span>` : ""}
+              ${!ok && u && it.posWrong ? `<span class="tag-chip warn">词性判错 · 所填为 ${escapeHtml(it.userPos || "")}</span>` : ""}
             </div>
             <div style="font-size:0.82rem;color:var(--text-body);">${escapeHtml(it.clue || "")}</div>
           </div>
@@ -732,7 +732,7 @@ ${ansLines.join("\n")}
         <div class="rv-pos-title">${gName} (${arr.length})</div>
         ${arr.map(b => `
           <div class="rv-bank-line">
-            <span class="rv-bank-en"><b>${escapeHtml(b.letter)})</b> ${escapeHtml(b.word)} <em style="color:var(--muted);font-size:0.78rem;">${escapeHtml(b.pos || "")}</em></span>
+            <span class="rv-bank-en"><span class="wb-key">${escapeHtml(b.letter)}</span>${escapeHtml(b.word)} <em style="color:var(--muted);font-size:0.78rem;">${escapeHtml(b.pos || "")}</em></span>
             <span class="rv-bank-zh">${escapeHtml(b.zh || "")}</span>
             <button class="pill-btn ghost" style="padding:1px 6px;font-size:0.7rem;" onclick="quickAddVocabWord('${escapeHtml(b.word).replace(/'/g, "\\'")}','选词词库')">+生词</button>
           </div>

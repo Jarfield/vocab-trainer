@@ -638,11 +638,11 @@
         if (session.submitted) slot.classList.add(chosen === currentPaper.answers[k] ? "rev-right" : "rev-wrong");
         else if (activeBlankNum === n) slot.classList.add("active-blank");
         else if (chosen) slot.classList.add("filled");
-        slot.textContent = chosen ? `${n} · ${chosen}) ${word}` : `${n} · ____`;
+        slot.textContent = chosen ? `${n} · ${chosen} ${word}` : `${n} · ____`;
       }
       const sideVal = document.getElementById(`cloze_side_val_${n}`);
       if (sideVal) {
-        sideVal.textContent = chosen ? `${chosen}) ${word}` : "未选（点词库填入）";
+        sideVal.textContent = chosen ? `${chosen} · ${word}` : "—";
         sideVal.style.color = chosen ? "var(--text)" : "var(--muted)";
       }
       const sideCard = document.getElementById(`qcard_${n}`);
@@ -1539,7 +1539,7 @@
              onclick="selectOption(${qNum},'${L}')"
              oncontextmenu="toggleEliminate(${qNum},'${L}',event)"
              title="${!session.submitted ? "单击选中，再次单击可取消置空 · 右键划掉排除" : ""}">
-          <span class="opt-key">${L})</span>
+          <span class="opt-key">${L}</span>
           <span class="opt-text">${wrapHighlightScope(`q${qNum}_opt_${L}`, options[L] || "", String(qNum), sourceTag)}</span>
           ${!session.submitted ? `<button class="opt-elim-btn" title="划掉排除此项（也可右键）" onclick="toggleEliminate(${qNum},'${L}',event)">✕</button>` : ""}
         </div>
@@ -1741,7 +1741,7 @@
       if (session.submitted) cls += chosen === currentPaper.answers[String(num)] ? " rev-right" : " rev-wrong";
       else if (activeBlankNum === num) cls += " active-blank";
       else if (chosen) cls += " filled";
-      return `<span class="${cls}" id="blank_slot_${num}" onclick="selectBlank(${num})">${num}${chosen ? ` · ${chosen}) ${escapeHtml(word)}` : " · ____"}</span>`;
+      return `<span class="${cls}" id="blank_slot_${num}" onclick="selectBlank(${num})">${num}${chosen ? ` · ${chosen} ${escapeHtml(word)}` : " · ____"}</span>`;
     }).join("");
 
     const activeAns = session.answers[String(activeBlankNum)] || "";
@@ -1752,8 +1752,8 @@
       return `
         <div class="wb-chip ${isCur ? "active-choice" : ""} ${isUsedElsewhere ? "used" : ""} ${!isCur && elim ? "eliminated" : ""}"
              data-wb="${L}" onclick="fillBlank('${L}')" oncontextmenu="toggleEliminate(${activeBlankNum},'${L}',event)"
-             title="单击填入第 ${activeBlankNum} 空（再点可置空）· 右键排除">
-          <span><b>${L})</b> ${escapeHtml(word)}</span>
+             title="单击填入第 ${activeBlankNum} 空，再点可置空 · 右键排除">
+          <span style="display:inline-flex;align-items:center;min-width:0;overflow:hidden;text-overflow:ellipsis;"><span class="wb-key">${L}</span>${escapeHtml(word)}</span>
           <span class="wb-used-tag">${isCur ? "已选" : (isUsedElsewhere ? "已用" : "")}</span>
         </div>
       `;
@@ -1769,7 +1769,7 @@
             <div class="q-num-wrap" style="align-items:center;gap:6px;">
               <span class="q-num">${n}</span>
               <span id="cloze_side_val_${n}" style="font-family:var(--font-exam-en);font-size:14.5px;font-weight:700;color:${chosen ? "var(--text)" : "var(--muted)"};">
-                ${chosen ? `${chosen}) ${escapeHtml(secA.wordBank[chosen] || "")}` : "未选（点词库填入）"}
+                ${chosen ? `${chosen} · ${escapeHtml(secA.wordBank[chosen] || "")}` : "—"}
               </span>
             </div>
             ${renderConfButtons(n)}

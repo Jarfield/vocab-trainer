@@ -311,6 +311,14 @@
   .wb-chip.used { opacity: 0.45; border-style: dashed; }
   .wb-chip.eliminated { opacity: 0.34; text-decoration: line-through; }
   .wb-chip b { color: var(--accent); margin-right: 3px; font-family: var(--font-exam-en); }
+  .wb-key {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 20px; height: 20px; padding: 0 4px; margin-right: 5px;
+    border-radius: 5px; background: var(--surface-sub); border: 1px solid var(--border);
+    color: var(--accent); font-family: var(--font-exam-en); font-size: 12.5px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .wb-chip.active-choice .wb-key { background: var(--accent); color: #ffffff; border-color: var(--accent); }
   .wb-used-tag { font-family: var(--font-ui); font-size: 0.66rem; color: var(--muted); flex-shrink: 0; }
 
   /* Official CET-6 Passage Typography */
@@ -718,7 +726,12 @@
   .rv-q-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 7px; flex-wrap: wrap; }
   .rv-q-stem { font-family: var(--font-exam-en); font-size: 15.8px; font-weight: 700; color: var(--text); margin-bottom: 7px; }
   .rv-opt-compare { display: flex; flex-direction: column; gap: 4px; margin-bottom: 8px; }
-  .rv-opt-line { font-family: var(--font-exam-en); font-size: 14.8px; padding: 5px 10px; border-radius: 7px; }
+  .rv-opt-line { font-family: var(--font-exam-en); font-size: 14.8px; padding: 5px 10px; border-radius: 7px; display: flex; align-items: baseline; gap: 8px; }
+  .rv-opt-key {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 20px; height: 20px; border-radius: 5px; font-size: 12.5px; font-weight: 700;
+    background: rgba(0,0,0,0.08); flex-shrink: 0;
+  }
   .rv-opt-line.wrong { background: var(--red-soft); color: var(--red-text); }
   .rv-opt-line.right { background: var(--green-soft); color: var(--green-text); }
   .rv-ev-box {
