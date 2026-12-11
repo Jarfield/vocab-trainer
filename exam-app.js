@@ -57,7 +57,7 @@
   let reviewOnlyFocus = true;
   let aiLoadingKey = "";
   let aiErrorByMod = {};
-  let sharedAiConfig = { proxyUrl: "", model: "deepseek-v4.1-flash" };
+  let sharedAiConfig = { proxyUrl: "https://cet6-ai-proxy.jarfield-cet6.workers.dev", model: "deepseek-v4.1-flash" };
   let quickWordClickMode = false;
   let showTrainerHardOverlay = false;
   const collapsedDirs = new Set();
@@ -2272,6 +2272,8 @@
     try {
       if (!sharedAiConfig.proxyUrl) await loadCloudAiConfig();
       const cfg = getEffectiveCfg();
+      const isLocal = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+      if (!isLocal && !cfg.syncId) throw new Error("请先点击右上角「登录/同步」登录账号后再使用 AI 精批");
       const result = await global.ExamReview.requestAiJson(
         modKey,
         session,
@@ -2304,6 +2306,12 @@
     targets.push("readingC", "readingB", "readingA");
     if (!sharedAiConfig.proxyUrl) await loadCloudAiConfig();
     const cfg = getEffectiveCfg();
+    const isLocal = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+    if (!isLocal && !cfg.syncId) {
+      showToast("请先点击右上角「登录/同步」登录账号后再使用 AI 精批");
+      openAuthModal();
+      return;
+    }
     aiLoadingKey = "all";
     renderMainPreserveScroll();
     let okCnt = 0;
