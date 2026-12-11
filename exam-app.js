@@ -2844,6 +2844,27 @@
           });
           attempts = Array.from(byId.values()).sort((x, y) => (y.submittedAt || 0) - (x.submittedAt || 0)).slice(0, 40);
           saveAttempts();
+          // Also merge newer cloud aiReports into the active session if same attempt!
+          const matchCloud = attempts.find(a => a.id === session.id);
+          if (matchCloud && matchCloud.aiReports && Object.keys(matchCloud.aiReports).length > 0) {
+            const mergedReports = Object.assign({}, session.aiReports || {});
+            let changed = false;
+            Object.keys(matchCloud.aiReports).forEach(k => {
+              const cRep = matchCloud.aiReports[k];
+              const lRep = mergedReports[k];
+              if (cRep && (!lRep || (cRep._generatedAt || 0) > (lRep._generatedAt || 0))) {
+                mergedReports[k] = cRep;
+                changed = true;
+              }
+            });
+            if (changed) {
+              session.aiReports = mergedReports;
+              if (matchCloud.writingScore != null) session.writingScore = matchCloud.writingScore;
+              if (matchCloud.translationScore != null) session.translationScore = matchCloud.translationScore;
+              saveDraft();
+              if (currentTab === "report") renderMainPreserveScroll();
+            }
+          }
           renderSectionNav();
           if (currentTab === "growth") renderMainPreserveScroll();
         }

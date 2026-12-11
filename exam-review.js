@@ -34,32 +34,32 @@
     const promptText = (paper.writing && paper.writing.directions) || "";
     const userText = (session.writingText || "").trim();
     return {
-      system: "你是资深英语六级阅卷与写作指导专家。输出严格合法的 JSON，不要输出多余说明文字。",
-      prompt: `请对以下六级作文生成一份一页式精批报告，返回单个 JSON 对象。
+      system: "你是资深英语六级写作指导老师。只输出合法 JSON，不输出多余文字。",
+      prompt: `请为下面这篇六级作文生成一份一页式复盘报告，返回单个 JSON 对象。
 
-【题目要求】
+【题目】
 ${promptText}
 
-【考生原文】
+【我的原文】
 ${userText}
 
 请按以下 JSON 结构返回：
 {
   "score": 9.5,
-  "summary": "2-3句整体评价，指出主要亮点和最影响分数的核心问题",
+  "summary": "2句简短总评",
   "edits": [
-    { "wrong": "原文中出错的精确片段", "right": "正确写法", "kind": "spelling 或 grammar", "note": "简短原因" }
+    { "wrong": "opion", "right": "opinion", "kind": "spelling", "note": "拼写错误" }
   ],
   "upgrades": [
-    { "id": 1, "from": "原文普通表达", "to": "适合本篇的高分表达或句型", "tip": "简短用法说明" }
+    { "id": 1, "expr": "breathe new life into ...", "usage": "为……注入新活力（用于展开传统文化的现代表达）" }
   ],
-  "rewrite": "完整改写版全文（段落间用 \\n\\n 分隔）。请理解考生的核心思想并结合题目要求进行重构，可适当优化行文逻辑与措辞；同时必须把上面 upgrades 中的每一条表达自然用到这篇改写中，并用 [[1]]...[[/1]]、[[2]]...[[/2]] 包裹对应位置，确保 upgrades 与 rewrite 完全一致。"
+  "rewrite": "完整的三段式高分改写全文（段落间用 \\n\\n 分隔），用 [[1]]...[[/1]]、[[2]]...[[/2]] 标出上面 upgrades 每一条在文中的实际使用位置。"
 }
 
-说明：
-1. edits 中的 wrong 必须是考生原文里逐字存在的片段，覆盖拼写错误和明显语法错误；
-2. upgrades 给出 4-6 条实用、考场可复现的高级表达或句型；
-3. score 为 0-15 分制估分。`
+要求说明清楚：
+1. edits 只抓原文里的拼写错误和明显基础语法错误，wrong 必须是原文里的精确短词（1-3 词，不要框整句），方便直接在原文旁边标注正确写法；
+2. upgrades 给出 4-6 个真正适合这篇主题的高级表达或高分句型（如地道词组、倒装/强调/分词等句式，不要拿改错别字充数）；
+3. rewrite 与 upgrades 严格一致：先理解我的核心思想并结合题目要求，放开手脚优化表述和整体行文逻辑（分成清晰的三段），同时把 upgrades 里的每一条都自然地用进改写全文并用 [[id]]...[[/id]] 标出。`
     };
   }
 
@@ -67,32 +67,32 @@ ${userText}
     const src = (paper.translation && paper.translation.passage) || "";
     const userText = (session.translationText || "").trim();
     return {
-      system: "你是资深英语六级阅卷与翻译指导专家。输出严格合法的 JSON，不要输出多余说明文字。",
-      prompt: `请对以下六级汉译英生成一份一页式精批报告，返回单个 JSON 对象。
+      system: "你是资深英语六级翻译指导老师。只输出合法 JSON，不输出多余文字。",
+      prompt: `请为下面这篇六级汉译英生成一份一页式复盘报告，返回单个 JSON 对象。
 
 【中文原文】
 ${src}
 
-【考生译文】
+【我的译文】
 ${userText}
 
 请按以下 JSON 结构返回：
 {
-  "score": 9.5,
-  "summary": "2-3句整体评价，指出信息完整度与最影响分数的硬伤",
+  "score": 8.0,
+  "summary": "2句简短总评",
   "edits": [
-    { "wrong": "译文中出错的精确片段", "right": "正确写法", "kind": "spelling 或 grammar", "note": "简短原因" }
+    { "wrong": "medinism", "right": "medicine", "kind": "spelling", "note": "拼写错误" }
   ],
   "upgrades": [
-    { "id": 1, "from": "原译表达或中文词组", "to": "地道高分英译表达", "tip": "简短用法说明" }
+    { "id": 1, "expr": "make ... accessible to ...", "usage": "使……惠及……" }
   ],
-  "rewrite": "完整升级译文。在忠实中文原意的基础上优化句式衔接，把上面 upgrades 中的每一条高分表达实际用到译文中，并用 [[1]]...[[/1]]、[[2]]...[[/2]] 标出对应位置，保持完全一致。"
+  "rewrite": "完整地道的高分改写译文，用 [[1]]...[[/1]]、[[2]]...[[/2]] 标出上面 upgrades 每一条在文中的实际使用位置。"
 }
 
-说明：
-1. edits 中的 wrong 必须是考生译文里逐字存在的片段，覆盖拼写错误和语法错误；
-2. upgrades 给出 4-6 条本篇高分译法；
-3. score 为 0-15 分制估分。`
+要求说明清楚：
+1. edits 只抓译文里的拼写错误和明显基础语法错，wrong 取最短精确词（1-3 词），方便直接在原文旁边标注正确写法；
+2. upgrades 给出 4-6 个适合本篇的高分表达或句式（不要拿改错别字充数）；
+3. rewrite 与 upgrades 严格一致：在忠实原意的前提下优化整体衔接与语序，把 upgrades 里的每一条自然用进译文并用 [[id]]...[[/id]] 标出。`
     };
   }
 
@@ -292,7 +292,9 @@ ${ansLines.join("\n")}
     const linked = safe.replace(/\[\[(\d+)\]\]([\s\S]*?)\[\[\/\1\]\]/g, (_, idStr, inner) => {
       const id = Number(idStr);
       const up = (upgrades || []).find(u => Number(u.id) === id);
-      const tip = up ? escapeHtml(`${up.from} → ${up.to}${up.tip ? " · " + up.tip : ""}`) : "";
+      const exprLabel = up ? (up.expr || up.to || "") : "";
+      const tipLabel = up ? (up.usage || up.tip || "") : "";
+      const tip = up ? escapeHtml(`${exprLabel}${tipLabel ? " · " + tipLabel : ""}`) : "";
       return `<span class="rv-up-span" data-up-id="${id}" title="${tip}" onclick="focusUpgradePair(${id})"><sup class="rv-up-num">${numBadge(id)}</sup>${inner}</span>`;
     });
     return linked
@@ -378,16 +380,19 @@ ${ansLines.join("\n")}
 
     const upgradesHtml = upgrades.length ? `
       <div class="rv-upgrade-grid">
-        ${upgrades.map(u => `
+        ${upgrades.map(u => {
+          const mainExpr = u.expr || u.to || "";
+          const desc = u.usage || u.tip || "";
+          return `
           <div class="rv-upgrade-card" data-up-card="${u.id}" onclick="focusUpgradePair(${u.id})">
             <div class="rv-up-head">
               <span class="rv-up-badge">${numBadge(u.id)}</span>
-              <span class="rv-up-to">${escapeHtml(u.to)}</span>
+              <span class="rv-up-to">${escapeHtml(mainExpr)}</span>
             </div>
-            ${u.from ? `<div class="rv-up-from">原句：${escapeHtml(u.from)}</div>` : ""}
-            ${u.tip ? `<div class="rv-up-tip">${escapeHtml(u.tip)}</div>` : ""}
+            ${desc ? `<div class="rv-up-tip">${escapeHtml(desc)}</div>` : ""}
           </div>
-        `).join("")}
+        `;
+        }).join("")}
       </div>
     ` : "";
 
@@ -396,7 +401,7 @@ ${ansLines.join("\n")}
         <div class="card-head">
           <div class="card-title">
             ${title}
-            ${rep.score != null ? `<span class="tag-chip good">AI 估分 ${escapeHtml(String(rep.score))} / 15</span>` : ""}
+            ${rep.score != null ? `<span class="tag-chip good">估分 ${escapeHtml(String(rep.score))} / 15</span>` : ""}
             <span class="tag-chip">${wc} 词 · ${spent}</span>
             <span class="tag-chip bad">拼写 ${spellCnt}</span>
             <span class="tag-chip warn">语法 ${gramCnt}</span>
@@ -408,15 +413,14 @@ ${ansLines.join("\n")}
 
         ${errorMsg ? `<div class="rv-error-box">${escapeHtml(errorMsg)}</div>` : ""}
         ${rep.summary ? `<div class="rv-summary-bar">${escapeHtml(rep.summary)}</div>` : ""}
-        ${promptPreview}
 
         <section class="rv-block">
           <div class="rv-block-title">
             <span>1. 原文批注</span>
             <span class="rv-legend">
-              <span><i class="rv-dot spell"></i>红框：拼写</span>
-              <span><i class="rv-dot gram"></i>橙线：语法/用词</span>
-              <span><i class="rv-dot fix"></i>绿标：建议改法</span>
+              <span><i class="rv-dot spell"></i>红框：拼写错</span>
+              <span><i class="rv-dot gram"></i>橙线：语法错</span>
+              <span><i class="rv-dot fix"></i>绿标：正确写法</span>
             </span>
           </div>
           <div class="rv-annotated-body">${renderInlineAnnotatedText(rawText, edits)}</div>
@@ -425,16 +429,16 @@ ${ansLines.join("\n")}
 
         <section class="rv-block">
           <div class="rv-block-title">
-            <span>2. 高分表达与句型</span>
-            <span class="rv-legend">点击任意卡片定位到下方改写位置</span>
+            <span>2. 本篇适用高级表达与句型</span>
+            <span class="rv-legend">点击定位下方改写中的实际用法</span>
           </div>
           ${upgradesHtml}
         </section>
 
         <section class="rv-block">
           <div class="rv-block-title">
-            <span>3. 完整改写</span>
-            <span class="rv-legend">已保留核心思路并融入上方编号表达</span>
+            <span>3. 重构改写</span>
+            <span class="rv-legend">理解原思路与题目后的三段式升级版</span>
           </div>
           <div class="rv-rewrite-body">${renderLinkedRewrite(rep.rewrite || "", upgrades)}</div>
         </section>
