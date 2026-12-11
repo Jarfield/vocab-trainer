@@ -1,0 +1,2316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CET-6 全真数字化模考与过程诊断</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --card2: #162033;
+    --border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --green: #22c55e;
+    --red: #ef4444;
+    --amber: #f59e0b;
+    --purple: #a855f7;
+    --indigo: #818cf8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.65;
+  }
+  a { color: inherit; text-decoration: none; }
+  button, select, input, textarea { font-family: inherit; }
+
+  /* Top Sticky Header */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(15, 23, 42, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 18px;
+  }
+  .topbar-inner {
+    max-width: 1320px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .brand h1 { font-size: 1.05rem; font-weight: 800; display: flex; align-items: center; gap: 6px; }
+  .pill-btn {
+    background: rgba(56,189,248,0.12); color: var(--accent); border: 1px solid rgba(56,189,248,0.35);
+    padding: 5px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 700;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: all .15s;
+  }
+  .pill-btn:hover { background: rgba(56,189,248,0.22); }
+  .pill-btn.green { background: rgba(34,197,94,0.16); color: #86efac; border-color: rgba(34,197,94,0.45); }
+  .pill-btn.green:hover { background: rgba(34,197,94,0.26); }
+  .pill-btn.amber { background: rgba(245,158,11,0.16); color: #fde68a; border-color: rgba(245,158,11,0.45); }
+  .pill-btn.amber:hover { background: rgba(245,158,11,0.26); }
+  .pill-btn.purple { background: rgba(168,85,247,0.16); color: #e9d5ff; border-color: rgba(168,85,247,0.45); }
+  .pill-btn.red { background: rgba(239,68,68,0.16); color: #fecaca; border-color: rgba(239,68,68,0.45); }
+  .pill-btn.ghost { background: transparent; color: var(--muted); border-color: var(--border); }
+  .pill-btn.ghost:hover { color: var(--text); border-color: var(--muted); }
+
+  .top-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .paper-select {
+    background: var(--card); color: var(--text); border: 1px solid var(--border);
+    border-radius: 9px; padding: 5px 10px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+  }
+  .timer-pill {
+    background: var(--card); border: 1px solid var(--border); border-radius: 999px;
+    padding: 4px 12px; font-size: 0.84rem; font-weight: 700; font-variant-numeric: tabular-nums;
+    display: inline-flex; align-items: center; gap: 8px; color: var(--accent);
+  }
+  .timer-pill.warn { color: #fde68a; border-color: rgba(245,158,11,0.6); }
+  .timer-pill.over { color: #fca5a5; border-color: rgba(239,68,68,0.6); }
+
+  /* Section Tabs */
+  .section-nav {
+    max-width: 1320px; margin: 12px auto 0; padding: 0 18px;
+    display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+  }
+  .sec-tab {
+    background: var(--card); color: var(--muted); border: 1px solid var(--border);
+    padding: 7px 13px; border-radius: 10px; font-size: 0.82rem; font-weight: 700;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 7px; transition: all .15s;
+  }
+  .sec-tab:hover { border-color: var(--accent); color: var(--text); }
+  .sec-tab.active {
+    background: rgba(56,189,248,0.16); color: var(--accent); border-color: var(--accent);
+    box-shadow: 0 0 0 1px rgba(56,189,248,0.25);
+  }
+  .sec-tab .sub-badge {
+    font-size: 0.72rem; font-weight: 600; padding: 1px 6px; border-radius: 999px;
+    background: rgba(15,23,42,0.7); color: var(--muted);
+  }
+  .sec-tab.active .sub-badge { color: var(--text); }
+  .sec-tab.report-tab { border-color: rgba(34,197,94,0.5); color: #86efac; }
+  .sec-tab.report-tab.active { background: rgba(34,197,94,0.18); color: #bbf7d0; border-color: var(--green); }
+
+  /* Main Container */
+  .main { max-width: 1320px; margin: 14px auto 48px; padding: 0 18px; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+    padding: 18px 20px; margin-bottom: 14px;
+  }
+  .card-head {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 10px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
+  }
+  .card-title { font-size: 1rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+  .directions {
+    background: rgba(15,23,42,0.65); border-left: 3px solid var(--accent);
+    padding: 10px 14px; border-radius: 0 10px 10px 0; font-size: 0.86rem; color: #cbd5e1;
+    margin-bottom: 14px;
+  }
+
+  /* Split Pane for Reading B & C */
+  .split-pane {
+    display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr); gap: 16px;
+    align-items: start;
+  }
+  .pane-scroll {
+    max-height: calc(100vh - 200px); overflow-y: auto; padding-right: 6px;
+  }
+  .pane-scroll::-webkit-scrollbar { width: 6px; }
+  .pane-scroll::-webkit-scrollbar-thumb { background: var(--border); border-radius: 6px; }
+
+  /* Passage Typography */
+  .passage-title { font-size: 1.12rem; font-weight: 800; color: #f8fafc; margin-bottom: 12px; }
+  .passage-p {
+    font-size: 0.96rem; line-height: 1.82; color: #e2e8f0; margin-bottom: 13px;
+    text-align: justify;
+  }
+  .para-label {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 26px; height: 24px; padding: 0 6px; margin-right: 8px;
+    background: rgba(56,189,248,0.18); color: var(--accent); border: 1px solid rgba(56,189,248,0.4);
+    border-radius: 6px; font-weight: 800; font-size: 0.8rem; vertical-align: 1px;
+  }
+  mark.vocab-hl {
+    background: rgba(245, 158, 11, 0.28); color: #fef3c7; border-bottom: 2px solid var(--amber);
+    border-radius: 3px; padding: 0 2px; cursor: pointer;
+  }
+
+  /* Question Cards */
+  .q-card {
+    background: var(--card2); border: 1px solid var(--border); border-radius: 12px;
+    padding: 13px 15px; margin-bottom: 11px; transition: border-color .15s;
+  }
+  .q-card.focused { border-color: rgba(56,189,248,0.65); }
+  .q-card.rev-correct { border-color: rgba(34,197,94,0.55); }
+  .q-card.rev-wrong { border-color: rgba(239,68,68,0.6); }
+  .q-card.rev-lucky { border-color: rgba(245,158,11,0.7); }
+  .q-head {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+    margin-bottom: 9px;
+  }
+  .q-num-wrap { display: flex; align-items: flex-start; gap: 8px; flex: 1; }
+  .q-num {
+    min-width: 30px; height: 24px; border-radius: 7px; font-size: 0.78rem; font-weight: 800;
+    background: rgba(56,189,248,0.16); color: var(--accent);
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
+  }
+  .q-stem { font-size: 0.92rem; font-weight: 600; color: #f1f5f9; }
+
+  /* Confidence Pills */
+  .conf-group { display: inline-flex; gap: 4px; flex-shrink: 0; }
+  .conf-btn {
+    background: rgba(15,23,42,0.7); color: var(--muted); border: 1px solid var(--border);
+    border-radius: 7px; padding: 2px 7px; font-size: 0.72rem; font-weight: 700; cursor: pointer;
+    transition: all .12s;
+  }
+  .conf-btn:hover { color: var(--text); border-color: var(--muted); }
+  .conf-btn.active-unsure { background: rgba(245,158,11,0.22); color: #fde68a; border-color: var(--amber); }
+  .conf-btn.active-guess { background: rgba(168,85,247,0.24); color: #e9d5ff; border-color: var(--purple); }
+
+  /* Options */
+  .opt-list { display: flex; flex-direction: column; gap: 6px; }
+  .opt-row {
+    display: flex; align-items: center; gap: 8px;
+    background: rgba(15,23,42,0.55); border: 1px solid var(--border); border-radius: 9px;
+    padding: 8px 11px; cursor: pointer; transition: all .12s; user-select: text;
+  }
+  .opt-row:hover { border-color: rgba(56,189,248,0.55); background: rgba(56,189,248,0.06); }
+  .opt-row.selected {
+    background: rgba(56,189,248,0.18); border-color: var(--accent); color: #fff;
+  }
+  .opt-row.eliminated {
+    opacity: 0.42; text-decoration: line-through; background: rgba(15,23,42,0.3);
+  }
+  .opt-row.ans-right {
+    background: rgba(34,197,94,0.18) !important; border-color: var(--green) !important; opacity: 1 !important; text-decoration: none !important;
+  }
+  .opt-row.ans-wrong {
+    background: rgba(239,68,68,0.18) !important; border-color: var(--red) !important;
+  }
+  .opt-key {
+    width: 24px; height: 24px; border-radius: 6px; flex-shrink: 0;
+    background: rgba(51,65,85,0.8); color: #e2e8f0; font-size: 0.78rem; font-weight: 800;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .opt-row.selected .opt-key { background: var(--accent); color: #0f172a; }
+  .opt-row.ans-right .opt-key { background: var(--green); color: #052e16; }
+  .opt-row.ans-wrong .opt-key { background: var(--red); color: #fff; }
+  .opt-text { flex: 1; font-size: 0.89rem; }
+  .opt-elim-btn {
+    background: transparent; border: none; color: #64748b; cursor: pointer;
+    font-size: 0.78rem; padding: 2px 6px; border-radius: 5px; flex-shrink: 0;
+  }
+  .opt-elim-btn:hover { background: rgba(239,68,68,0.18); color: #fca5a5; }
+
+  /* Listening Audio Bar */
+  .audio-bar {
+    background: linear-gradient(135deg, rgba(30,41,59,0.95), rgba(15,23,42,0.95));
+    border: 1px solid rgba(56,189,248,0.35); border-radius: 13px;
+    padding: 13px 16px; margin-bottom: 14px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 12px;
+    position: sticky; top: 58px; z-index: 25;
+  }
+  .audio-bar audio { flex: 1; min-width: 220px; height: 36px; }
+  .audio-meta { font-size: 0.78rem; color: var(--muted); }
+  .audio-drop {
+    border: 1px dashed rgba(56,189,248,0.55); border-radius: 10px; padding: 6px 12px;
+    background: rgba(56,189,248,0.08); color: var(--accent); font-size: 0.8rem; font-weight: 700;
+    cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .audio-drop:hover { background: rgba(56,189,248,0.16); }
+
+  /* Banked Cloze (Sec A) */
+  .blank-slot {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 1px 9px; margin: 0 3px; border-radius: 7px; cursor: pointer;
+    border: 1.5px solid var(--accent); background: rgba(56,189,248,0.12);
+    color: var(--accent); font-weight: 800; font-size: 0.88rem; vertical-align: baseline;
+    transition: all .12s;
+  }
+  .blank-slot.active-blank {
+    background: var(--accent); color: #0f172a; box-shadow: 0 0 0 3px rgba(56,189,248,0.3);
+  }
+  .blank-slot.filled { background: rgba(34,197,94,0.16); border-color: rgba(34,197,94,0.6); color: #bbf7d0; }
+  .blank-slot.rev-right { background: rgba(34,197,94,0.22); border-color: var(--green); color: #bbf7d0; }
+  .blank-slot.rev-wrong { background: rgba(239,68,68,0.22); border-color: var(--red); color: #fecaca; }
+
+  .word-bank-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px;
+    margin-top: 12px;
+  }
+  .wb-chip {
+    background: var(--card2); border: 1px solid var(--border); border-radius: 9px;
+    padding: 7px 10px; font-size: 0.85rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px; transition: all .12s;
+  }
+  .wb-chip:hover { border-color: var(--accent); }
+  .wb-chip.used { opacity: 0.45; border-style: dashed; }
+  .wb-chip.eliminated { opacity: 0.35; text-decoration: line-through; }
+  .wb-chip b { color: var(--accent); margin-right: 4px; }
+
+  /* Section B Matching Picker */
+  .match-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .match-pill {
+    min-width: 29px; height: 27px; border-radius: 7px; border: 1px solid var(--border);
+    background: rgba(15,23,42,0.65); color: #cbd5e1; font-size: 0.78rem; font-weight: 800;
+    cursor: pointer; transition: all .12s;
+  }
+  .match-pill:hover { border-color: var(--accent); color: #fff; }
+  .match-pill.selected { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+  .match-pill.eliminated { opacity: 0.32; text-decoration: line-through; }
+  .match-pill.ans-right { background: var(--green) !important; color: #052e16 !important; border-color: var(--green) !important; opacity: 1 !important; text-decoration: none !important; }
+  .match-pill.ans-wrong { background: var(--red) !important; color: #fff !important; border-color: var(--red) !important; }
+
+  /* Writing & Translation Editors */
+  .essay-area {
+    width: 100%; min-height: 290px; background: #0b1220; color: #f8fafc;
+    border: 1.5px solid var(--border); border-radius: 12px; padding: 15px 17px;
+    font-size: 0.98rem; line-height: 1.8; resize: vertical; outline: none;
+  }
+  .essay-area:focus { border-color: var(--accent); }
+  .editor-meta {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 10px; margin-top: 9px; font-size: 0.8rem; color: var(--muted);
+  }
+  .no-spell-badge {
+    background: rgba(245,158,11,0.14); color: #fde68a; border: 1px solid rgba(245,158,11,0.35);
+    padding: 2px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+  }
+
+  /* Review Metadata Strip inside each Q card */
+  .rev-strip {
+    margin-top: 9px; padding-top: 9px; border-top: 1px dashed var(--border);
+    font-size: 0.79rem; color: #cbd5e1; display: flex; flex-direction: column; gap: 7px;
+  }
+  .rev-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .tag-chip {
+    font-size: 0.72rem; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+    border: 1px solid var(--border); background: rgba(15,23,42,0.7); color: var(--muted);
+  }
+  .tag-chip.good { color: #86efac; border-color: rgba(34,197,94,0.45); background: rgba(34,197,94,0.12); }
+  .tag-chip.bad { color: #fca5a5; border-color: rgba(239,68,68,0.45); background: rgba(239,68,68,0.12); }
+  .tag-chip.warn { color: #fde68a; border-color: rgba(245,158,11,0.45); background: rgba(245,158,11,0.14); }
+  .tag-chip.info { color: #bae6fd; border-color: rgba(56,189,248,0.45); background: rgba(56,189,248,0.12); }
+
+  .cause-btn {
+    font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; cursor: pointer;
+    background: rgba(15,23,42,0.6); color: var(--muted); border: 1px solid var(--border);
+  }
+  .cause-btn:hover { color: var(--text); border-color: var(--muted); }
+  .cause-btn.on { background: rgba(239,68,68,0.2); color: #fecaca; border-color: var(--red); font-weight: 700; }
+
+  /* Diagnostic Dashboard */
+  .kpi-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px;
+    margin-bottom: 16px;
+  }
+  .kpi-box {
+    background: var(--card2); border: 1px solid var(--border); border-radius: 12px;
+    padding: 13px 15px;
+  }
+  .kpi-label { font-size: 0.76rem; color: var(--muted); margin-bottom: 4px; }
+  .kpi-val { font-size: 1.55rem; font-weight: 800; line-height: 1.2; }
+  .kpi-sub { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+
+  .matrix-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 10px;
+  }
+  .matrix-cell {
+    border-radius: 12px; padding: 13px 15px; border: 1px solid var(--border);
+    background: var(--card2);
+  }
+  .matrix-cell.c-blind { border-color: rgba(239,68,68,0.55); background: rgba(239,68,68,0.08); }
+  .matrix-cell.c-lucky { border-color: rgba(245,158,11,0.55); background: rgba(245,158,11,0.08); }
+  .matrix-cell.c-gap { border-color: rgba(168,85,247,0.5); background: rgba(168,85,247,0.07); }
+  .matrix-cell.c-solid { border-color: rgba(34,197,94,0.45); background: rgba(34,197,94,0.07); }
+  .matrix-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .matrix-title { font-size: 0.9rem; font-weight: 800; }
+  .matrix-cnt { font-size: 1.2rem; font-weight: 800; }
+  .q-pill-list { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .q-jump {
+    padding: 2px 8px; border-radius: 7px; font-size: 0.75rem; font-weight: 700; cursor: pointer;
+    border: 1px solid var(--border); background: rgba(15,23,42,0.75); color: var(--text);
+  }
+  .q-jump:hover { border-color: var(--accent); color: var(--accent); }
+
+  .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 0.82rem; }
+  .bar-lbl { width: 125px; flex-shrink: 0; color: #cbd5e1; font-weight: 600; }
+  .bar-track { flex: 1; height: 10px; background: #0b1220; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; background: var(--accent); }
+  .bar-fill.over { background: var(--red); }
+  .bar-fill.ok { background: var(--green); }
+  .bar-num { width: 120px; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.78rem; }
+
+  .flip-item {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 8px 11px; border-radius: 9px; background: rgba(15,23,42,0.55); border: 1px solid var(--border);
+    margin-bottom: 7px; font-size: 0.83rem;
+  }
+
+  /* Floating Text-Selection Vocab Popover */
+  .sel-popover {
+    position: fixed; z-index: 90; display: none; align-items: center; gap: 6px;
+    background: #0b1220; border: 1px solid var(--amber); border-radius: 999px;
+    padding: 5px 10px; box-shadow: 0 10px 28px rgba(0,0,0,0.6);
+  }
+  .sel-popover button {
+    background: transparent; border: none; color: #fde68a; font-size: 0.78rem; font-weight: 700;
+    cursor: pointer; padding: 2px 6px; border-radius: 999px;
+  }
+  .sel-popover button:hover { background: rgba(245,158,11,0.2); }
+
+  /* Floating Vocab Drawer Button & Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 80; background: rgba(2,6,23,0.78); backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    width: 100%; max-width: 560px; max-height: 85vh; overflow-y: auto; padding: 20px;
+  }
+  .modal-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--border);
+  }
+  .modal-input {
+    width: 100%; background: #0b1220; color: var(--text); border: 1px solid var(--border);
+    border-radius: 9px; padding: 8px 11px; font-size: 0.88rem; margin-bottom: 10px;
+  }
+  .vocab-item {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+    padding: 8px 10px; border-radius: 9px; background: rgba(15,23,42,0.6);
+    border: 1px solid var(--border); margin-bottom: 7px; font-size: 0.84rem;
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+    background: #0b1220; color: #f8fafc; border: 1px solid var(--accent);
+    padding: 9px 16px; border-radius: 999px; font-size: 0.84rem; font-weight: 700;
+    z-index: 100; display: none; box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  }
+
+  /* Answer Sheet Quick Map */
+  .q-map {
+    display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 12px;
+  }
+  .qm-dot {
+    width: 28px; height: 24px; border-radius: 6px; font-size: 0.72rem; font-weight: 700;
+    background: rgba(15,23,42,0.7); border: 1px solid var(--border); color: var(--muted);
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .qm-dot.done { background: rgba(56,189,248,0.22); border-color: var(--accent); color: #e0f2fe; }
+  .qm-dot.unsure { border-color: var(--amber); color: #fde68a; }
+  .qm-dot.guess { border-color: var(--purple); color: #e9d5ff; }
+  .qm-dot.rev-ok { background: rgba(34,197,94,0.22); border-color: var(--green); color: #bbf7d0; }
+  .qm-dot.rev-bad { background: rgba(239,68,68,0.24); border-color: var(--red); color: #fecaca; }
+  .qm-dot.rev-lucky { background: rgba(245,158,11,0.25); border-color: var(--amber); color: #fde68a; }
+
+  .hint-bar {
+    font-size: 0.78rem; color: var(--muted); background: rgba(15,23,42,0.5);
+    border: 1px solid var(--border); border-radius: 9px; padding: 7px 12px; margin-bottom: 12px;
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+  }
+  .hint-bar kbd {
+    background: var(--card); border: 1px solid var(--border); border-radius: 4px;
+    padding: 0 5px; font-size: 0.72rem; color: var(--text);
+  }
+
+  .sample-box {
+    background: rgba(34,197,94,0.07); border: 1px solid rgba(34,197,94,0.35);
+    border-radius: 10px; padding: 12px 14px; font-size: 0.88rem; color: #dcfce7;
+    white-space: pre-wrap; margin-top: 10px;
+  }
+
+  @media (max-width: 920px) {
+    .split-pane { grid-template-columns: 1fr; }
+    .pane-scroll { max-height: none; overflow: visible; padding-right: 0; }
+    .matrix-grid { grid-template-columns: 1fr; }
+    .audio-bar { position: static; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <a class="pill-btn ghost" href="index.html">← 刷词器</a>
+      <h1>📝 CET-6 全真模考与过程诊断</h1>
+      <select id="paperSelect" class="paper-select" onchange="onSwitchPaper(this.value)"></select>
+    </div>
+    <div class="top-controls">
+      <div class="timer-pill" id="timerPill" title="点击暂停或继续计时" onclick="toggleExamTimer()">
+        <span id="timerIcon">▶</span>
+        <span id="timerDisplay">00:00</span>
+      </div>
+      <button class="pill-btn amber" onclick="openVocabModal()">🔖 生词 (<span id="vocabCnt">0</span>)</button>
+      <button class="pill-btn purple" onclick="openHistoryModal()">📜 记录 (<span id="histCnt">0</span>)</button>
+      <button class="pill-btn" id="btnAuth" onclick="openAuthModal()">👤 <span id="authLabel">登录/同步</span></button>
+      <button class="pill-btn green" id="btnSubmitExam" onclick="submitExam()">✅ 交卷诊断</button>
+    </div>
+  </div>
+</header>
+
+<nav class="section-nav" id="sectionNav"></nav>
+
+<main class="main" id="mainRoot">
+  <div class="card">正在加载真题题面…</div>
+</main>
+
+<!-- Floating Text-Selection Vocab Popover -->
+<div class="sel-popover" id="selPopover">
+  <button id="btnSelMark" onclick="markSelectedWord()">🔖 标为生词</button>
+  <button id="btnSelSpeak" onclick="speakSelectedWord()">🔊 发音</button>
+</div>
+
+<!-- Vocab Highlights Modal -->
+<div class="modal-backdrop" id="vocabModal" onclick="if(event.target===this) closeModal('vocabModal')">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>🔖 本卷划词生词本</h3>
+      <button class="pill-btn ghost" onclick="closeModal('vocabModal')">关闭</button>
+    </div>
+    <p style="font-size:0.82rem;color:var(--muted);margin-bottom:10px;">
+      做题时在任意英文段落或选项中<strong>鼠标选中单词</strong>即可一键标为生词；完成后可一键回流到「原子刷词器」的六级复习队列中。
+    </p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+      <button class="pill-btn green" onclick="syncVocabToTrainer()">📤 一键同步到刷词器</button>
+      <button class="pill-btn" onclick="copyVocabList()">📋 复制生词表</button>
+      <button class="pill-btn ghost" onclick="addManualVocab()">＋ 手动加词</button>
+    </div>
+    <div id="vocabSyncMsg" style="font-size:0.8rem;margin-bottom:10px;color:#86efac;"></div>
+    <div id="vocabListBody"></div>
+  </div>
+</div>
+
+<!-- Attempt History Modal -->
+<div class="modal-backdrop" id="historyModal" onclick="if(event.target===this) closeModal('historyModal')">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>📜 历史模考与诊断记录</h3>
+      <button class="pill-btn ghost" onclick="closeModal('historyModal')">关闭</button>
+    </div>
+    <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;">
+      <button class="pill-btn" onclick="pullCloudAttempts(false)">☁️ 拉取云端记录</button>
+      <button class="pill-btn amber" onclick="startFreshAttempt()">🔄 本卷重新开考</button>
+    </div>
+    <div id="historyListBody"></div>
+  </div>
+</div>
+
+<!-- Cloud Auth Modal (reuses vocab-trainer Firebase account) -->
+<div class="modal-backdrop" id="authModal" onclick="if(event.target===this) closeModal('authModal')">
+  <div class="modal-box" style="max-width:430px;">
+    <div class="modal-head">
+      <h3>☁️ 账号与云端同步</h3>
+      <button class="pill-btn ghost" onclick="closeModal('authModal')">关闭</button>
+    </div>
+    <p style="font-size:0.82rem;color:var(--muted);margin-bottom:12px;">
+      与「原子刷词器」共用同一套 Google Firebase 账号。模考记录独立保存在云端，绝不覆盖你的背词进度。
+    </p>
+    <div id="authLoggedBox" style="display:none;">
+      <p id="authLoggedInfo" style="color:#86efac;font-weight:700;margin-bottom:12px;"></p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="pill-btn green" onclick="pushCloudAttempts(false)">☁️ 立即云端备份</button>
+        <button class="pill-btn" onclick="pullCloudAttempts(false)">⬇ 从云端拉取</button>
+        <button class="pill-btn red" onclick="logoutCloud()">退出账号</button>
+      </div>
+    </div>
+    <div id="authForm">
+      <input class="modal-input" id="inpUser" placeholder="用户名（与刷词器相同）">
+      <input class="modal-input" id="inpPass" type="password" placeholder="密码（至少 4 位）">
+      <button class="pill-btn green" style="width:100%;justify-content:center;padding:9px;" onclick="loginCloud()">🔑 登录并同步模考记录</button>
+      <p style="font-size:0.76rem;color:var(--muted);margin-top:8px;">新用户可直接去 <a href="index.html" style="color:var(--accent);text-decoration:underline;">刷词器首页</a> 注册，或直接输入新用户名/密码自动创建。</p>
+    </div>
+    <div id="authStatusMsg" style="font-size:0.8rem;margin-top:10px;color:var(--muted);"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PAPERS = [
+  { id: "cet6_2026_06_1", label: "2026年6月六级真题（第1套）" },
+  { id: "cet6_2025_12_1", label: "2025年12月六级真题（第1套）" },
+  { id: "cet6_2025_06_1", label: "2025年6月六级真题（第1套）" },
+  { id: "cet6_2024_12_1", label: "2024年12月六级真题（第1套）" }
+];
+
+const SECTIONS = [
+  { id: "writing", label: "Part I 写作", budgetMin: 30 },
+  { id: "listening", label: "Part II 听力 (1–25)", budgetMin: 30 },
+  { id: "readingC", label: "阅读精读 (46–55)", budgetMin: 20 },
+  { id: "readingB", label: "阅读匹配 (36–45)", budgetMin: 15 },
+  { id: "translation", label: "Part IV 翻译", budgetMin: 25 },
+  { id: "readingA", label: "选词填空 (26–35)", budgetMin: 8 }
+];
+
+const ERROR_CAUSES = [
+  "生词/熟词僻义",
+  "干扰项陷阱",
+  "同义替换未识",
+  "连读/走神断片",
+  "长难句误读",
+  "改错手",
+  "时间不足蒙题"
+];
+
+const DEFAULT_FIREBASE = {
+  projectId: "vocab-trainer-b9016",
+  apiKey: "AIzaSyCoXDa2BuxY9jGK6SoG0d1d5vMDeabGYXQ"
+};
+const CLOUD_CFG_KEY = "cet6_firebase_cfg_v1";
+const ATTEMPTS_KEY = "cet6_exam_attempts_v1";
+const VOCAB_STORAGE_KEY = "cet6_atomic_vocab_v1";
+const CUSTOM_VOCAB_KEY = "cet6_exam_custom_vocab_v1";
+
+window.__CET6_EXAMS__ = window.__CET6_EXAMS__ || {};
+
+let currentPaperId = PAPERS[0].id;
+let currentPaper = null;
+let currentTab = "writing"; // section id or "report"
+let activeBlankNum = 26;
+let focusedQNum = null;
+let reviewFilter = "all"; // all | wrong | blind | lucky | flipped | vocab
+
+// Live timer & local audio
+let timerRunning = false;
+let tickInterval = null;
+let lastQFocusTs = 0;
+let audioObjectUrl = null;
+let audioEl = null;
+let lastAudioTime = 0;
+let lastWritingKeyTs = 0;
+let lastTransKeyTs = 0;
+let pendingSelection = { text: "", context: "", source: "" };
+let cloudCfg = { projectId: "", apiKey: "", syncId: "", displayName: "", passHash: "" };
+let attempts = [];
+let toastTimer = null;
+
+function makeFreshSession(paperId) {
+  return {
+    id: `${paperId}_${Date.now()}`,
+    paperId,
+    startedAt: Date.now(),
+    submittedAt: 0,
+    submitted: false,
+    elapsedSec: 0,
+    sectionSec: { writing: 0, listening: 0, readingA: 0, readingB: 0, readingC: 0, translation: 0 },
+    answers: {},      // num -> "A".."O"
+    history: {},      // num -> [{ ans, ts, audioSec }]
+    eliminated: {},   // num -> ["A", "C"]
+    confidence: {},   // num -> "sure" | "unsure" | "guess"
+    dwellMs: {},      // num -> ms
+    causes: {},       // num -> ["生词/熟词僻义", ...]
+    audioReplays: [], // [{ from, to, ts }]
+    writingText: "",
+    writingPauses: [], // [{ sec, snippet }]
+    writingBackspaces: 0,
+    writingScore: 10,
+    translationText: "",
+    translationPauses: [],
+    translationBackspaces: 0,
+    translationScore: 10,
+    vocab: []         // [{ word, context, source, ts }]
+  };
+}
+
+let session = makeFreshSession(currentPaperId);
+
+function draftKey(paperId) { return `cet6_exam_draft_v1_${paperId}`; }
+
+function showToast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.style.display = "block";
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { el.style.display = "none"; }, 2600);
+}
+
+function escapeHtml(s) {
+  return String(s || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function fmtSec(sec) {
+  sec = Math.max(0, Math.floor(sec || 0));
+  const m = String(Math.floor(sec / 60)).padStart(2, "0");
+  const s = String(sec % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
+
+function countEnglishWords(text) {
+  const m = String(text || "").trim().match(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g);
+  return m ? m.length : 0;
+}
+
+// --- Lazy Load Paper JS ---
+function loadPaperScript(paperId) {
+  return new Promise((resolve, reject) => {
+    if (window.__CET6_EXAMS__[paperId]) return resolve(window.__CET6_EXAMS__[paperId]);
+    const s = document.createElement("script");
+    s.src = `exams/${paperId}.js`;
+    s.onload = () => {
+      if (window.__CET6_EXAMS__[paperId]) resolve(window.__CET6_EXAMS__[paperId]);
+      else reject(new Error("题库加载失败"));
+    };
+    s.onerror = () => reject(new Error(`无法加载 exams/${paperId}.js`));
+    document.head.appendChild(s);
+  });
+}
+
+function loadCet6BookScript() {
+  return new Promise((resolve, reject) => {
+    if (window.BOOKS && window.BOOKS.cet6) return resolve(window.BOOKS.cet6);
+    window.BOOKS = window.BOOKS || {};
+    const s = document.createElement("script");
+    s.src = "books/cet6.js";
+    s.onload = () => {
+      if (window.BOOKS && window.BOOKS.cet6) resolve(window.BOOKS.cet6);
+      else reject(new Error("词书加载失败"));
+    };
+    s.onerror = () => reject(new Error("无法加载 books/cet6.js"));
+    document.head.appendChild(s);
+  });
+}
+
+// --- Persistence ---
+function saveDraft() {
+  try {
+    localStorage.setItem(draftKey(currentPaperId), JSON.stringify(session));
+  } catch (e) {}
+}
+
+function loadDraftOrNew(paperId) {
+  try {
+    const raw = localStorage.getItem(draftKey(paperId));
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.paperId === paperId) {
+        return Object.assign(makeFreshSession(paperId), parsed);
+      }
+    }
+  } catch (e) {}
+  return makeFreshSession(paperId);
+}
+
+function loadAttempts() {
+  try {
+    const raw = localStorage.getItem(ATTEMPTS_KEY);
+    if (raw) {
+      const arr = JSON.parse(raw);
+      if (Array.isArray(arr)) attempts = arr;
+    }
+  } catch (e) {}
+  document.getElementById("histCnt").textContent = attempts.length;
+}
+
+function saveAttempts() {
+  try {
+    localStorage.setItem(ATTEMPTS_KEY, JSON.stringify(attempts));
+  } catch (e) {}
+  document.getElementById("histCnt").textContent = attempts.length;
+}
+
+// --- Timer ---
+function startExamTimer() {
+  if (session.submitted) return;
+  timerRunning = true;
+  updateTimerUI();
+  if (!tickInterval) {
+    tickInterval = setInterval(() => {
+      if (!timerRunning || session.submitted) return;
+      session.elapsedSec += 1;
+      if (SECTIONS.some(s => s.id === currentTab)) {
+        session.sectionSec[currentTab] = (session.sectionSec[currentTab] || 0) + 1;
+      }
+      if (session.elapsedSec % 5 === 0) saveDraft();
+      updateTimerUI();
+    }, 1000);
+  }
+}
+
+function toggleExamTimer() {
+  if (session.submitted) return;
+  if (timerRunning) {
+    timerRunning = false;
+    saveDraft();
+    updateTimerUI();
+  } else {
+    startExamTimer();
+  }
+}
+
+function updateTimerUI() {
+  const pill = document.getElementById("timerPill");
+  document.getElementById("timerIcon").textContent = session.submitted ? "🏁" : (timerRunning ? "⏸" : "▶");
+  document.getElementById("timerDisplay").textContent = fmtSec(session.elapsedSec);
+  pill.classList.remove("warn", "over");
+  if (session.elapsedSec >= 125 * 60) pill.classList.add("over");
+  else if (session.elapsedSec >= 110 * 60) pill.classList.add("warn");
+}
+
+// --- Dwell Time Tracking ---
+function touchQuestion(qNum) {
+  const now = Date.now();
+  if (focusedQNum && lastQFocusTs && !session.submitted) {
+    const delta = Math.min(180000, now - lastQFocusTs);
+    session.dwellMs[focusedQNum] = (session.dwellMs[focusedQNum] || 0) + delta;
+  }
+  focusedQNum = qNum;
+  lastQFocusTs = now;
+  if (!timerRunning && !session.submitted) startExamTimer();
+}
+
+// --- Objective Answer Actions (Flip Trail, Elimination, Confidence) ---
+function selectOption(qNum, letter) {
+  if (session.submitted) return;
+  touchQuestion(qNum);
+  const key = String(qNum);
+  const prev = session.answers[key];
+  if (prev === letter) return;
+  session.answers[key] = letter;
+  if (!Array.isArray(session.history[key])) session.history[key] = [];
+  const aSec = (qNum <= 25 && audioEl && !isNaN(audioEl.currentTime)) ? Number(audioEl.currentTime.toFixed(1)) : null;
+  session.history[key].push({ ans: letter, ts: Date.now(), audioSec: aSec });
+  // If previously eliminated, un-eliminate
+  if (Array.isArray(session.eliminated[key])) {
+    session.eliminated[key] = session.eliminated[key].filter(x => x !== letter);
+  }
+  saveDraft();
+  renderSectionNav();
+  renderMain();
+}
+
+function toggleEliminate(qNum, letter, evt) {
+  if (evt) { evt.preventDefault(); evt.stopPropagation(); }
+  if (session.submitted) return;
+  touchQuestion(qNum);
+  const key = String(qNum);
+  const arr = Array.isArray(session.eliminated[key]) ? session.eliminated[key] : [];
+  if (arr.includes(letter)) {
+    session.eliminated[key] = arr.filter(x => x !== letter);
+  } else {
+    arr.push(letter);
+    session.eliminated[key] = arr;
+  }
+  saveDraft();
+  renderMain();
+}
+
+function toggleConfidence(qNum, level, evt) {
+  if (evt) evt.stopPropagation();
+  const key = String(qNum);
+  session.confidence[key] = (session.confidence[key] === level) ? "sure" : level;
+  saveDraft();
+  if (session.submitted) persistCurrentIntoAttempts();
+  renderMain();
+}
+
+function toggleErrorCause(qNum, cause) {
+  const key = String(qNum);
+  const arr = Array.isArray(session.causes[key]) ? session.causes[key] : [];
+  if (arr.includes(cause)) session.causes[key] = arr.filter(x => x !== cause);
+  else { arr.push(cause); session.causes[key] = arr; }
+  saveDraft();
+  persistCurrentIntoAttempts();
+  renderMain();
+}
+
+function fillBlank(wordLetter) {
+  if (session.submitted) return;
+  selectOption(activeBlankNum, wordLetter);
+  // Advance to next unfilled blank in 26..35
+  for (let n = activeBlankNum + 1; n <= 35; n++) {
+    if (!session.answers[String(n)]) { activeBlankNum = n; renderMain(); return; }
+  }
+}
+
+// --- Writing / Translation Telemetry (Spellcheck Off + Pause Hotspots) ---
+function onEditorInput(kind, el) {
+  if (!timerRunning && !session.submitted) startExamTimer();
+  const now = Date.now();
+  const text = el.value;
+  if (kind === "writing") {
+    if (lastWritingKeyTs && now - lastWritingKeyTs > 5000 && text.trim().length > 10) {
+      const sec = Math.round((now - lastWritingKeyTs) / 1000);
+      const snippet = text.trim().slice(-42);
+      session.writingPauses.push({ sec, snippet });
+      if (session.writingPauses.length > 30) session.writingPauses.shift();
+    }
+    lastWritingKeyTs = now;
+    session.writingText = text;
+    const wc = document.getElementById("writingWc");
+    if (wc) wc.textContent = countEnglishWords(text);
+  } else {
+    if (lastTransKeyTs && now - lastTransKeyTs > 5000 && text.trim().length > 10) {
+      const sec = Math.round((now - lastTransKeyTs) / 1000);
+      const snippet = text.trim().slice(-42);
+      session.translationPauses.push({ sec, snippet });
+      if (session.translationPauses.length > 30) session.translationPauses.shift();
+    }
+    lastTransKeyTs = now;
+    session.translationText = text;
+    const tc = document.getElementById("transWc");
+    if (tc) tc.textContent = countEnglishWords(text);
+  }
+  saveDraft();
+}
+
+function onEditorKeydown(kind, e) {
+  if (e.key === "Backspace" || e.key === "Delete") {
+    if (kind === "writing") session.writingBackspaces += 1;
+    else session.translationBackspaces += 1;
+  }
+}
+
+// --- Highlighted Vocab Marking (Text Selection) ---
+function highlightPassageText(rawText) {
+  let html = escapeHtml(rawText);
+  const words = Array.from(new Set(session.vocab.map(v => v.word).filter(w => w && w.length >= 2)));
+  if (!words.length) return html;
+  words.sort((a, b) => b.length - a.length);
+  const escaped = words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  const re = new RegExp(`\\b(${escaped.join("|")})\\b`, "gi");
+  return html.replace(re, '<mark class="vocab-hl" title="已标生词">$1</mark>');
+}
+
+function handleTextSelection() {
+  const sel = window.getSelection();
+  const pop = document.getElementById("selPopover");
+  if (!sel || sel.isCollapsed) { pop.style.display = "none"; return; }
+  const txt = sel.toString().trim();
+  if (!txt || txt.length > 48 || !/[A-Za-z]{2,}/.test(txt)) { pop.style.display = "none"; return; }
+  // Ignore selections inside textareas/inputs
+  const node = sel.anchorNode;
+  const el = node && (node.nodeType === 1 ? node : node.parentElement);
+  if (!el || el.closest("textarea, input, .modal-box, .topbar")) { pop.style.display = "none"; return; }
+  const range = sel.getRangeAt(0);
+  const rect = range.getBoundingClientRect();
+  if (!rect.width && !rect.height) { pop.style.display = "none"; return; }
+
+  const cleanWord = txt.replace(/^[^A-Za-z]+|[^A-Za-z'-]+$/g, "");
+  if (cleanWord.length < 2) { pop.style.display = "none"; return; }
+
+  const blockText = (el.closest(".passage-p, .q-card, .directions") || el).textContent || "";
+  const sourceEl = el.closest("[data-source]");
+  pendingSelection = {
+    text: cleanWord,
+    context: blockText.trim().slice(0, 140),
+    source: sourceEl ? sourceEl.getAttribute("data-source") : currentTab
+  };
+  pop.style.left = `${Math.max(12, Math.min(window.innerWidth - 180, rect.left + rect.width / 2 - 75))}px`;
+  pop.style.top = `${Math.max(12, rect.top - 42)}px`;
+  pop.style.display = "inline-flex";
+}
+
+function markSelectedWord() {
+  const pop = document.getElementById("selPopover");
+  pop.style.display = "none";
+  if (!pendingSelection.text) return;
+  const w = pendingSelection.text;
+  if (!session.vocab.some(v => v.word.toLowerCase() === w.toLowerCase())) {
+    session.vocab.push({
+      word: w,
+      context: pendingSelection.context,
+      source: pendingSelection.source,
+      ts: Date.now()
+    });
+    saveDraft();
+    if (session.submitted) persistCurrentIntoAttempts();
+    document.getElementById("vocabCnt").textContent = session.vocab.length;
+    showToast(`🔖 已标生词：${w}`);
+    renderMain();
+  } else {
+    showToast(`「${w}」已在生词本中`);
+  }
+  window.getSelection().removeAllRanges();
+}
+
+function speakWord(w) {
+  if (!w) return;
+  try {
+    const a = new Audio(`https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(w)}&type=2`);
+    a.play().catch(() => {});
+  } catch (e) {}
+}
+
+function speakSelectedWord() {
+  if (pendingSelection.text) speakWord(pendingSelection.text);
+}
+
+// --- Local MP3 Audio Handling ---
+function onPickAudioFile(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  if (audioObjectUrl) URL.revokeObjectURL(audioObjectUrl);
+  audioObjectUrl = URL.createObjectURL(file);
+  session._audioName = file.name;
+  showToast(`🎧 已加载本地音频：${file.name}`);
+  renderMain();
+}
+
+function bindAudioEvents() {
+  audioEl = document.getElementById("listeningAudio");
+  if (!audioEl) return;
+  lastAudioTime = audioEl.currentTime || 0;
+  audioEl.addEventListener("play", () => {
+    if (!timerRunning && !session.submitted) startExamTimer();
+  });
+  audioEl.addEventListener("timeupdate", () => {
+    if (!audioEl.seeking) lastAudioTime = audioEl.currentTime;
+  });
+  audioEl.addEventListener("seeked", () => {
+    const nowT = audioEl.currentTime;
+    if (lastAudioTime - nowT >= 2.5) {
+      session.audioReplays.push({
+        from: Number(lastAudioTime.toFixed(1)),
+        to: Number(nowT.toFixed(1)),
+        ts: Date.now()
+      });
+      saveDraft();
+      if (session.submitted) persistCurrentIntoAttempts();
+    }
+    lastAudioTime = nowT;
+  });
+}
+
+function jumpAudio(delta) {
+  if (!audioEl) return;
+  audioEl.currentTime = Math.max(0, (audioEl.currentTime || 0) + delta);
+}
+
+function setAudioRate(r) {
+  if (audioEl) audioEl.playbackRate = Number(r);
+}
+
+// --- Analytics & Grading Engine ---
+function analyzeSession() {
+  const keys = currentPaper.answers || {};
+  const details = [];
+  let lRaw = 0, rRaw = 0;
+  let secStats = {
+    listening: { right: 0, total: 25 },
+    readingA: { right: 0, total: 10 },
+    readingB: { right: 0, total: 10 },
+    readingC: { right: 0, total: 10 }
+  };
+  const matrix = { blind: [], lucky: [], gap: [], solid: [] };
+  const flips = []; // { num, chain, correct, outcome: 'fix'|'ruin'|'still_wrong', elim }
+
+  for (let num = 1; num <= 55; num++) {
+    const k = String(num);
+    const correct = keys[k] || "";
+    const chosen = session.answers[k] || "";
+    const isRight = chosen && chosen === correct;
+    const conf = session.confidence[k] || "sure";
+    const hist = Array.isArray(session.history[k]) ? session.history[k] : [];
+    const elim = Array.isArray(session.eliminated[k]) ? session.eliminated[k] : [];
+    const sec = num <= 25 ? "listening" : num <= 35 ? "readingA" : num <= 45 ? "readingB" : "readingC";
+
+    if (isRight) {
+      secStats[sec].right += 1;
+      if (num <= 15) lRaw += 1;
+      else if (num <= 25) lRaw += 2;
+      else if (num <= 35) rRaw += 0.5;
+      else if (num <= 45) rRaw += 1;
+      else rRaw += 2;
+    }
+
+    let quad = "solid";
+    if (isRight && conf === "sure") quad = "solid";
+    else if (isRight && conf !== "sure") quad = "lucky";
+    else if (!isRight && conf === "sure") quad = "blind";
+    else quad = "gap";
+    matrix[quad].push(num);
+
+    let flipOutcome = null;
+    if (hist.length >= 2) {
+      const firstAns = hist[0].ans;
+      const finalAns = hist[hist.length - 1].ans;
+      if (firstAns !== correct && finalAns === correct) flipOutcome = "fix";
+      else if (firstAns === correct && finalAns !== correct) flipOutcome = "ruin";
+      else flipOutcome = "still_wrong";
+      flips.push({
+        num,
+        chain: hist.map(h => h.ans),
+        correct,
+        outcome: flipOutcome,
+        elim,
+        conf
+      });
+    }
+
+    details.push({
+      num, sec, chosen, correct, isRight, conf, quad, hist, elim, flipOutcome,
+      dwellSec: Math.round((session.dwellMs[num] || 0) / 1000),
+      causes: session.causes[k] || []
+    });
+  }
+
+  // Empirical CET-6 710-scale mapping
+  const listen710 = Math.round((lRaw / 35) * 178.5 + (lRaw > 0 ? 70 : 0));
+  const read710 = Math.round((rRaw / 35) * 178.5 + (rRaw > 0 ? 70 : 0));
+  const write710 = Math.round(((session.writingScore || 0) / 15) * 106.5);
+  const trans710 = Math.round(((session.translationScore || 0) / 15) * 106.5);
+  const total710 = Math.min(710, listen710 + read710 + write710 + trans710);
+
+  // Listening blackout / clustering analysis
+  const lAudioMarks = [];
+  for (let n = 1; n <= 25; n++) {
+    const h = session.history[String(n)];
+    if (h && h.length && h[h.length - 1].audioSec != null) {
+      lAudioMarks.push({ num: n, audioSec: h[h.length - 1].audioSec, isRight: details[n - 1].isRight });
+    }
+  }
+
+  // Error cause aggregation
+  const causeCounts = {};
+  details.forEach(d => (d.causes || []).forEach(c => { causeCounts[c] = (causeCounts[c] || 0) + 1; }));
+
+  return {
+    details, secStats, matrix, flips, lRaw, rRaw,
+    listen710, read710, write710, trans710, total710,
+    lAudioMarks, causeCounts,
+    totalRight: secStats.listening.right + secStats.readingA.right + secStats.readingB.right + secStats.readingC.right
+  };
+}
+
+// --- Submit Exam ---
+function submitExam() {
+  if (session.submitted) {
+    currentTab = "report";
+    renderSectionNav();
+    renderMain();
+    return;
+  }
+  const answered = Object.keys(session.answers).length;
+  if (answered < 55) {
+    const ok = confirm(`当前客观题已作答 ${answered}/55 题，确定立刻交卷并生成诊断报告吗？`);
+    if (!ok) return;
+  }
+  if (focusedQNum) touchQuestion(focusedQNum);
+  timerRunning = false;
+  session.submitted = true;
+  session.submittedAt = Date.now();
+  saveDraft();
+  persistCurrentIntoAttempts();
+  pushCloudAttempts(true);
+  currentTab = "report";
+  updateTimerUI();
+  renderSectionNav();
+  renderMain();
+  showToast("🏁 已交卷！过程诊断报告已生成");
+}
+
+function persistCurrentIntoAttempts() {
+  const analysis = analyzeSession();
+  const snap = Object.assign({}, session, {
+    _summary: {
+      total710: analysis.total710,
+      totalRight: analysis.totalRight,
+      blindCnt: analysis.matrix.blind.length,
+      luckyCnt: analysis.matrix.lucky.length,
+      ruinFlips: analysis.flips.filter(f => f.outcome === "ruin").length,
+      vocabCnt: session.vocab.length
+    }
+  });
+  const idx = attempts.findIndex(a => a.id === session.id);
+  if (idx >= 0) attempts[idx] = snap;
+  else attempts.unshift(snap);
+  attempts = attempts.slice(0, 30);
+  saveAttempts();
+}
+
+// --- Rendering Helpers ---
+function renderSectionNav() {
+  const nav = document.getElementById("sectionNav");
+  const countDone = (from, to) => {
+    let c = 0;
+    for (let n = from; n <= to; n++) if (session.answers[String(n)]) c++;
+    return c;
+  };
+  const badgeFor = (id) => {
+    if (id === "writing") return `${countEnglishWords(session.writingText)}词`;
+    if (id === "listening") return `${countDone(1, 25)}/25`;
+    if (id === "readingA") return `${countDone(26, 35)}/10`;
+    if (id === "readingB") return `${countDone(36, 45)}/10`;
+    if (id === "readingC") return `${countDone(46, 55)}/10`;
+    if (id === "translation") return `${countEnglishWords(session.translationText)}词`;
+    return "";
+  };
+  let html = SECTIONS.map(s => `
+    <button class="sec-tab ${currentTab === s.id ? "active" : ""}" onclick="switchTab('${s.id}')">
+      <span>${s.label}</span>
+      <span class="sub-badge">${badgeFor(s.id)} · ${fmtSec(session.sectionSec[s.id] || 0)}</span>
+    </button>
+  `).join("");
+  if (session.submitted) {
+    html += `
+      <button class="sec-tab report-tab ${currentTab === "report" ? "active" : ""}" onclick="switchTab('report')">
+        📊 过程诊断报告
+      </button>
+    `;
+  }
+  nav.innerHTML = html;
+  document.getElementById("btnSubmitExam").textContent = session.submitted ? "📊 查看诊断" : "✅ 交卷诊断";
+  document.getElementById("vocabCnt").textContent = session.vocab.length;
+}
+
+function switchTab(tabId) {
+  currentTab = tabId;
+  renderSectionNav();
+  renderMain();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderConfButtons(qNum) {
+  const c = session.confidence[String(qNum)] || "sure";
+  return `
+    <div class="conf-group">
+      <button class="conf-btn ${c === "unsure" ? "active-unsure" : ""}" onclick="toggleConfidence(${qNum},'unsure',event)" title="标记犹豫（快捷键 U）">🤔 犹豫</button>
+      <button class="conf-btn ${c === "guess" ? "active-guess" : ""}" onclick="toggleConfidence(${qNum},'guess',event)" title="标记蒙的（快捷键 G）">🎲 蒙的</button>
+    </div>
+  `;
+}
+
+function renderReviewStrip(qNum) {
+  if (!session.submitted) return "";
+  const k = String(qNum);
+  const correct = currentPaper.answers[k];
+  const chosen = session.answers[k] || "未答";
+  const isRight = chosen === correct;
+  const conf = session.confidence[k] || "sure";
+  const hist = session.history[k] || [];
+  const elim = session.eliminated[k] || [];
+  const causes = session.causes[k] || [];
+  const dwell = Math.round((session.dwellMs[qNum] || 0) / 1000);
+
+  let statusChip = "";
+  if (isRight && conf === "sure") statusChip = `<span class="tag-chip good">🟢 稳对</span>`;
+  else if (isRight && conf !== "sure") statusChip = `<span class="tag-chip warn">🟠 蒙对/犹豫对（高危假会）</span>`;
+  else if (!isRight && conf === "sure") statusChip = `<span class="tag-chip bad">🔴 自信做错（高危盲区）</span>`;
+  else statusChip = `<span class="tag-chip bad">🟡 犹豫/蒙错</span>`;
+
+  let flipChip = "";
+  if (hist.length >= 2) {
+    const chain = hist.map(h => h.ans).join(" → ");
+    const ruined = hist[0].ans === correct && chosen !== correct;
+    const fixed = hist[0].ans !== correct && chosen === correct;
+    flipChip = `<span class="tag-chip ${ruined ? "bad" : fixed ? "good" : "warn"}">🔄 改选: ${chain}${ruined ? "（一改就错！）" : fixed ? "（改对了）" : ""}</span>`;
+  }
+  const elimChip = elim.length ? `<span class="tag-chip info">✕ 已排除: ${elim.join(",")}</span>` : "";
+  const audioMark = (qNum <= 25 && hist.length && hist[hist.length - 1].audioSec != null)
+    ? `<span class="tag-chip info">🎧 音频 ${fmtSec(hist[hist.length - 1].audioSec)}</span>` : "";
+
+  const causeHtml = (!isRight || conf !== "sure") ? `
+    <div class="rev-row">
+      <span style="color:var(--muted);">错因/隐患归因：</span>
+      ${ERROR_CAUSES.map(cs => `
+        <button class="cause-btn ${causes.includes(cs) ? "on" : ""}" onclick="toggleErrorCause(${qNum},'${cs}')">${cs}</button>
+      `).join("")}
+    </div>
+  ` : "";
+
+  return `
+    <div class="rev-strip">
+      <div class="rev-row">
+        ${statusChip}
+        <span class="tag-chip">你的答案: <b>${chosen}</b> ｜ 正确答案: <b style="color:#86efac;">${correct}</b></span>
+        ${flipChip}
+        ${elimChip}
+        ${audioMark}
+        ${dwell > 0 ? `<span class="tag-chip">⏱ ${dwell}s</span>` : ""}
+      </div>
+      ${causeHtml}
+    </div>
+  `;
+}
+
+function qCardReviewClass(qNum) {
+  if (!session.submitted) return focusedQNum === qNum ? "focused" : "";
+  const k = String(qNum);
+  const isRight = session.answers[k] === currentPaper.answers[k];
+  const conf = session.confidence[k] || "sure";
+  if (!isRight) return "rev-wrong";
+  return conf === "sure" ? "rev-correct" : "rev-lucky";
+}
+
+function renderOptionRows(qNum, options, sourceTag) {
+  const k = String(qNum);
+  const chosen = session.answers[k];
+  const correct = currentPaper.answers[k];
+  const elim = session.eliminated[k] || [];
+
+  return `<div class="opt-list">` + ["A", "B", "C", "D"].map(L => {
+    let cls = "opt-row";
+    if (session.submitted) {
+      if (L === correct) cls += " ans-right";
+      else if (L === chosen && L !== correct) cls += " ans-wrong";
+      else if (elim.includes(L)) cls += " eliminated";
+    } else {
+      if (L === chosen) cls += " selected";
+      else if (elim.includes(L)) cls += " eliminated";
+    }
+    return `
+      <div class="${cls}" data-source="${sourceTag}"
+           onclick="selectOption(${qNum},'${L}')"
+           oncontextmenu="toggleEliminate(${qNum},'${L}',event)">
+        <span class="opt-key">${L}</span>
+        <span class="opt-text">${highlightPassageText(options[L] || "")}</span>
+        ${!session.submitted ? `<button class="opt-elim-btn" title="划掉排除此项（也可右键点击）" onclick="toggleEliminate(${qNum},'${L}',event)">✕</button>` : ""}
+      </div>
+    `;
+  }).join("") + `</div>`;
+}
+
+function renderQuickMap(from, to) {
+  let dots = "";
+  for (let n = from; n <= to; n++) {
+    const k = String(n);
+    let cls = "qm-dot";
+    if (session.submitted) {
+      const ok = session.answers[k] === currentPaper.answers[k];
+      const conf = session.confidence[k] || "sure";
+      cls += ok ? (conf === "sure" ? " rev-ok" : " rev-lucky") : " rev-bad";
+    } else {
+      if (session.answers[k]) cls += " done";
+      if (session.confidence[k] === "unsure") cls += " unsure";
+      if (session.confidence[k] === "guess") cls += " guess";
+    }
+    dots += `<button class="${cls}" onclick="scrollToQ(${n})">${n}</button>`;
+  }
+  return `<div class="q-map">${dots}</div>`;
+}
+
+function scrollToQ(num) {
+  if (num <= 25 && currentTab !== "listening") { currentTab = "listening"; renderSectionNav(); renderMain(); }
+  else if (num >= 26 && num <= 35 && currentTab !== "readingA") { currentTab = "readingA"; activeBlankNum = num; renderSectionNav(); renderMain(); }
+  else if (num >= 36 && num <= 45 && currentTab !== "readingB") { currentTab = "readingB"; renderSectionNav(); renderMain(); }
+  else if (num >= 46 && num <= 55 && currentTab !== "readingC") { currentTab = "readingC"; renderSectionNav(); renderMain(); }
+  setTimeout(() => {
+    const el = document.getElementById(`qcard_${num}`);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, 50);
+}
+
+// --- Section Renderers ---
+function renderWriting() {
+  const w = currentPaper.writing;
+  const wc = countEnglishWords(session.writingText);
+  return `
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">✍️ Part I · Writing（建议 30 分钟）</div>
+        <span class="no-spell-badge">🚫 已禁用浏览器拼写自动纠错（真实暴露拼写盲区）</span>
+      </div>
+      <div class="directions" data-source="Writing">${highlightPassageText(w.directions)}</div>
+      <textarea class="essay-area" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off"
+        placeholder="在此作答（请按题目要求以给定首句开头，目标 150–200 词）..."
+        oninput="onEditorInput('writing', this)"
+        onkeydown="onEditorKeydown('writing', event)"
+        ${session.submitted ? "readonly" : ""}>${escapeHtml(session.writingText)}</textarea>
+      <div class="editor-meta">
+        <span>当前词数：<b id="writingWc" style="color:${wc >= 150 && wc <= 220 ? "#86efac" : "#fde68a"};">${wc}</b> 词（要求 150–200 词）</span>
+        <span>回删次数：<b>${session.writingBackspaces}</b> ｜ >5s 构思停顿：<b>${session.writingPauses.length}</b> 次 ｜ 已用时：<b>${fmtSec(session.sectionSec.writing)}</b></span>
+      </div>
+      ${session.submitted && w.sample ? `<div class="sample-box"><b>📘 高分参考范文：</b>\n\n${escapeHtml(w.sample)}</div>` : ""}
+    </div>
+  `;
+}
+
+function renderListening() {
+  const groups = currentPaper.listening.groups;
+  const audioHint = session._audioName
+    ? `当前音频：<b>${escapeHtml(session._audioName)}</b>`
+    : `请选择本地音频 <code>${escapeHtml(currentPaper.audioFile)}</code>（仅在浏览器本地播放，绝不上传）`;
+
+  let html = `
+    <div class="audio-bar">
+      <label class="audio-drop">
+        📂 加载本地 MP3
+        <input type="file" accept="audio/*" style="display:none;" onchange="onPickAudioFile(this)">
+      </label>
+      ${audioObjectUrl ? `
+        <audio id="listeningAudio" controls src="${audioObjectUrl}"></audio>
+        <button class="pill-btn ghost" onclick="jumpAudio(-5)">⏪ -5s</button>
+        <button class="pill-btn ghost" onclick="jumpAudio(5)">⏩ +5s</button>
+        <select class="paper-select" style="padding:3px 7px;font-size:0.76rem;" onchange="setAudioRate(this.value)">
+          <option value="0.85">0.85x</option>
+          <option value="1" selected>1.0x 原速</option>
+          <option value="1.15">1.15x</option>
+        </select>
+      ` : `<div class="audio-meta">${audioHint}</div>`}
+    </div>
+    <div class="hint-bar">
+      <span>💡 操作提示：<b>左键</b>选答案（自动记录改选轨迹）；<b>右键</b>或点 <b>✕</b> 划掉排除项；点 <b>🤔 犹豫 / 🎲 蒙的</b> 标记信心；<b>划选英文词</b>可标生词。</span>
+      <span>听力进度：<b>${Object.keys(session.answers).filter(n => Number(n) <= 25).length}/25</b></span>
+    </div>
+    ${renderQuickMap(1, 25)}
+  `;
+
+  groups.forEach(g => {
+    html += `<div class="card">`;
+    html += `<div class="card-head"><div class="card-title">🎧 ${escapeHtml(g.label)} <span class="tag-chip info">${g.range}</span></div></div>`;
+    if (g.directions) html += `<div class="directions">${escapeHtml(g.directions)}</div>`;
+    html += `<p style="font-size:0.84rem;color:var(--muted);margin-bottom:10px;font-style:italic;">${escapeHtml(g.prompt)}</p>`;
+    g.questions.forEach(q => {
+      html += `
+        <div class="q-card ${qCardReviewClass(q.num)}" id="qcard_${q.num}" onclick="touchQuestion(${q.num})">
+          <div class="q-head">
+            <div class="q-num-wrap"><span class="q-num">${q.num}</span></div>
+            ${renderConfButtons(q.num)}
+          </div>
+          ${renderOptionRows(q.num, q.options, `听力 Q${q.num}`)}
+          ${renderReviewStrip(q.num)}
+        </div>
+      `;
+    });
+    html += `</div>`;
+  });
+  return html;
+}
+
+function renderReadingA() {
+  const secA = currentPaper.reading.sectionA;
+  const usedLetters = new Set();
+  for (let n = 26; n <= 35; n++) {
+    if (session.answers[String(n)]) usedLetters.add(session.answers[String(n)]);
+  }
+
+  const renderParaWithBlanks = (p) => {
+    const parts = p.split(/(___\d{2}___)/g);
+    return parts.map(part => {
+      const m = part.match(/^___(\d{2})___$/);
+      if (!m) return highlightPassageText(part);
+      const num = Number(m[1]);
+      const chosen = session.answers[String(num)];
+      const word = chosen ? secA.wordBank[chosen] : "";
+      let cls = "blank-slot";
+      if (session.submitted) {
+        cls += chosen === currentPaper.answers[String(num)] ? " rev-right" : " rev-wrong";
+      } else {
+        if (activeBlankNum === num) cls += " active-blank";
+        else if (chosen) cls += " filled";
+      }
+      return `<span class="${cls}" id="qcard_${num}" onclick="activeBlankNum=${num}; touchQuestion(${num}); renderMain();">${num}${chosen ? ` · ${chosen}) ${escapeHtml(word)}` : " · ____"}</span>`;
+    }).join("");
+  };
+
+  let bankHtml = Object.entries(secA.wordBank).map(([L, word]) => {
+    const used = usedLetters.has(L);
+    const elim = (session.eliminated[String(activeBlankNum)] || []).includes(L);
+    return `
+      <div class="wb-chip ${used ? "used" : ""} ${elim ? "eliminated" : ""}" data-source="选词词库"
+           onclick="fillBlank('${L}')"
+           oncontextmenu="toggleEliminate(${activeBlankNum},'${L}',event)">
+        <span><b>${L})</b> ${highlightPassageText(word)}</span>
+        ${used ? `<span style="font-size:0.7rem;color:var(--muted);">已用</span>` : ""}
+      </div>
+    `;
+  }).join("");
+
+  let blankControls = "";
+  for (let n = 26; n <= 35; n++) {
+    const k = String(n);
+    const chosen = session.answers[k];
+    blankControls += `
+      <div class="q-card ${qCardReviewClass(n)}" style="padding:9px 12px;" onclick="activeBlankNum=${n}; touchQuestion(${n}); renderMain();">
+        <div class="q-head" style="margin-bottom:${session.submitted ? "6px" : "0"};align-items:center;">
+          <div class="q-num-wrap" style="align-items:center;">
+            <span class="q-num">${n}</span>
+            <span style="font-size:0.86rem;font-weight:700;color:${chosen ? "#e2e8f0" : "var(--muted)"};">
+              ${chosen ? `${chosen}) ${escapeHtml(secA.wordBank[chosen] || "")}` : "点击左侧词库填入"}
+            </span>
+          </div>
+          ${renderConfButtons(n)}
+        </div>
+        ${renderReviewStrip(n)}
+      </div>
+    `;
+  }
+
+  return `
+    <div class="hint-bar">
+      <span>💡 先点击文中空格 <b>[26]–[35]</b>（当前选中：<b>第 ${activeBlankNum} 空</b>），再点击下方词库即可填入；右键词库项可排除。</span>
+      <span>选词进度：<b>${Object.keys(session.answers).filter(n => Number(n) >= 26 && Number(n) <= 35).length}/10</b></span>
+    </div>
+    ${renderQuickMap(26, 35)}
+    <div class="split-pane">
+      <div class="card pane-scroll">
+        <div class="card-head"><div class="card-title">📄 Part III · Section A 选词填空</div></div>
+        <div class="directions">${escapeHtml(secA.directions)}</div>
+        ${secA.paragraphs.map(p => `<p class="passage-p" data-source="选词填空">${renderParaWithBlanks(p)}</p>`).join("")}
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
+          <div style="font-size:0.84rem;font-weight:700;color:var(--accent);">Word Bank（点击填入第 ${activeBlankNum} 空 · 右键排除）</div>
+          <div class="word-bank-grid">${bankHtml}</div>
+        </div>
+      </div>
+      <div class="pane-scroll">
+        ${blankControls}
+      </div>
+    </div>
+  `;
+}
+
+function renderReadingB() {
+  const secB = currentPaper.reading.sectionB;
+  const labels = secB.paragraphs.map(p => p.label);
+
+  const stmtsHtml = secB.statements.map(st => {
+    const k = String(st.num);
+    const chosen = session.answers[k];
+    const correct = currentPaper.answers[k];
+    const elim = session.eliminated[k] || [];
+    const pills = labels.map(L => {
+      let cls = "match-pill";
+      if (session.submitted) {
+        if (L === correct) cls += " ans-right";
+        else if (L === chosen && L !== correct) cls += " ans-wrong";
+      } else {
+        if (L === chosen) cls += " selected";
+        else if (elim.includes(L)) cls += " eliminated";
+      }
+      return `<button class="${cls}" onclick="selectOption(${st.num},'${L}')" oncontextmenu="toggleEliminate(${st.num},'${L}',event)">${L}</button>`;
+    }).join("");
+    return `
+      <div class="q-card ${qCardReviewClass(st.num)}" id="qcard_${st.num}" onclick="touchQuestion(${st.num})">
+        <div class="q-head">
+          <div class="q-num-wrap">
+            <span class="q-num">${st.num}</span>
+            <div class="q-stem" data-source="匹配 Q${st.num}">${highlightPassageText(st.text)}</div>
+          </div>
+          ${renderConfButtons(st.num)}
+        </div>
+        <div class="match-pills">${pills}</div>
+        ${renderReviewStrip(st.num)}
+      </div>
+    `;
+  }).join("");
+
+  return `
+    <div class="hint-bar">
+      <span>💡 左右分栏对照阅读：左侧滑动读段落（划选单词可标生词），右侧点字母匹配段落（右键字母可排除）。</span>
+      <span>匹配进度：<b>${Object.keys(session.answers).filter(n => Number(n) >= 36 && Number(n) <= 45).length}/10</b></span>
+    </div>
+    ${renderQuickMap(36, 45)}
+    <div class="split-pane">
+      <div class="card pane-scroll">
+        <div class="card-head"><div class="card-title">📑 Part III · Section B 长篇匹配</div></div>
+        <div class="directions">${escapeHtml(secB.directions)}</div>
+        <div class="passage-title" data-source="长篇匹配">${highlightPassageText(secB.title)}</div>
+        ${secB.paragraphs.map(p => `
+          <p class="passage-p" data-source="匹配段 ${p.label}">
+            <span class="para-label">${p.label}</span>${highlightPassageText(p.text)}
+          </p>
+        `).join("")}
+      </div>
+      <div class="pane-scroll">${stmtsHtml}</div>
+    </div>
+  `;
+}
+
+function renderReadingC() {
+  const secC = currentPaper.reading.sectionC;
+  let html = `
+    <div class="hint-bar">
+      <span>💡 仔细阅读（每题 14.2 分，最高分值！）：左侧读文章并随时<b>划选生词</b>，右侧作答 + <b>右键排除干扰项</b> + 标 <b>🤔 犹豫 / 🎲 蒙的</b>。</span>
+      <span>精读进度：<b>${Object.keys(session.answers).filter(n => Number(n) >= 46 && Number(n) <= 55).length}/10</b></span>
+    </div>
+    ${renderQuickMap(46, 55)}
+  `;
+
+  secC.passages.forEach(p => {
+    const qsHtml = p.questions.map(q => `
+      <div class="q-card ${qCardReviewClass(q.num)}" id="qcard_${q.num}" onclick="touchQuestion(${q.num})">
+        <div class="q-head">
+          <div class="q-num-wrap">
+            <span class="q-num">${q.num}</span>
+            <div class="q-stem" data-source="${p.label} Q${q.num}">${highlightPassageText(q.stem)}</div>
+          </div>
+          ${renderConfButtons(q.num)}
+        </div>
+        ${renderOptionRows(q.num, q.options, `${p.label} Q${q.num}`)}
+        ${renderReviewStrip(q.num)}
+      </div>
+    `).join("");
+
+    html += `
+      <div class="split-pane" style="margin-bottom:18px;">
+        <div class="card pane-scroll">
+          <div class="card-head">
+            <div class="card-title">📖 ${escapeHtml(p.label)} <span class="tag-chip info">${p.range}</span></div>
+          </div>
+          ${p.paragraphs.map(para => `<p class="passage-p" data-source="${p.label}">${highlightPassageText(para)}</p>`).join("")}
+        </div>
+        <div class="pane-scroll">${qsHtml}</div>
+      </div>
+    `;
+  });
+  return html;
+}
+
+function renderTranslation() {
+  const t = currentPaper.translation;
+  const wc = countEnglishWords(session.translationText);
+  return `
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">🌏 Part IV · Translation（建议 25 分钟）</div>
+        <span class="no-spell-badge">🚫 已禁用浏览器拼写自动纠错</span>
+      </div>
+      <div class="directions">${escapeHtml(t.directions)}</div>
+      <div style="background:rgba(15,23,42,0.75);border:1px solid var(--border);border-radius:11px;padding:14px 16px;font-size:1rem;line-height:1.9;margin-bottom:14px;color:#f1f5f9;">
+        ${escapeHtml(t.passage)}
+      </div>
+      <textarea class="essay-area" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off"
+        placeholder="在此输入英文译文..."
+        oninput="onEditorInput('translation', this)"
+        onkeydown="onEditorKeydown('translation', event)"
+        ${session.submitted ? "readonly" : ""}>${escapeHtml(session.translationText)}</textarea>
+      <div class="editor-meta">
+        <span>译文字数：<b id="transWc">${wc}</b> 词</span>
+        <span>回删次数：<b>${session.translationBackspaces}</b> ｜ >5s 构思停顿：<b>${session.translationPauses.length}</b> 次 ｜ 已用时：<b>${fmtSec(session.sectionSec.translation)}</b></span>
+      </div>
+      ${session.submitted && t.sample ? `<div class="sample-box"><b>📘 高配参考译文：</b>\n\n${escapeHtml(t.sample)}</div>` : ""}
+    </div>
+  `;
+}
+
+// --- Diagnostic Report Dashboard ---
+function renderReport() {
+  const a = analyzeSession();
+  const ruinFlips = a.flips.filter(f => f.outcome === "ruin");
+  const fixFlips = a.flips.filter(f => f.outcome === "fix");
+  const stillFlips = a.flips.filter(f => f.outcome === "still_wrong");
+
+  const jumpPills = (nums) => nums.length
+    ? nums.map(n => `<button class="q-jump" onclick="scrollToQ(${n})">Q${n}</button>`).join("")
+    : `<span style="font-size:0.78rem;color:var(--muted);">无</span>`;
+
+  // Section pacing bars
+  const paceRows = SECTIONS.map(s => {
+    const spent = session.sectionSec[s.id] || 0;
+    const budgetSec = s.budgetMin * 60;
+    const pct = Math.min(100, Math.round((spent / budgetSec) * 100));
+    const over = spent > budgetSec;
+    return `
+      <div class="bar-row">
+        <span class="bar-lbl">${s.label.replace("Part ", "")}</span>
+        <div class="bar-track"><div class="bar-fill ${over ? "over" : "ok"}" style="width:${pct}%"></div></div>
+        <span class="bar-num">${fmtSec(spent)} / ${s.budgetMin}m${over ? " ⚠️" : ""}</span>
+      </div>
+    `;
+  }).join("");
+
+  // Flips detail list
+  const flipsHtml = a.flips.length ? a.flips.map(f => {
+    const tag = f.outcome === "ruin"
+      ? `<span class="tag-chip bad">❌ 一改就错（原本选对了！）</span>`
+      : f.outcome === "fix"
+      ? `<span class="tag-chip good">✅ 改对了</span>`
+      : `<span class="tag-chip warn">⚠️ 错改错</span>`;
+    return `
+      <div class="flip-item">
+        <div>
+          <button class="q-jump" style="margin-right:6px;" onclick="scrollToQ(${f.num})">Q${f.num}</button>
+          <b>${f.chain.join(" → ")}</b>
+          <span style="color:var(--muted);margin-left:8px;">正解 <b style="color:#86efac;">${f.correct}</b></span>
+          ${f.elim.length ? `<span style="color:var(--muted);margin-left:8px;">曾排除: ${f.elim.join(",")}</span>` : ""}
+        </div>
+        ${tag}
+      </div>
+    `;
+  }).join("") : `<p style="font-size:0.84rem;color:var(--muted);">本场未发生选项改选。</p>`;
+
+  // Listening timeline summary
+  let listenTimelineHtml = "";
+  if (a.lAudioMarks.length > 0) {
+    const sorted = [...a.lAudioMarks].sort((x, y) => x.num - y.num);
+    const clusters = [];
+    for (let i = 1; i < sorted.length; i++) {
+      const gap = Math.abs(sorted[i].audioSec - sorted[i - 1].audioSec);
+      if (gap < 3 && (!sorted[i].isRight || !sorted[i - 1].isRight)) {
+        clusters.push(`Q${sorted[i - 1].num}–Q${sorted[i].num}(${fmtSec(sorted[i].audioSec)})`);
+      }
+    }
+    listenTimelineHtml = `
+      <div class="card">
+        <div class="card-head">
+          <div class="card-title">🎧 听力音频时间轴同步分析</div>
+          <span class="tag-chip info">已记录 ${a.lAudioMarks.length} 题音频时间戳 · 精听重播 ${session.audioReplays.length} 次</span>
+        </div>
+        <div class="q-pill-list">
+          ${sorted.map(m => `
+            <button class="q-jump" style="border-color:${m.isRight ? "var(--green)" : "var(--red)"};" onclick="scrollToQ(${m.num})">
+              Q${m.num} @ ${fmtSec(m.audioSec)} ${m.isRight ? "✓" : "✗"}
+            </button>
+          `).join("")}
+        </div>
+        ${clusters.length ? `<p style="font-size:0.82rem;color:#fde68a;margin-top:9px;">⚠️ 检测到扎堆仓促作答/疑似断片区间：<b>${clusters.join("、")}</b></p>` : ""}
+      </div>
+    `;
+  }
+
+  // Error cause pareto
+  const causeEntries = Object.entries(a.causeCounts).sort((x, y) => y[1] - x[1]);
+  const causeHtml = causeEntries.length
+    ? causeEntries.map(([c, cnt]) => `<span class="tag-chip bad">${c} × ${cnt}</span>`).join(" ")
+    : `<span style="font-size:0.82rem;color:var(--muted);">点击下方各题号进入复盘并一键标记错因，此处会自动汇总你的主要丢分来源。</span>`;
+
+  // Filterable question quick-review table
+  const filtered = a.details.filter(d => {
+    if (reviewFilter === "wrong") return !d.isRight;
+    if (reviewFilter === "blind") return d.quad === "blind";
+    if (reviewFilter === "lucky") return d.quad === "lucky";
+    if (reviewFilter === "flipped") return d.hist.length >= 2;
+    return true;
+  });
+
+  const pauseList = (arr) => arr.length
+    ? arr.slice(-6).map(p => `<div style="font-size:0.79rem;color:#fde68a;margin-top:4px;">⏸ 停顿 ${p.sec}s：<code>...${escapeHtml(p.snippet)}</code></div>`).join("")
+    : `<div style="font-size:0.79rem;color:var(--muted);margin-top:4px;">未检测到 >5s 长停顿</div>`;
+
+  return `
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">📊 ${escapeHtml(currentPaper.title)} · 多维过程诊断报告</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="pill-btn green" onclick="copyAiDiagnosticPrompt()">🤖 复制 AI 深度复盘报告</button>
+          <button class="pill-btn amber" onclick="openVocabModal()">📤 同步生词 (${session.vocab.length})</button>
+          <button class="pill-btn ghost" onclick="startFreshAttempt()">🔄 重考本卷</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-label">预估总分（710分制）</div>
+          <div class="kpi-val" style="color:${a.total710 >= 550 ? "#86efac" : a.total710 >= 425 ? "#38bdf8" : "#fca5a5"};">${a.total710}</div>
+          <div class="kpi-sub">客观题 ${a.totalRight}/55 ｜ 用时 ${fmtSec(session.elapsedSec)}</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">🎧 听力估分 (248.5)</div>
+          <div class="kpi-val">${a.listen710}</div>
+          <div class="kpi-sub">${a.secStats.listening.right}/25 题 (原始 ${a.lRaw}/35)</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">📖 阅读估分 (248.5)</div>
+          <div class="kpi-val">${a.read710}</div>
+          <div class="kpi-sub">选词 ${a.secStats.readingA.right}/10 · 匹配 ${a.secStats.readingB.right}/10 · 精读 ${a.secStats.readingC.right}/10</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">✍️ 写译自评 (213)</div>
+          <div class="kpi-val">${a.write710 + a.trans710}</div>
+          <div class="kpi-sub">写作 ${session.writingScore}/15 · 翻译 ${session.translationScore}/15</div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center;background:rgba(15,23,42,0.55);padding:10px 14px;border-radius:10px;border:1px solid var(--border);font-size:0.82rem;">
+        <label>✍️ 写作自评（0–15分）：
+          <input type="range" min="0" max="15" value="${session.writingScore}" oninput="updateSelfScore('writing', this.value)">
+          <b>${session.writingScore}</b>
+        </label>
+        <label>🌏 翻译自评（0–15分）：
+          <input type="range" min="0" max="15" value="${session.translationScore}" oninput="updateSelfScore('translation', this.value)">
+          <b>${session.translationScore}</b>
+        </label>
+        <span style="color:var(--muted);">（可复制 AI 报告发给教练精准打分与逐句升级）</span>
+      </div>
+    </div>
+
+    <!-- 2x2 Confidence Matrix -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">🎯 2×2 信心 × 正确率诊断矩阵（核心提分抓手）</div>
+        <span style="font-size:0.78rem;color:var(--muted);">点击任意题号直接跳回该题查看详情与打错因标签</span>
+      </div>
+      <div class="matrix-grid">
+        <div class="matrix-cell c-blind">
+          <div class="matrix-head">
+            <span class="matrix-title" style="color:#fca5a5;">🔴 自信做错（高危认知盲区）</span>
+            <span class="matrix-cnt" style="color:#fca5a5;">${a.matrix.blind.length} 题</span>
+          </div>
+          <div style="font-size:0.78rem;color:#fecaca;">优先级 #1：以为稳了却错了，最常是干扰项陷阱或熟词僻义。</div>
+          <div class="q-pill-list">${jumpPills(a.matrix.blind)}</div>
+        </div>
+        <div class="matrix-cell c-lucky">
+          <div class="matrix-head">
+            <span class="matrix-title" style="color:#fde68a;">🟠 蒙对 / 犹豫对（高危假会）</span>
+            <span class="matrix-cnt" style="color:#fde68a;">${a.matrix.lucky.length} 题</span>
+          </div>
+          <div style="font-size:0.78rem;color:#fef3c7;">优先级 #2：线下刷题一定会漏掉的隐患，必须逐题复查！</div>
+          <div class="q-pill-list">${jumpPills(a.matrix.lucky)}</div>
+        </div>
+        <div class="matrix-cell c-gap">
+          <div class="matrix-head">
+            <span class="matrix-title" style="color:#e9d5ff;">🟡 犹豫 / 蒙错（能力缺口）</span>
+            <span class="matrix-cnt" style="color:#e9d5ff;">${a.matrix.gap.length} 题</span>
+          </div>
+          <div style="font-size:0.78rem;color:#f3e8ff;">生词、长难句或听力辨音不足导致不确定且做错。</div>
+          <div class="q-pill-list">${jumpPills(a.matrix.gap)}</div>
+        </div>
+        <div class="matrix-cell c-solid">
+          <div class="matrix-head">
+            <span class="matrix-title" style="color:#86efac;">🟢 稳对（已掌握）</span>
+            <span class="matrix-cnt" style="color:#86efac;">${a.matrix.solid.length} 题</span>
+          </div>
+          <div style="font-size:0.78rem;color:#dcfce7;">有把握且答对，复盘时可直接跳过节省时间。</div>
+          <div class="q-pill-list">${jumpPills(a.matrix.solid)}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Answer-Flip Diagnostics -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">🔄 改选路径诊断（抓“一改就错”）</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span class="tag-chip">共改选 <b>${a.flips.length}</b> 题</span>
+          <span class="tag-chip good">改对 ${fixFlips.length}</span>
+          <span class="tag-chip bad">改错 ${ruinFlips.length}</span>
+          <span class="tag-chip warn">错改错 ${stillFlips.length}</span>
+        </div>
+      </div>
+      ${flipsHtml}
+    </div>
+
+    ${listenTimelineHtml}
+
+    <!-- Pacing & Writing/Translation Telemetry -->
+    <div class="split-pane">
+      <div class="card">
+        <div class="card-head"><div class="card-title">⏱️ 各板块耗时 vs 考场预算</div></div>
+        ${paceRows}
+        <div style="margin-top:14px;padding-top:10px;border-top:1px solid var(--border);">
+          <div style="font-size:0.84rem;font-weight:700;margin-bottom:7px;">🏷️ 已标错因汇总</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">${causeHtml}</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><div class="card-title">✍️ 写译产出过程体检</div></div>
+        <div style="font-size:0.84rem;margin-bottom:10px;">
+          <b>写作：</b>${countEnglishWords(session.writingText)} 词 · 回删 ${session.writingBackspaces} 次 · 用时 ${fmtSec(session.sectionSec.writing)}
+          ${pauseList(session.writingPauses)}
+        </div>
+        <div style="font-size:0.84rem;padding-top:10px;border-top:1px solid var(--border);">
+          <b>翻译：</b>${countEnglishWords(session.translationText)} 词 · 回删 ${session.translationBackspaces} 次 · 用时 ${fmtSec(session.sectionSec.translation)}
+          ${pauseList(session.translationPauses)}
+        </div>
+      </div>
+    </div>
+
+    <!-- Filterable Question Review List -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">🔍 快速筛题复盘（点击跳回原题面）</div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="pill-btn ${reviewFilter === "all" ? "" : "ghost"}" onclick="reviewFilter='all';renderMain()">全部 (55)</button>
+          <button class="pill-btn ${reviewFilter === "wrong" ? "red" : "ghost"}" onclick="reviewFilter='wrong';renderMain()">错题 (${55 - a.totalRight})</button>
+          <button class="pill-btn ${reviewFilter === "blind" ? "red" : "ghost"}" onclick="reviewFilter='blind';renderMain()">🔴 自信错 (${a.matrix.blind.length})</button>
+          <button class="pill-btn ${reviewFilter === "lucky" ? "amber" : "ghost"}" onclick="reviewFilter='lucky';renderMain()">🟠 蒙对假会 (${a.matrix.lucky.length})</button>
+          <button class="pill-btn ${reviewFilter === "flipped" ? "purple" : "ghost"}" onclick="reviewFilter='flipped';renderMain()">🔄 改选过 (${a.flips.length})</button>
+        </div>
+      </div>
+      <div class="q-pill-list">
+        ${filtered.map(d => `
+          <button class="q-jump" style="border-color:${d.isRight ? (d.quad === "lucky" ? "var(--amber)" : "var(--green)") : "var(--red)"};" onclick="scrollToQ(${d.num})">
+            Q${d.num} ${d.chosen || "-"}/${d.correct}${d.hist.length >= 2 ? " 🔄" : ""}${d.conf !== "sure" ? (d.conf === "guess" ? " 🎲" : " 🤔") : ""}
+          </button>
+        `).join("")}
+      </div>
+    </div>
+  `;
+}
+
+function updateSelfScore(kind, val) {
+  if (kind === "writing") session.writingScore = Number(val);
+  else session.translationScore = Number(val);
+  saveDraft();
+  persistCurrentIntoAttempts();
+  renderMain();
+}
+
+function renderMain() {
+  const root = document.getElementById("mainRoot");
+  if (!currentPaper) { root.innerHTML = `<div class="card">正在加载真题…</div>`; return; }
+  if (currentTab === "writing") root.innerHTML = renderWriting();
+  else if (currentTab === "listening") { root.innerHTML = renderListening(); bindAudioEvents(); }
+  else if (currentTab === "readingA") root.innerHTML = renderReadingA();
+  else if (currentTab === "readingB") root.innerHTML = renderReadingB();
+  else if (currentTab === "readingC") root.innerHTML = renderReadingC();
+  else if (currentTab === "translation") root.innerHTML = renderTranslation();
+  else if (currentTab === "report") root.innerHTML = renderReport();
+}
+
+// --- Export AI Diagnostic Markdown ---
+function copyAiDiagnosticPrompt() {
+  const a = analyzeSession();
+  const lines = [];
+  lines.push(`# CET-6 线上模考过程诊断报告`);
+  lines.push(`- 试卷：${currentPaper.title} (\`${currentPaper.id}\`)`);
+  lines.push(`- 总用时：${fmtSec(session.elapsedSec)} ｜ 预估总分：**${a.total710}/710**（听力 ${a.listen710} / 阅读 ${a.read710} / 写译自评 ${a.write710 + a.trans710}）`);
+  lines.push(`- 板块正确率：听力 ${a.secStats.listening.right}/25（${fmtSec(session.sectionSec.listening)}）｜ 选词 ${a.secStats.readingA.right}/10（${fmtSec(session.sectionSec.readingA)}）｜ 匹配 ${a.secStats.readingB.right}/10（${fmtSec(session.sectionSec.readingB)}）｜ 精读 ${a.secStats.readingC.right}/10（${fmtSec(session.sectionSec.readingC)}）`);
+  lines.push(``);
+  lines.push(`## 1. 2×2 信心诊断矩阵`);
+  lines.push(`- 🔴 自信做错（高危盲区，${a.matrix.blind.length}题）：${a.matrix.blind.map(n => "Q" + n).join(", ") || "无"}`);
+  lines.push(`- 🟠 蒙对/犹豫对（高危假会，${a.matrix.lucky.length}题）：${a.matrix.lucky.map(n => "Q" + n).join(", ") || "无"}`);
+  lines.push(`- 🟡 犹豫/蒙错（能力缺口，${a.matrix.gap.length}题）：${a.matrix.gap.map(n => "Q" + n).join(", ") || "无"}`);
+  lines.push(`- 🟢 稳对：${a.matrix.solid.length} 题`);
+  lines.push(``);
+  lines.push(`## 2. 改选路径诊断（共 ${a.flips.length} 题：改对 ${a.flips.filter(f => f.outcome === "fix").length} / 改错 ${a.flips.filter(f => f.outcome === "ruin").length}）`);
+  a.flips.forEach(f => {
+    lines.push(`- Q${f.num}: ${f.chain.join(" → ")}（正解 ${f.correct}，${f.outcome === "ruin" ? "一改就错" : f.outcome === "fix" ? "改对" : "错改错"}${f.elim.length ? `，曾排除 ${f.elim.join("/")}` : ""}）`);
+  });
+  lines.push(``);
+  lines.push(`## 3. 重点复盘题明细（错题 + 蒙对假会）`);
+  a.details.filter(d => !d.isRight || d.quad === "lucky").forEach(d => {
+    const bits = [`Q${d.num}[${d.sec}] 选 ${d.chosen || "空"} / 正解 ${d.correct}`, d.quad];
+    if (d.hist.length >= 2) bits.push(`改选:${d.hist.map(h => h.ans).join("->")}`);
+    if (d.elim.length) bits.push(`排除:${d.elim.join("/")}`);
+    if (d.causes.length) bits.push(`错因:${d.causes.join("+")}`);
+    lines.push(`- ${bits.join(" | ")}`);
+  });
+  if (session.vocab.length) {
+    lines.push(``);
+    lines.push(`## 4. 划词标记的生词 (${session.vocab.length})`);
+    lines.push(session.vocab.map(v => `- **${v.word}** (${v.source})`).join("\n"));
+  }
+  if (session.writingText.trim()) {
+    lines.push(``);
+    lines.push(`## 5. 我的写作（${countEnglishWords(session.writingText)}词，回删${session.writingBackspaces}次，用时${fmtSec(session.sectionSec.writing)}）`);
+    lines.push(session.writingText.trim());
+    if (session.writingPauses.length) {
+      lines.push(`> 写作卡壳停顿(>5s)：` + session.writingPauses.slice(-5).map(p => `${p.sec}s @ "${p.snippet}"`).join("；"));
+    }
+  }
+  if (session.translationText.trim()) {
+    lines.push(``);
+    lines.push(`## 6. 我的翻译（${countEnglishWords(session.translationText)}词，回删${session.translationBackspaces}次，用时${fmtSec(session.sectionSec.translation)}）`);
+    lines.push(session.translationText.trim());
+    if (session.translationPauses.length) {
+      lines.push(`> 翻译卡壳停顿(>5s)：` + session.translationPauses.slice(-5).map(p => `${p.sec}s @ "${p.snippet}"`).join("；"));
+    }
+  }
+  lines.push(``);
+  lines.push(`请结合以上过程数据，帮我：1) 诊断最致命的丢分模式；2) 重点剖析「自信做错」和「蒙对假会」的题；3) 对我的写作和翻译逐句批改并升级到 550+/600+ 档。`);
+
+  const md = lines.join("\n");
+  navigator.clipboard.writeText(md).then(() => {
+    showToast("📋 已复制 AI 深度复盘报告，直接粘贴发给教练即可！");
+  }).catch(() => {
+    prompt("请复制以下诊断报告：", md);
+  });
+}
+
+// --- Vocab Modal & Sync to Vocab Trainer ---
+function openVocabModal() {
+  document.getElementById("vocabSyncMsg").textContent = "";
+  renderVocabModalBody();
+  document.getElementById("vocabModal").classList.add("open");
+}
+
+function renderVocabModalBody() {
+  const body = document.getElementById("vocabListBody");
+  if (!session.vocab.length) {
+    body.innerHTML = `<p style="font-size:0.84rem;color:var(--muted);">还没有标记生词。做题时用鼠标划选文章或选项中的英文单词即可一键标出。</p>`;
+    return;
+  }
+  body.innerHTML = session.vocab.map((v, i) => `
+    <div class="vocab-item">
+      <div>
+        <div style="font-weight:800;color:#fde68a;">${escapeHtml(v.word)} <span class="tag-chip">${escapeHtml(v.source)}</span></div>
+        <div style="font-size:0.76rem;color:var(--muted);margin-top:3px;">${escapeHtml(v.context)}</div>
+      </div>
+      <div style="display:flex;gap:5px;flex-shrink:0;">
+        <button class="pill-btn ghost" style="padding:3px 7px;" onclick="speakWord('${escapeHtml(v.word).replace(/'/g, "\\'")}')">🔊</button>
+        <button class="pill-btn red" style="padding:3px 7px;" onclick="removeVocab(${i})">删</button>
+      </div>
+    </div>
+  `).join("");
+}
+
+function removeVocab(idx) {
+  session.vocab.splice(idx, 1);
+  saveDraft();
+  if (session.submitted) persistCurrentIntoAttempts();
+  document.getElementById("vocabCnt").textContent = session.vocab.length;
+  renderVocabModalBody();
+  renderMain();
+}
+
+function addManualVocab() {
+  const w = prompt("输入要记录的生词或短语：");
+  if (!w || !w.trim()) return;
+  session.vocab.push({ word: w.trim(), context: "手动添加", source: currentTab, ts: Date.now() });
+  saveDraft();
+  document.getElementById("vocabCnt").textContent = session.vocab.length;
+  renderVocabModalBody();
+}
+
+function copyVocabList() {
+  if (!session.vocab.length) return showToast("暂无生词");
+  const txt = session.vocab.map(v => `${v.word}  (${v.source})`).join("\n");
+  navigator.clipboard.writeText(txt).then(() => showToast("📋 已复制生词表"));
+}
+
+function candidateStems(word) {
+  const w = word.toLowerCase().trim();
+  const cands = [w];
+  if (w.endsWith("ies") && w.length > 4) cands.push(w.slice(0, -3) + "y");
+  if (w.endsWith("ied") && w.length > 4) cands.push(w.slice(0, -3) + "y");
+  if (w.endsWith("es") && w.length > 3) cands.push(w.slice(0, -2));
+  if (w.endsWith("s") && w.length > 3) cands.push(w.slice(0, -1));
+  if (w.endsWith("ing") && w.length > 5) {
+    cands.push(w.slice(0, -3), w.slice(0, -3) + "e", w.slice(0, -4));
+  }
+  if (w.endsWith("ed") && w.length > 4) {
+    cands.push(w.slice(0, -2), w.slice(0, -1), w.slice(0, -3));
+  }
+  if (w.endsWith("ly") && w.length > 4) cands.push(w.slice(0, -2));
+  return cands;
+}
+
+async function syncVocabToTrainer() {
+  if (!session.vocab.length) return showToast("暂无生词可同步");
+  const msgEl = document.getElementById("vocabSyncMsg");
+  msgEl.textContent = "正在匹配六级词书并写入刷词器复习队列…";
+  try {
+    const cards = await loadCet6BookScript();
+    const byWord = new Map();
+    cards.forEach(c => {
+      const lw = (c.word || "").toLowerCase();
+      if (!byWord.has(lw)) byWord.set(lw, []);
+      byWord.get(lw).push(c.id);
+    });
+
+    const matchedIds = [];
+    const unmatched = [];
+    session.vocab.forEach(v => {
+      let found = null;
+      for (const st of candidateStems(v.word)) {
+        if (byWord.has(st)) { found = byWord.get(st); break; }
+      }
+      if (found) found.forEach(id => matchedIds.push(id));
+      else unmatched.push(v);
+    });
+
+    // Merge safely into vocab-trainer's CET-6 localStorage without ever deleting known history
+    const raw = localStorage.getItem(VOCAB_STORAGE_KEY);
+    const vState = raw ? JSON.parse(raw) : { known: {}, learned: {}, hard: {}, learnPool: [], reviewLater: [] };
+    vState.reviewLater = Array.isArray(vState.reviewLater) ? vState.reviewLater : [];
+    vState.learnPool = Array.isArray(vState.learnPool) ? vState.learnPool : [];
+    vState.hard = vState.hard || {};
+
+    let added = 0;
+    Array.from(new Set(matchedIds)).forEach(id => {
+      if (!vState.reviewLater.includes(id)) { vState.reviewLater.push(id); added++; }
+      if (!vState.learnPool.includes(id)) vState.learnPool.push(id);
+      vState.hard[id] = true;
+    });
+    vState.updatedAt = Date.now();
+    localStorage.setItem(VOCAB_STORAGE_KEY, JSON.stringify(vState));
+
+    if (unmatched.length) {
+      const prevCustom = JSON.parse(localStorage.getItem(CUSTOM_VOCAB_KEY) || "[]");
+      const merged = [...prevCustom];
+      unmatched.forEach(u => {
+        if (!merged.some(m => m.word.toLowerCase() === u.word.toLowerCase())) merged.push(u);
+      });
+      localStorage.setItem(CUSTOM_VOCAB_KEY, JSON.stringify(merged));
+    }
+
+    msgEl.textContent = `✅ 已匹配 ${matchedIds.length} 张六级词卡并加入刷词器复习队列（新增 ${added} 张）${unmatched.length ? `；另有 ${unmatched.length} 个词库外短语已独立存档` : ""}。返回刷词器即可直接专项攻克！`;
+    showToast("✅ 生词已同步至原子刷词器！");
+  } catch (e) {
+    msgEl.textContent = `同步失败：${e.message}`;
+  }
+}
+
+// --- History Modal ---
+function openHistoryModal() {
+  const body = document.getElementById("historyListBody");
+  if (!attempts.length) {
+    body.innerHTML = `<p style="font-size:0.84rem;color:var(--muted);">暂无已交卷的模考记录。交卷后会自动保存并支持云端同步。</p>`;
+  } else {
+    body.innerHTML = attempts.map((at, idx) => {
+      const sum = at._summary || {};
+      const dt = at.submittedAt ? new Date(at.submittedAt).toLocaleString() : "";
+      const pMeta = PAPERS.find(p => p.id === at.paperId);
+      return `
+        <div class="vocab-item">
+          <div>
+            <div style="font-weight:800;">${escapeHtml(pMeta ? pMeta.label : at.paperId)}</div>
+            <div style="font-size:0.77rem;color:var(--muted);margin-top:2px;">
+              ${dt} · 估分 <b style="color:#86efac;">${sum.total710 || "-"}</b> · 客观 ${sum.totalRight || 0}/55 · 自信错 ${sum.blindCnt || 0} · 蒙对 ${sum.luckyCnt || 0} · 改错 ${sum.ruinFlips || 0}
+            </div>
+          </div>
+          <button class="pill-btn" onclick="loadAttemptByIdx(${idx})">查看报告</button>
+        </div>
+      `;
+    }).join("");
+  }
+  document.getElementById("historyModal").classList.add("open");
+}
+
+async function loadAttemptByIdx(idx) {
+  const at = attempts[idx];
+  if (!at) return;
+  closeModal("historyModal");
+  currentPaperId = at.paperId;
+  document.getElementById("paperSelect").value = currentPaperId;
+  currentPaper = await loadPaperScript(currentPaperId);
+  session = Object.assign(makeFreshSession(currentPaperId), JSON.parse(JSON.stringify(at)));
+  timerRunning = false;
+  currentTab = "report";
+  updateTimerUI();
+  renderSectionNav();
+  renderMain();
+}
+
+function startFreshAttempt() {
+  if (Object.keys(session.answers).length > 0 && !session.submitted) {
+    if (!confirm("当前有未交卷的作答进度，确定清空重新开始本卷吗？")) return;
+  }
+  closeModal("historyModal");
+  session = makeFreshSession(currentPaperId);
+  saveDraft();
+  timerRunning = false;
+  currentTab = "writing";
+  updateTimerUI();
+  renderSectionNav();
+  renderMain();
+  showToast("🔄 已开启全新作答记录");
+}
+
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+// --- Firebase Cloud Sync (Isolated Doc: vocab_users/exam_<safeDocId>) ---
+function toSafeDocId(rawId) {
+  const cleaned = rawId.trim().toLowerCase();
+  if (/^[a-z0-9_-]{2,40}$/.test(cleaned)) return cleaned;
+  let hex = "u_";
+  for (let i = 0; i < cleaned.length; i++) hex += cleaned.charCodeAt(i).toString(16);
+  return hex.slice(0, 48);
+}
+
+async function hashPassword(user, pass) {
+  const input = `vs_v1:${user.trim().toLowerCase()}:${pass}`;
+  if (window.crypto && window.crypto.subtle && window.TextEncoder) {
+    try {
+      const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(input));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    } catch (e) {}
+  }
+  let h1 = 0xdeadbeef ^ input.length, h2 = 0x41c6ce57 ^ input.length;
+  for (let i = 0; i < input.length; i++) {
+    const ch = input.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(16);
+}
+
+function getEffectiveCfg() {
+  return {
+    projectId: cloudCfg.projectId || DEFAULT_FIREBASE.projectId,
+    apiKey: cloudCfg.apiKey || DEFAULT_FIREBASE.apiKey,
+    syncId: cloudCfg.syncId || "",
+    displayName: cloudCfg.displayName || cloudCfg.syncId || "",
+    passHash: cloudCfg.passHash || ""
+  };
+}
+
+function getExamDocUrl(cfg) {
+  const docId = encodeURIComponent(`exam_${toSafeDocId(cfg.syncId)}`);
+  return `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(cfg.projectId)}/databases/(default)/documents/vocab_users/${docId}?key=${encodeURIComponent(cfg.apiKey)}`;
+}
+
+function getUserDocUrl(cfg) {
+  const docId = encodeURIComponent(toSafeDocId(cfg.syncId));
+  return `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(cfg.projectId)}/databases/(default)/documents/vocab_users/${docId}?key=${encodeURIComponent(cfg.apiKey)}`;
+}
+
+function loadCloudCfg() {
+  try {
+    const raw = localStorage.getItem(CLOUD_CFG_KEY);
+    if (raw) cloudCfg = Object.assign(cloudCfg, JSON.parse(raw));
+  } catch (e) {}
+  refreshAuthUI();
+}
+
+function refreshAuthUI() {
+  const cfg = getEffectiveCfg();
+  const ready = !!(cfg.syncId && cfg.projectId && cfg.apiKey);
+  document.getElementById("authLabel").textContent = ready ? `${cfg.displayName} · ☁️` : "登录/同步";
+  const btn = document.getElementById("btnAuth");
+  btn.classList.toggle("green", ready);
+  document.getElementById("authLoggedBox").style.display = ready ? "block" : "none";
+  document.getElementById("authForm").style.display = ready ? "none" : "block";
+  if (ready) document.getElementById("authLoggedInfo").textContent = `当前已登录：${cfg.displayName}（与刷词器共用账号）`;
+}
+
+function openAuthModal() {
+  refreshAuthUI();
+  document.getElementById("authStatusMsg").textContent = "";
+  document.getElementById("authModal").classList.add("open");
+}
+
+async function loginCloud() {
+  const user = document.getElementById("inpUser").value.trim();
+  const pass = document.getElementById("inpPass").value;
+  const st = document.getElementById("authStatusMsg");
+  if (user.length < 2 || pass.length < 4) {
+    st.textContent = "用户名至少 2 个字符，密码至少 4 位。";
+    return;
+  }
+  st.textContent = "正在验证账号…";
+  const ph = await hashPassword(user, pass);
+  const testCfg = Object.assign(getEffectiveCfg(), { syncId: user, displayName: user, passHash: ph });
+  try {
+    const resp = await fetch(getUserDocUrl(testCfg));
+    if (resp.ok) {
+      const doc = await resp.json();
+      const remoteHash = doc && doc.fields && doc.fields.passHash && doc.fields.passHash.stringValue;
+      if (remoteHash && remoteHash !== ph) {
+        st.textContent = "❌ 密码不正确，请重试。";
+        return;
+      }
+    }
+    cloudCfg = testCfg;
+    localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cloudCfg));
+    refreshAuthUI();
+    await pullCloudAttempts(false);
+    st.textContent = `✅ 登录成功：${user}`;
+  } catch (e) {
+    st.textContent = `连接云端失败：${e.message}（若在国内未开代理，本地记录仍完整可用）`;
+  }
+}
+
+function logoutCloud() {
+  cloudCfg.syncId = "";
+  cloudCfg.displayName = "";
+  cloudCfg.passHash = "";
+  localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cloudCfg));
+  refreshAuthUI();
+  showToast("已退出云端账号");
+}
+
+async function pushCloudAttempts(silent) {
+  const cfg = getEffectiveCfg();
+  if (!cfg.syncId) return false;
+  try {
+    const fields = {
+      payload: { stringValue: JSON.stringify({ v: 1, attempts: attempts.slice(0, 20) }) },
+      displayName: { stringValue: cfg.displayName },
+      updatedAt: { integerValue: String(Date.now()) }
+    };
+    const resp = await fetch(getExamDocUrl(cfg), {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ fields })
+    });
+    if (!resp.ok) throw new Error("HTTP " + resp.status);
+    if (!silent) {
+      document.getElementById("authStatusMsg").textContent = `☁️ 已同步 ${attempts.length} 条模考记录至云端`;
+      showToast("☁️ 模考记录已云端备份");
+    }
+    return true;
+  } catch (e) {
+    if (!silent) document.getElementById("authStatusMsg").textContent = `云端同步失败：${e.message}`;
+    return false;
+  }
+}
+
+async function pullCloudAttempts(silent) {
+  const cfg = getEffectiveCfg();
+  if (!cfg.syncId) return false;
+  try {
+    const resp = await fetch(getExamDocUrl(cfg));
+    if (resp.status === 404) {
+      if (attempts.length) await pushCloudAttempts(silent);
+      return true;
+    }
+    if (!resp.ok) throw new Error("HTTP " + resp.status);
+    const doc = await resp.json();
+    const raw = doc && doc.fields && doc.fields.payload && doc.fields.payload.stringValue;
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed && Array.isArray(parsed.attempts)) {
+        const byId = new Map();
+        [...attempts, ...parsed.attempts].forEach(a => {
+          const prev = byId.get(a.id);
+          if (!prev || (a.submittedAt || 0) >= (prev.submittedAt || 0)) byId.set(a.id, a);
+        });
+        attempts = Array.from(byId.values()).sort((x, y) => (y.submittedAt || 0) - (x.submittedAt || 0)).slice(0, 30);
+        saveAttempts();
+      }
+    }
+    if (!silent) showToast(`☁️ 已合并云端模考记录（共 ${attempts.length} 条）`);
+    return true;
+  } catch (e) {
+    if (!silent) showToast(`云端拉取失败：${e.message}`);
+    return false;
+  }
+}
+
+// --- Paper Switch & Keyboard Shortcuts ---
+async function onSwitchPaper(paperId) {
+  if (focusedQNum) touchQuestion(focusedQNum);
+  saveDraft();
+  currentPaperId = paperId;
+  timerRunning = false;
+  if (audioObjectUrl) { URL.revokeObjectURL(audioObjectUrl); audioObjectUrl = null; }
+  document.getElementById("mainRoot").innerHTML = `<div class="card">正在加载 ${paperId}…</div>`;
+  try {
+    currentPaper = await loadPaperScript(paperId);
+    session = loadDraftOrNew(paperId);
+    currentTab = session.submitted ? "report" : "writing";
+    updateTimerUI();
+    renderSectionNav();
+    renderMain();
+  } catch (e) {
+    document.getElementById("mainRoot").innerHTML = `<div class="card" style="color:#fca5a5;">加载失败：${escapeHtml(e.message)}</div>`;
+  }
+}
+
+document.addEventListener("mouseup", () => setTimeout(handleTextSelection, 20));
+document.addEventListener("keydown", (e) => {
+  if (e.target && /^(TEXTAREA|INPUT|SELECT)$/.test(e.target.tagName)) return;
+  if (!focusedQNum) return;
+  if (e.key === "u" || e.key === "U") { toggleConfidence(focusedQNum, "unsure"); showToast(`Q${focusedQNum} 切换「🤔 犹豫」`); }
+  else if (e.key === "g" || e.key === "G") { toggleConfidence(focusedQNum, "guess"); showToast(`Q${focusedQNum} 切换「🎲 蒙的」`); }
+});
+
+// --- Boot ---
+async function init() {
+  const sel = document.getElementById("paperSelect");
+  sel.innerHTML = PAPERS.map(p => `<option value="${p.id}">${p.label}</option>`).join("");
+  const params = new URLSearchParams(location.search);
+  const reqPaper = params.get("paper");
+  if (reqPaper && PAPERS.some(p => p.id === reqPaper)) {
+    currentPaperId = reqPaper;
+    sel.value = reqPaper;
+  }
+  loadAttempts();
+  loadCloudCfg();
+  await onSwitchPaper(currentPaperId);
+  if (getEffectiveCfg().syncId) pullCloudAttempts(true);
+}
+
+init();
+</script>
+</body>
+</html>

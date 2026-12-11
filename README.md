@@ -1,6 +1,7 @@
 ﻿# 原子刷词器 · Word Sprint（小学 · 初中 · 高中 · 四级 · 六级）
 
 在线访问：https://jarfield.github.io/vocab-trainer/
+全真六级模考与过程诊断：https://jarfield.github.io/vocab-trainer/exam.html
 
 ### 五大词库直达链接
 - **🎒 小学英语（浙江/人教 PEP 3–6 年级 + 2024 新课标）**：https://jarfield.github.io/vocab-trainer/?book=primary
