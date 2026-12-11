@@ -246,20 +246,28 @@ ${ansLines.join("\n")}
     const usedRanges = [];
     const isOverlapping = (s, e) => usedRanges.some(r => !(e <= r.s || s >= r.e));
 
+    function findWholeOrSub(haystack, needle, startFrom) {
+      const isAlphaStart = /^[A-Za-z]/.test(needle);
+      const isAlphaEnd = /[A-Za-z]$/.test(needle);
+      let idx = haystack.indexOf(needle, startFrom);
+      while (idx >= 0) {
+        const beforeOk = !isAlphaStart || idx === 0 || !/[A-Za-z]/.test(haystack[idx - 1]);
+        const afterOk = !isAlphaEnd || (idx + needle.length >= haystack.length) || !/[A-Za-z]/.test(haystack[idx + needle.length]);
+        if (beforeOk && afterOk && !isOverlapping(idx, idx + needle.length)) return idx;
+        idx = haystack.indexOf(needle, idx + 1);
+      }
+      return -1;
+    }
+
     edits.forEach((ed, idx) => {
       const wrong = String(ed && ed.wrong || "").trim();
       if (!wrong) return;
-      let pos = text.indexOf(wrong);
-      while (pos >= 0 && isOverlapping(pos, pos + wrong.length)) {
-        pos = text.indexOf(wrong, pos + 1);
-      }
+      let pos = findWholeOrSub(text, wrong, 0);
+      if (pos < 0) pos = findWholeOrSub(text.toLowerCase(), wrong.toLowerCase(), 0);
       if (pos < 0) {
-        // Case-insensitive fallback
-        const lowText = text.toLowerCase();
-        const lowWrong = wrong.toLowerCase();
-        pos = lowText.indexOf(lowWrong);
+        pos = text.indexOf(wrong);
         while (pos >= 0 && isOverlapping(pos, pos + wrong.length)) {
-          pos = lowText.indexOf(lowWrong, pos + 1);
+          pos = text.indexOf(wrong, pos + 1);
         }
       }
       if (pos >= 0) {
@@ -286,21 +294,31 @@ ${ansLines.join("\n")}
     return html;
   }
 
-  // --- Rewrite Renderer with Linked [[id]]...[[/id]] Spans ---
+  // --- Rewrite Renderer with Linked [[id]]...[[/id]] Spans (and graceful unpaired [[id]] handling) ---
   function renderLinkedRewrite(rewriteText, upgrades) {
     const safe = escapeHtml(String(rewriteText || ""));
-    const linked = safe.replace(/\[\[(\d+)\]\]([\s\S]*?)\[\[\/\1\]\]/g, (_, idStr, inner) => {
+    let linked = safe.replace(/\[\[(\d+)\]\]([\s\S]*?)\[\[\/\1\]\]/g, (_, idStr, inner) => {
       const id = Number(idStr);
       const up = (upgrades || []).find(u => Number(u.id) === id);
       const exprLabel = up ? (up.expr || up.to || "") : "";
       const tipLabel = up ? (up.usage || up.tip || "") : "";
       const tip = up ? escapeHtml(`${exprLabel}${tipLabel ? " · " + tipLabel : ""}`) : "";
-      return `<span class="rv-up-span" data-up-id="${id}" title="${tip}" onclick="focusUpgradePair(${id})"><sup class="rv-up-num">${numBadge(id)}</sup>${inner}</span>`;
+      return `<span class="rv-up-span" data-up-id="${id}" title="${tip}" onclick="focusUpgradePair(${id})"><sup class="rv-up-num">${numBadge(id)}</sup>${inner.trim()}</span>`;
     });
+    // Handle any unpaired [[id]] or stray [[/id]] gracefully without showing raw brackets
+    linked = linked.replace(/\[\[(\d+)\]\]/g, (_, idStr) => {
+      const id = Number(idStr);
+      const up = (upgrades || []).find(u => Number(u.id) === id);
+      const exprLabel = up ? (up.expr || up.to || "") : "";
+      const tipLabel = up ? (up.usage || up.tip || "") : "";
+      const tip = up ? escapeHtml(`${exprLabel}${tipLabel ? " · " + tipLabel : ""}`) : "";
+      return `<span class="rv-up-span" data-up-id="${id}" title="${tip}" onclick="focusUpgradePair(${id})">${numBadge(id)}</span>`;
+    });
+    linked = linked.replace(/\[\[\/\d+\]\]/g, "");
     return linked
       .split(/\n{2,}/)
       .filter(p => p.trim())
-      .map(p => `<p class="passage-p indent-p">${p.replace(/\n/g, "<br>")}</p>`)
+      .map(p => `<p class="passage-p indent-p">${p.trim().replace(/\n/g, "<br>")}</p>`)
       .join("");
   }
 

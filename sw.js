@@ -1,7 +1,7 @@
 /* Stale-While-Revalidate Service Worker for CET-6 Vocab Trainer & Exam Platform
    Serves HTML/JS/exam/book static assets in <30ms from local Cache Storage while
    quietly refreshing in the background so GitHub Pages latency never blocks open time. */
-const CACHE_NAME = "cet6-static-v2";
+const CACHE_NAME = "cet6-static-v3";
 
 self.addEventListener("install", (event) => {
   self.skipWaiting();
