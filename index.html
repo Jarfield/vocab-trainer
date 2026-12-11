@@ -1643,8 +1643,44 @@ function updateModeChrome() {
 // ============================================================
 // MODE SWITCHING
 // ============================================================
+function getCurrentBatchStatus() {
+  const mode = state.mode;
+  if (mode === "hard" || mode === "learned") {
+    return {
+      isRandomBatch: false,
+      batchCards: activeList.slice(),
+      total: activeList.length,
+      known: activeList.filter(c => state.known[c.id]).length,
+      hardCards: activeList.filter(c => state.hard[c.id]),
+      learnedCards: activeList.filter(c => state.learned[c.id]),
+      unseenCards: [],
+      allMastered: false
+    };
+  }
+  const pool = getPool(mode);
+  const poolIdSet = new Set(pool.map(c => c.id));
+  const batchCards = (state.batchMode === mode && Array.isArray(state.batchIds))
+    ? state.batchIds.filter(id => poolIdSet.has(id) && CARD_MAP[id]).map(id => CARD_MAP[id])
+    : activeList.slice();
+  const known = batchCards.filter(c => state.known[c.id]).length;
+  const hardCards = batchCards.filter(c => state.hard[c.id]);
+  const learnedCards = batchCards.filter(c => state.learned[c.id]);
+  const unseenCards = batchCards.filter(c => !state.known[c.id] && !state.hard[c.id] && !state.learned[c.id]);
+  return {
+    isRandomBatch: true,
+    batchCards,
+    total: batchCards.length,
+    known,
+    hardCards,
+    learnedCards,
+    unseenCards,
+    allMastered: batchCards.length > 0 && known === batchCards.length
+  };
+}
+
 function saveEvalPosition() {
-  if (!isVerifyRun && queue.length > 0 && qPos < queue.length) {
+  if (isVerifyRun) return;
+  if (queue.length > 0 && qPos < queue.length) {
     savedEvalSnapshot = {
       mode: state.mode,
       groupIdx: state.groupIdx,
@@ -1652,6 +1688,9 @@ function saveEvalPosition() {
       queue: queue.slice(),
       qPos: qPos
     };
+  } else {
+    // Queue already finished: clear any stale earlier snapshot
+    savedEvalSnapshot = null;
   }
 }
 
@@ -1662,13 +1701,45 @@ function switchAppMode(targetMode) {
     appMode = "evaluate";
     isVerifyRun = false;
     updateModeChrome();
-    if (savedEvalSnapshot && savedEvalSnapshot.mode === state.mode) {
-      activeList = savedEvalSnapshot.activeList;
-      queue = savedEvalSnapshot.queue;
-      qPos = savedEvalSnapshot.qPos;
-      evalPhase = qPos >= queue.length ? "done" : "paused";
+    const bs = getCurrentBatchStatus();
+    if (bs.isRandomBatch && bs.allMastered) {
+      savedEvalSnapshot = null;
+      activeList = bs.batchCards;
+      queue = [];
+      qPos = 0;
+      evalPhase = "done";
       renderEvalUI();
-      updateEvalOverlay("resume");
+      updateEvalOverlay("none");
+      return;
+    }
+    if (savedEvalSnapshot && savedEvalSnapshot.mode === state.mode) {
+      activeList = bs.isRandomBatch && bs.batchCards.length > 0 ? bs.batchCards : savedEvalSnapshot.activeList;
+      // Filter out any cards that were already mastered (known) during Learn + 3s Verify
+      const remaining = savedEvalSnapshot.queue
+        .slice(savedEvalSnapshot.qPos)
+        .filter(item => item && item.card && !state.known[item.card.id]);
+      if (remaining.length > 0) {
+        queue = remaining;
+        qPos = 0;
+        evalPhase = "paused";
+        renderEvalUI();
+        updateEvalOverlay("resume");
+      } else {
+        savedEvalSnapshot = null;
+        if (bs.isRandomBatch && bs.unseenCards.length > 0) {
+          queue = bs.unseenCards.map(c => ({ card: c, requeue: false }));
+          qPos = 0;
+          evalPhase = "paused";
+          renderEvalUI();
+          updateEvalOverlay("resume");
+        } else {
+          queue = [];
+          qPos = 0;
+          evalPhase = "done";
+          renderEvalUI();
+          updateEvalOverlay("none");
+        }
+      }
     } else {
       loadEvalGroup(false);
     }
@@ -1833,6 +1904,14 @@ function exitVerifyMode() {
   switchAppMode("evaluate");
 }
 
+function exitVerifyAndNextGroup() {
+  isVerifyRun = false;
+  savedEvalSnapshot = null;
+  appMode = "evaluate";
+  updateModeChrome();
+  nextGroup();
+}
+
 function updateEvalOverlay(kind) {
   const overlay = document.getElementById("pauseOverlay");
   const cardEl = document.getElementById("flashcard");
@@ -1986,28 +2065,71 @@ function renderEvalUI() {
         acts += `<button class="btn-purple" onclick="doneSpaceAction()">📖 立刻重学未过的 ${failed} 词 <kbd>Space</kbd></button>`;
         acts += `<button class="btn-primary" onclick="doneEnterAction()">→ 回到主词书继续快筛 <kbd>Enter</kbd></button>`;
       } else {
-        doneSpaceAction = () => exitVerifyMode();
+        const bs = getCurrentBatchStatus();
         const remainHard = Object.keys(state.hard).length;
-        doneEnterAction = remainHard > 0 ? () => startLearnFromPool() : () => exitVerifyMode();
-        acts += `<button class="btn-primary" onclick="doneSpaceAction()">→ 回到主词书继续快筛 <kbd>Space</kbd></button>`;
-        if (remainHard > 0) {
-          acts += `<button class="btn-purple" onclick="doneEnterAction()">📖 学下一批不熟词 (剩 ${remainHard}) <kbd>Enter</kbd></button>`;
+        if (bs.isRandomBatch && bs.allMastered) {
+          savedEvalSnapshot = null;
+          document.getElementById("doneTitle").textContent = `🎉 本组 ${bs.total} 词已全部熟悉过关！`;
+          document.getElementById("doneSummary").textContent =
+            `太稳了！最后 ${verifyCards.length} 词全部 3 秒达标，当前 50 词分组已 100% 过关，可直接抽取下一组。`;
+          doneSpaceAction = () => exitVerifyAndNextGroup();
+          doneEnterAction = remainHard > 0 ? () => startLearnFromPool() : () => exitVerifyAndNextGroup();
+          acts += `<button class="btn-primary" onclick="doneSpaceAction()">🎲 随机抽取下一组 50 词 <kbd>Space</kbd></button>`;
+          if (remainHard > 0) {
+            acts += `<button class="btn-purple" onclick="doneEnterAction()">📖 学词库其他不熟词 (剩 ${remainHard}) <kbd>Enter</kbd></button>`;
+          }
+        } else if (bs.isRandomBatch && bs.unseenCards.length === 0 && bs.hardCards.length === 0 && bs.learnedCards.length > 0) {
+          savedEvalSnapshot = null;
+          document.getElementById("doneSummary").textContent =
+            `这批 ${passed} 词已升级为「已熟」！本组还剩 ${bs.learnedCards.length} 个已学词待 3 秒验收，验收完即可进入下一组。`;
+          doneSpaceAction = () => startVerifyBatch(bs.learnedCards);
+          doneEnterAction = () => exitVerifyAndNextGroup();
+          acts += `<button class="btn-amber" onclick="doneSpaceAction()">⚡ 3秒验收本组剩余 ${bs.learnedCards.length} 词 <kbd>Space</kbd></button>`;
+          acts += `<button class="btn-primary" onclick="doneEnterAction()">🎲 直接抽取下一组 50 词 <kbd>Enter</kbd></button>`;
+        } else if (bs.isRandomBatch && bs.unseenCards.length === 0 && bs.hardCards.length > 0) {
+          savedEvalSnapshot = null;
+          document.getElementById("doneSummary").textContent =
+            `这批 ${passed} 词已升级为「已熟」！本组所有词均已见过，还剩 ${bs.hardCards.length} 个不熟词待学。`;
+          doneSpaceAction = () => startLearnFromCards(bs.hardCards.slice(0, getLearnBatchTarget()), "本组剩余不熟词");
+          doneEnterAction = () => exitVerifyAndNextGroup();
+          acts += `<button class="btn-purple" onclick="doneSpaceAction()">📖 学本组剩余 ${bs.hardCards.length} 个不熟词 <kbd>Space</kbd></button>`;
+          acts += `<button class="btn-primary" onclick="doneEnterAction()">🎲 直接抽取下一组 50 词 <kbd>Enter</kbd></button>`;
+        } else {
+          doneSpaceAction = () => exitVerifyMode();
+          doneEnterAction = remainHard > 0 ? () => startLearnFromPool() : () => exitVerifyMode();
+          acts += `<button class="btn-primary" onclick="doneSpaceAction()">→ 回到主词书继续快筛 <kbd>Space</kbd></button>`;
+          if (remainHard > 0) {
+            acts += `<button class="btn-purple" onclick="doneEnterAction()">📖 学下一批不熟词 (剩 ${remainHard}) <kbd>Enter</kbd></button>`;
+          }
         }
       }
       document.getElementById("doneActions").innerHTML = acts;
     } else {
-      const knownInGroup = activeList.filter(c => state.known[c.id]).length;
-      const hardInGroup = activeList.filter(c => state.hard[c.id]).length;
-      const learnedInGroupCards = activeList.filter(c => state.learned[c.id]);
+      savedEvalSnapshot = null;
+      const bs = getCurrentBatchStatus();
+      const groupCards = bs.isRandomBatch && bs.batchCards.length > 0 ? bs.batchCards : activeList;
+      const knownInGroup = groupCards.filter(c => state.known[c.id]).length;
+      const hardInGroupCards = groupCards.filter(c => state.hard[c.id]);
+      const hardInGroup = hardInGroupCards.length;
+      const learnedInGroupCards = groupCards.filter(c => state.learned[c.id]);
       const learnedInGroup = learnedInGroupCards.length;
-      const hasPendingHard = state.learnPool.length > 0 || Object.keys(state.hard).length > 0;
-      document.getElementById("doneTitle").textContent = "🎉 本组 50 词已快筛完毕！";
+      const hasPendingHard = hardInGroup > 0 || state.learnPool.length > 0;
+      const allDone = groupCards.length > 0 && knownInGroup === groupCards.length;
+      document.getElementById("doneTitle").textContent = allDone
+        ? `🎉 本组 ${groupCards.length} 词已全部熟悉过关！`
+        : "🎉 本组 50 词已快筛完毕！";
       document.getElementById("doneSummary").textContent =
-        queue.length === 0
-          ? "当前模式下没有待筛卡片（已清空或该组为空）。"
-          : `本组共 ${activeList.length} 张单义卡：已熟 ${knownInGroup} 张 · 已学待验 ${learnedInGroup} 张 · 仍不熟 ${hardInGroup} 张。`;
+        allDone
+          ? `太稳了！本组 ${groupCards.length} 张单义卡已 100% 升级为「已熟」，按 Space 立刻随机抽取下一组 50 词。`
+          : (groupCards.length === 0
+            ? "当前模式下没有待筛卡片（已清空或该组为空）。"
+            : `本组共 ${groupCards.length} 张单义卡：已熟 ${knownInGroup} 张 · 已学待验 ${learnedInGroup} 张 · 仍不熟 ${hardInGroup} 张。`);
       let acts = "";
-      if (hasPendingHard) {
+      if (allDone) {
+        doneSpaceAction = () => nextGroup();
+        doneEnterAction = () => restartCurrentGroup();
+        acts += `<button class="btn-primary" onclick="doneSpaceAction()">🎲 随机抽取下一组 50 词 <kbd>Space</kbd></button>`;
+      } else if (hasPendingHard) {
         doneSpaceAction = () => startLearnFromPool();
         doneEnterAction = learnedInGroup > 0
           ? () => startVerifyBatch(learnedInGroupCards)
@@ -2022,7 +2144,7 @@ function renderEvalUI() {
       } else if (learnedInGroup > 0) {
         doneSpaceAction = () => startVerifyBatch(learnedInGroupCards);
         doneEnterAction = () => nextGroup();
-        acts += `<button class="btn-amber" onclick="doneSpaceAction()">⚡ 3秒验收本组 ${learnedInGroup} 个已学词（升级已熟） <kbd>Space</kbd></button>`;
+        acts += `<button class="btn-amber" onclick="doneSpaceAction()">⚡ 3秒验收本组 ${learnedInGroup} 个已学词 <kbd>Space</kbd></button>`;
         acts += `<button class="btn-primary" onclick="doneEnterAction()">🎲 随机抽取下一组 50 词 <kbd>Enter</kbd></button>`;
       } else {
         doneSpaceAction = () => nextGroup();
