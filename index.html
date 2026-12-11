@@ -128,6 +128,49 @@
     .guide-grid { grid-template-columns: 1fr; gap: 8px; }
   }
 
+  /* Collapsible Progress Panel (Total Book + Daily Plan) */
+  .progress-panel {
+    background: rgba(30,41,59,0.72); border: 1px solid var(--card-border);
+    border-radius: 12px; margin-bottom: 10px; overflow: hidden;
+  }
+  .progress-panel summary {
+    list-style: none; cursor: pointer; padding: 9px 14px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    font-size: 0.82rem; color: var(--muted); user-select: none;
+  }
+  .progress-panel summary::-webkit-details-marker { display: none; }
+  .progress-panel summary:hover { background: rgba(255,255,255,0.03); }
+  .prog-sum-left { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .prog-sum-left b { color: var(--text); }
+  .prog-sum-left .g { color: var(--green); }
+  .prog-sum-left .p { color: #c4b5fd; }
+  .prog-chevron { font-size: 0.74rem; color: var(--muted); transition: transform .15s; }
+  .progress-panel[open] .prog-chevron { transform: rotate(180deg); }
+  .progress-panel-body {
+    padding: 0 14px 12px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    border-top: 1px solid rgba(51,65,85,0.6); padding-top: 10px;
+  }
+  .prog-metric { display: flex; flex-direction: column; gap: 5px; }
+  .prog-metric-head {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.78rem; color: var(--muted); gap: 6px;
+  }
+  .prog-metric-head b { color: var(--text); }
+  .mini-bar {
+    width: 100%; height: 7px; background: rgba(15,23,42,0.85);
+    border-radius: 999px; overflow: hidden; border: 1px solid rgba(51,65,85,0.7);
+  }
+  .mini-bar-fill { height: 100%; width: 0%; border-radius: 999px; transition: width .25s; }
+  .mini-bar-fill.book-fill { background: linear-gradient(90deg, var(--accent), var(--green)); }
+  .mini-bar-fill.daily-fill { background: linear-gradient(90deg, var(--purple), var(--amber)); }
+  .prog-metric-sub { font-size: 0.73rem; color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+  .modal-book-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 7px; margin-top: 6px;
+  }
+  @media (max-width: 600px) {
+    .progress-panel-body { grid-template-columns: 1fr; gap: 10px; }
+  }
+
   /* 5-Book Switcher Bar */
   .book-bar {
     display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px;
@@ -411,22 +454,58 @@
     </div>
   </header>
 
-  <!-- 5-Book Selector -->
-  <div class="book-bar" id="bookBar">
-    <button class="book-pill active" data-book="cet6" onclick="switchBook('cet6')">⚡ 六级 CET-6</button>
-    <button class="book-pill" data-book="cet4" onclick="switchBook('cet4')">📕 四级 CET-4</button>
-    <button class="book-pill" data-book="primary" onclick="switchBook('primary')">🎒 小学 PEP</button>
-    <button class="book-pill" data-book="middle" onclick="switchBook('middle')">📗 初中中考</button>
-    <button class="book-pill" data-book="high" onclick="switchBook('high')">📙 高中 3500</button>
-  </div>
+  <!-- Collapsible Progress Overview (Total Book + Daily Plan) -->
+  <details class="progress-panel" id="progressPanel">
+    <summary>
+      <div class="prog-sum-left">
+        <span>📚 总词书 <b class="g" id="sumBookPct">0%</b> (<span id="sumBookRatio">0/0</span>)</span>
+        <span>🎯 今日计划 <b class="p" id="sumDailyRatio">0/50</b></span>
+      </div>
+      <span class="prog-chevron">▼ 展开/折叠</span>
+    </summary>
+    <div class="progress-panel-body">
+      <div class="prog-metric">
+        <div class="prog-metric-head">
+          <span>📚 总词书掌握进度</span>
+          <b id="detailBookText">0 / 0 (0%)</b>
+        </div>
+        <div class="mini-bar"><div class="mini-bar-fill book-fill" id="barBookFill"></div></div>
+        <div class="prog-metric-sub">
+          <span id="detailBookSub">已学待验 0 · 不熟 0</span>
+          <span id="detailStubbornSub"></span>
+        </div>
+      </div>
+      <div class="prog-metric">
+        <div class="prog-metric-head">
+          <span>🎯 今日学习计划</span>
+          <b id="detailDailyText">0 / 50 词 (0%)</b>
+        </div>
+        <div class="mini-bar"><div class="mini-bar-fill daily-fill" id="barDailyFill"></div></div>
+        <div class="prog-metric-sub">
+          <span id="detailDailySub">今日继续加油</span>
+          <label style="display:inline-flex;align-items:center;gap:4px;">
+            目标:
+            <select id="selDailyGoal" class="group-select" onchange="onDailyGoalChange()">
+              <option value="30">30词</option>
+              <option value="50" selected>50词</option>
+              <option value="80">80词</option>
+              <option value="100">100词</option>
+              <option value="150">150词</option>
+              <option value="200">200词</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </div>
+  </details>
 
   <!-- Top Dual Mode Switch -->
   <div class="app-mode-bar">
     <button class="app-mode-btn active-eval" id="btnModeEval" onclick="switchAppMode('evaluate')">
-      ⚡ Evaluate 检测模式（3秒快筛）
+      ⚡ Evaluate 检测模式
     </button>
     <button class="app-mode-btn" id="btnModeLearn" onclick="switchAppMode('learn')">
-      📖 Learn 学习模式（无压过关）
+      📖 Learn 学习模式
     </button>
     <button class="pool-pill" id="btnLearnPool" onclick="startLearnFromPool()" title="立刻把筛出的不熟词切进 Learn 模式吃掉">
       📥 待学池: <span id="cntLearnPool">0</span>/<span id="cntLearnTarget">10</span>
@@ -467,10 +546,7 @@
         </select>
       </label>
     </div>
-    <div style="display:flex;align-items:center;gap:8px;" id="wrapGroupSelect">
-      <span>分组(50张):</span>
-      <select id="groupSelect" class="group-select" onchange="selectGroup(this.value)"></select>
-    </div>
+
   </div>
 
   <div id="verifyBanner" class="verify-banner" style="display:none;">
@@ -583,7 +659,7 @@
       </div>
       <div class="guide-item">
         <b>4. 👤 注册登录自动续刷</b>
-        <span>顶部自由切换<b>小学 / 初中 / 高中 / 四级 / 六级</b>五本词库，各本进度独立保存；点右上角注册登录，跨设备自动云同步。</span>
+        <span>点右上角进入<b>个人中心</b>可自由切换<b>小学 / 初中 / 高中 / 四级 / 六级</b>并注册登录云同步，每组自动随机抽取 50 词。</span>
       </div>
     </div>
     <div class="overlay-btns">
@@ -597,8 +673,20 @@
 <div class="modal-backdrop" id="syncModal" onclick="if(event.target===this) closeSyncModal()">
   <div class="modal-card">
     <div class="modal-head">
-      <h3>👤 账号登录与云端同步</h3>
+      <h3>👤 个人中心 · 词书与云同步</h3>
       <button class="modal-close" onclick="closeSyncModal()">✕</button>
+    </div>
+
+    <div class="modal-sec">
+      <h4>📚 选择当前词书 <span id="modalActiveBookTag" style="font-size:0.74rem;color:#86efac;"></span></h4>
+      <p>五本词库进度彼此独立，随时切换不丢失历史记录。</p>
+      <div class="modal-book-grid" id="bookBar">
+        <button class="book-pill active" data-book="cet6" onclick="onModalSwitchBook('cet6')">⚡ 六级 CET-6</button>
+        <button class="book-pill" data-book="cet4" onclick="onModalSwitchBook('cet4')">📕 四级 CET-4</button>
+        <button class="book-pill" data-book="primary" onclick="onModalSwitchBook('primary')">🎒 小学 PEP</button>
+        <button class="book-pill" data-book="middle" onclick="onModalSwitchBook('middle')">📗 初中中考</button>
+        <button class="book-pill" data-book="high" onclick="onModalSwitchBook('high')">📙 高中 3500</button>
+      </div>
     </div>
 
     <div class="modal-sec" id="localMigrateBox" style="display:none;border-color:rgba(34,197,94,0.5);">
@@ -718,16 +806,35 @@ let guideModalOpen = false;
 let authMode = "login";
 let toastTimer = null;
 
-let state = {
-  known: {},       // id -> true (verified fast recognition)
-  learned: {},     // id -> true (cleared in Learn mode, awaiting/ready for Evaluate verification)
-  hard: {},        // id -> true (unknown / mistake book)
-  learnPool: [],   // array of card IDs newly missed in Evaluate waiting for Learn batch
-  mode: "tier1",
-  groupIdx: 0,
-  batchSize: 10,
-  updatedAt: 0
-};
+const PROG_OPEN_KEY = "cet6_prog_open_v1";
+
+function getTodayStr() {
+  const d = new Date();
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, "0");
+  const day = String(d.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function makeEmptyState() {
+  return {
+    known: {},
+    learned: {},
+    hard: {},
+    learnPool: [],
+    mode: "tier1",
+    groupIdx: 0,
+    batchSize: 10,
+    batchIds: [],      // current random 50-card batch IDs
+    batchMode: "",     // deck mode of current batchIds
+    failCount: {},     // id -> post-learn failure count
+    reviewLater: [],   // stubborn card IDs (failCount > 3) queued for future random batches
+    daily: { date: getTodayStr(), ids: [], goal: 50 },
+    updatedAt: 0
+  };
+}
+
+let state = makeEmptyState();
 
 // Top-level App Mode: "evaluate" | "learn"
 let appMode = "evaluate";
@@ -775,8 +882,17 @@ function getActiveStorageKey() {
   return getBookStorageKey(activeBook);
 }
 
+function normalizeDaily(d) {
+  const today = getTodayStr();
+  const goal = (d && Number(d.goal) > 0) ? Number(d.goal) : 50;
+  if (d && d.date === today && Array.isArray(d.ids)) {
+    return { date: today, ids: Array.from(new Set(d.ids.map(Number).filter(Boolean))), goal };
+  }
+  return { date: today, ids: [], goal };
+}
+
 function readRawBookState(bookId) {
-  const def = { known: {}, learned: {}, hard: {}, learnPool: [], mode: "tier1", groupIdx: 0, batchSize: 10, updatedAt: 0 };
+  const def = makeEmptyState();
   try {
     const raw = localStorage.getItem(getBookStorageKey(bookId));
     if (raw) {
@@ -788,6 +904,11 @@ function readRawBookState(bookId) {
       def.mode = p.mode || "tier1";
       def.groupIdx = p.groupIdx || 0;
       if (p.batchSize !== undefined) def.batchSize = Number(p.batchSize);
+      def.batchIds = Array.isArray(p.batchIds) ? p.batchIds.map(Number).filter(Boolean) : [];
+      def.batchMode = p.batchMode || "";
+      def.failCount = (p.failCount && typeof p.failCount === "object") ? p.failCount : {};
+      def.reviewLater = Array.isArray(p.reviewLater) ? Array.from(new Set(p.reviewLater.map(Number).filter(Boolean))) : [];
+      def.daily = normalizeDaily(p.daily);
       def.updatedAt = Number(p.updatedAt) || 0;
     }
   } catch (e) {}
@@ -795,6 +916,12 @@ function readRawBookState(bookId) {
 }
 
 function serializeBookState(st) {
+  const fc = {};
+  Object.keys(st.failCount || {}).forEach(k => {
+    const v = Number(st.failCount[k]);
+    if (v > 0) fc[k] = v;
+  });
+  const daily = normalizeDaily(st.daily);
   return {
     k: Object.keys(st.known || {}).map(Number).filter(Boolean),
     l: Object.keys(st.learned || {}).map(Number).filter(Boolean),
@@ -803,6 +930,11 @@ function serializeBookState(st) {
     m: st.mode || "tier1",
     g: st.groupIdx || 0,
     b: st.batchSize !== undefined ? Number(st.batchSize) : 10,
+    rl: (st.reviewLater || []).map(Number).filter(Boolean),
+    fc,
+    dd: daily.date,
+    di: daily.ids,
+    dg: daily.goal,
     t: st.updatedAt || Date.now()
   };
 }
@@ -821,16 +953,34 @@ function mergeOneBookIntoLocal(bookId, remoteObj) {
   const poolSet = new Set((st.learnPool || []).filter(id => hard[id]));
   (remoteObj.p || []).forEach(id => { if (hard[id]) poolSet.add(Number(id)); });
 
+  const rlSet = new Set(st.reviewLater || []);
+  (remoteObj.rl || []).forEach(id => { if (validId(id)) rlSet.add(Number(id)); });
+  const fc = { ...(st.failCount || {}) };
+  if (remoteObj.fc && typeof remoteObj.fc === "object") {
+    Object.keys(remoteObj.fc).forEach(k => {
+      const id = Number(k);
+      if (validId(id)) fc[id] = Math.max(Number(fc[id]) || 0, Number(remoteObj.fc[k]) || 0);
+    });
+  }
+  const today = getTodayStr();
+  const daily = normalizeDaily(st.daily);
+  if (remoteObj.dg && Number(remoteObj.dg) > 0) daily.goal = Number(remoteObj.dg);
+  if (remoteObj.dd === today && Array.isArray(remoteObj.di)) {
+    const dSet = new Set(daily.ids);
+    remoteObj.di.forEach(id => { if (validId(id)) dSet.add(Number(id)); });
+    daily.ids = Array.from(dSet);
+  }
+
   st.known = known;
   st.learned = learned;
   st.hard = hard;
   st.learnPool = Array.from(poolSet);
+  st.reviewLater = Array.from(rlSet);
+  st.failCount = fc;
+  st.daily = daily;
   if (remoteObj.m && ["tier1", "all", "traps", "multi", "learned", "hard"].includes(remoteObj.m)) {
-    if (remoteObj.m === st.mode) {
-      st.groupIdx = Math.max(st.groupIdx, Number(remoteObj.g) || 0);
-    } else if (Object.keys(known).length + Object.keys(hard).length + Object.keys(learned).length > 0 && (remoteObj.t || 0) >= (st.updatedAt || 0)) {
+    if (Object.keys(known).length + Object.keys(hard).length + Object.keys(learned).length > 0 && (remoteObj.t || 0) >= (st.updatedAt || 0)) {
       st.mode = remoteObj.m;
-      st.groupIdx = Number(remoteObj.g) || 0;
     }
   }
   if (remoteObj.b !== undefined) st.batchSize = Number(remoteObj.b);
@@ -946,22 +1096,40 @@ function refreshProfileUI() {
 }
 
 function loadState() {
-  state = { known: {}, learned: {}, hard: {}, learnPool: [], mode: "tier1", groupIdx: 0, batchSize: 10, updatedAt: 0 };
-  try {
-    const raw = localStorage.getItem(getActiveStorageKey());
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      state.known = parsed.known || {};
-      state.learned = parsed.learned || {};
-      state.hard = parsed.hard || {};
-      state.learnPool = Array.isArray(parsed.learnPool) ? parsed.learnPool.filter(id => CARD_MAP[id] && state.hard[id]) : [];
-      state.mode = parsed.mode || "tier1";
-      state.groupIdx = parsed.groupIdx || 0;
-      if (parsed.batchSize !== undefined) state.batchSize = Number(parsed.batchSize);
-      state.updatedAt = Number(parsed.updatedAt) || 0;
-    }
-  } catch (e) {}
+  state = readRawBookState(activeBook);
+  state.learnPool = (state.learnPool || []).filter(id => CARD_MAP[id] && state.hard[id]);
+  state.batchIds = (state.batchIds || []).filter(id => CARD_MAP[id]);
+  state.reviewLater = (state.reviewLater || []).filter(id => CARD_MAP[id]);
   document.getElementById("selBatchSize").value = String(state.batchSize);
+  const dgEl = document.getElementById("selDailyGoal");
+  if (dgEl) dgEl.value = String(state.daily.goal || 50);
+}
+
+function recordDailyDone(cardId) {
+  state.daily = normalizeDaily(state.daily);
+  if (cardId && !state.daily.ids.includes(cardId)) {
+    state.daily.ids.push(cardId);
+  }
+}
+
+function recordPostLearnMiss(card) {
+  if (!card) return;
+  if (!state.failCount || typeof state.failCount !== "object") state.failCount = {};
+  state.failCount[card.id] = (Number(state.failCount[card.id]) || 0) + 1;
+  if (state.failCount[card.id] > 3) {
+    if (!Array.isArray(state.reviewLater)) state.reviewLater = [];
+    if (!state.reviewLater.includes(card.id)) {
+      state.reviewLater.push(card.id);
+      showToast(`🔁 「${card.w}」已错 ${state.failCount[card.id]} 次，自动加入后续复习词库（本组仍需过关）`, 3200);
+    }
+  }
+}
+
+function onDailyGoalChange() {
+  state.daily = normalizeDaily(state.daily);
+  state.daily.goal = Number(document.getElementById("selDailyGoal").value) || 50;
+  saveState();
+  updateProgressPanels();
 }
 
 function saveState(skipCloud) {
@@ -1069,6 +1237,7 @@ function openSyncModal(initialTab) {
   fbDetails.style.display = hasBuiltIn ? "none" : "block";
   fbDetails.open = false;
   refreshProfileUI();
+  updateBookChrome();
   document.getElementById("syncModal").classList.add("open");
 }
 
@@ -1093,7 +1262,7 @@ function switchProfile(profileId) {
   updatePrevStrip();
   appMode = "evaluate";
   updateModeChrome();
-  loadEvalGroup(state.groupIdx);
+  loadEvalGroup(false);
   const name = (profilesMeta.list.find(p => p.id === profileId) || {}).name || profileId;
   showToast(`已切换至档案「${name}」`);
 }
@@ -1141,7 +1310,7 @@ function applyImportCode() {
     savedEvalSnapshot = null;
     appMode = "evaluate";
     updateModeChrome();
-    loadEvalGroup(state.groupIdx);
+    loadEvalGroup(false);
     showToast(`✅ 进度合并成功（已熟 ${Object.keys(state.known).length} · 错词 ${Object.keys(state.hard).length}）`);
     closeSyncModal();
   } catch (e) {
@@ -1244,7 +1413,7 @@ async function pullAndMergeFromCloud(silent) {
       saveState(true);
       savedEvalSnapshot = null;
       if (appMode === "evaluate" && evalPhase !== "counting") {
-        loadEvalGroup(state.groupIdx);
+        loadEvalGroup(false);
       } else {
         updateCounts();
         rebuildGroupSelector();
@@ -1336,7 +1505,7 @@ async function submitCloudAuth() {
       } else {
         appMode = "evaluate";
         updateModeChrome();
-        loadEvalGroup(state.groupIdx);
+        loadEvalGroup(false);
       }
       refreshProfileUI();
       showToast(`✅ 欢迎回来，${username}！已同步云端进度`);
@@ -1404,6 +1573,7 @@ function updateCounts() {
   document.getElementById("cntLearnTarget").textContent = target;
   const pill = document.getElementById("btnLearnPool");
   pill.classList.toggle("has-items", state.batchSize > 0 && poolCnt >= state.batchSize);
+  updateProgressPanels();
 }
 
 function onBatchSizeChange() {
@@ -1412,26 +1582,38 @@ function onBatchSizeChange() {
   updateCounts();
 }
 
-function rebuildGroupSelector() {
-  const pool = getPool(state.mode);
-  const totalGroups = Math.max(1, Math.ceil(pool.length / GROUP_SIZE));
-  if (state.groupIdx >= totalGroups) state.groupIdx = 0;
-  const sel = document.getElementById("groupSelect");
-  sel.innerHTML = "";
-  for (let i = 0; i < totalGroups; i++) {
-    const start = i * GROUP_SIZE + 1;
-    const end = Math.min((i + 1) * GROUP_SIZE, pool.length);
-    const slice = pool.slice(i * GROUP_SIZE, (i + 1) * GROUP_SIZE);
-    const doneCnt = slice.filter(c => state.known[c.id]).length;
-    const learnedCnt = slice.filter(c => state.learned[c.id]).length;
-    const opt = document.createElement("option");
-    opt.value = i;
-    opt.textContent = learnedCnt > 0
-      ? `第 ${i + 1} 组 (${start}-${end}) · 已熟 ${doneCnt}/${slice.length} (待验 ${learnedCnt})`
-      : `第 ${i + 1} 组 (${start}-${end}) · 已熟 ${doneCnt}/${slice.length}`;
-    if (i === state.groupIdx) opt.selected = true;
-    sel.appendChild(opt);
+function updateProgressPanels() {
+  const total = ALL_CARDS.length || 1;
+  const knownCnt = ALL_CARDS.filter(c => state.known[c.id]).length;
+  const learnedCnt = ALL_CARDS.filter(c => state.learned[c.id]).length;
+  const hardCnt = ALL_CARDS.filter(c => state.hard[c.id]).length;
+  const stubbornCnt = (state.reviewLater || []).filter(id => CARD_MAP[id]).length;
+  const bookPct = Math.min(100, (knownCnt / total) * 100);
+
+  state.daily = normalizeDaily(state.daily);
+  const dailyDone = state.daily.ids.length;
+  const dailyGoal = state.daily.goal || 50;
+  const dailyPct = Math.min(100, (dailyDone / dailyGoal) * 100);
+
+  const elSumBookPct = document.getElementById("sumBookPct");
+  if (elSumBookPct) {
+    elSumBookPct.textContent = `${bookPct.toFixed(1)}%`;
+    document.getElementById("sumBookRatio").textContent = `${knownCnt}/${ALL_CARDS.length}`;
+    document.getElementById("sumDailyRatio").textContent = `${dailyDone}/${dailyGoal}`;
+    document.getElementById("detailBookText").textContent = `${knownCnt} / ${ALL_CARDS.length} (${bookPct.toFixed(1)}%)`;
+    document.getElementById("barBookFill").style.width = `${bookPct.toFixed(1)}%`;
+    document.getElementById("detailBookSub").textContent = `已学待验 ${learnedCnt} · 不熟错词 ${hardCnt}`;
+    document.getElementById("detailStubbornSub").textContent = stubbornCnt > 0 ? `🔁 后续待回炉 ${stubbornCnt} 词` : "";
+    document.getElementById("detailDailyText").textContent = `${dailyDone} / ${dailyGoal} 词 (${Math.round(dailyPct)}%)`;
+    document.getElementById("barDailyFill").style.width = `${dailyPct.toFixed(1)}%`;
+    document.getElementById("detailDailySub").textContent = dailyDone >= dailyGoal
+      ? "🎉 今日计划已达标！"
+      : `还差 ${dailyGoal - dailyDone} 词完成今日计划`;
   }
+}
+
+function rebuildGroupSelector() {
+  updateProgressPanels();
 }
 
 function updateModeChrome() {
@@ -1479,7 +1661,7 @@ function switchAppMode(targetMode) {
     appMode = "evaluate";
     isVerifyRun = false;
     updateModeChrome();
-    if (savedEvalSnapshot && savedEvalSnapshot.mode === state.mode && savedEvalSnapshot.groupIdx === state.groupIdx) {
+    if (savedEvalSnapshot && savedEvalSnapshot.mode === state.mode) {
       activeList = savedEvalSnapshot.activeList;
       queue = savedEvalSnapshot.queue;
       qPos = savedEvalSnapshot.qPos;
@@ -1487,7 +1669,7 @@ function switchAppMode(targetMode) {
       renderEvalUI();
       updateEvalOverlay("resume");
     } else {
-      loadEvalGroup(state.groupIdx);
+      loadEvalGroup(false);
     }
   } else {
     if (appMode === "evaluate") saveEvalPosition();
@@ -1509,9 +1691,9 @@ function setDeckMode(mode) {
   });
   saveState();
   if (appMode === "evaluate") {
-    loadEvalGroup(0);
+    loadEvalGroup(false);
   } else {
-    rebuildGroupSelector();
+    updateProgressPanels();
     startLearnFromCurrentDeck();
   }
 }
@@ -1523,7 +1705,7 @@ function selectGroup(idx) {
   state.groupIdx = Number(idx) || 0;
   saveState();
   if (appMode === "evaluate") {
-    loadEvalGroup(state.groupIdx);
+    loadEvalGroup(false);
   } else {
     startLearnFromCurrentDeck();
   }
@@ -1532,29 +1714,97 @@ function selectGroup(idx) {
 // ============================================================
 // EVALUATE MODE (3.0s Auto-Flow)
 // ============================================================
-function loadEvalGroup(groupIdx) {
+function shuffleArray(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function drawNewRandomBatch(mode) {
+  const pool = getPool(mode);
+  if (mode === "hard" || mode === "learned") {
+    return shuffleArray(pool).slice(0, GROUP_SIZE);
+  }
+  const poolIdSet = new Set(pool.map(c => c.id));
+  const picked = [];
+  const pickedSet = new Set();
+
+  // 1. Prioritize stubborn words (post-learn errors > 3 from previous batches)
+  const remainingLater = [];
+  (state.reviewLater || []).forEach(id => {
+    if (poolIdSet.has(id) && CARD_MAP[id] && picked.length < GROUP_SIZE && !pickedSet.has(id)) {
+      delete state.known[id];
+      if (state.failCount) delete state.failCount[id];
+      picked.push(CARD_MAP[id]);
+      pickedSet.add(id);
+    } else if (CARD_MAP[id]) {
+      remainingLater.push(id);
+    }
+  });
+  state.reviewLater = remainingLater;
+
+  // 2. Randomly sample remaining slots from unmastered (!known) cards in pool
+  const candidates = shuffleArray(pool.filter(c => !state.known[c.id] && !pickedSet.has(c.id)));
+  for (let i = 0; i < candidates.length && picked.length < GROUP_SIZE; i++) {
+    picked.push(candidates[i]);
+    pickedSet.add(candidates[i].id);
+  }
+
+  const finalBatch = shuffleArray(picked);
+  state.batchIds = finalBatch.map(c => c.id);
+  state.batchMode = mode;
+  saveState();
+  return finalBatch;
+}
+
+function loadEvalGroup(forceNewBatch) {
   stopTimers();
   isVerifyRun = false;
-  const pool = getPool(state.mode);
-  state.groupIdx = Number(groupIdx) || 0;
-  saveState();
-  const start = state.groupIdx * GROUP_SIZE;
-  activeList = pool.slice(start, start + GROUP_SIZE);
+  const mode = state.mode;
+  let autoDrewNext = false;
+
+  if (mode === "hard" || mode === "learned") {
+    activeList = shuffleArray(getPool(mode)).slice(0, GROUP_SIZE);
+  } else {
+    const pool = getPool(mode);
+    const poolIdSet = new Set(pool.map(c => c.id));
+    let existing = (state.batchMode === mode && Array.isArray(state.batchIds))
+      ? state.batchIds.filter(id => poolIdSet.has(id) && CARD_MAP[id]).map(id => CARD_MAP[id])
+      : [];
+    const hasUnmastered = existing.some(c => !state.known[c.id]);
+
+    if (forceNewBatch === true || existing.length === 0 || !hasUnmastered) {
+      if (existing.length > 0 && !hasUnmastered && forceNewBatch !== true) {
+        autoDrewNext = true;
+      }
+      activeList = drawNewRandomBatch(mode);
+    } else {
+      activeList = existing;
+    }
+  }
+
   let listToUse;
-  if (state.mode === "hard" || state.mode === "learned") {
+  if (mode === "hard" || mode === "learned") {
     listToUse = activeList;
   } else {
     const unseen = activeList.filter(c => !state.known[c.id] && !state.hard[c.id] && !state.learned[c.id]);
     const notKnown = activeList.filter(c => !state.known[c.id]);
     listToUse = unseen.length > 0 ? unseen : (notKnown.length > 0 ? notKnown : activeList);
   }
+
   queue = listToUse.map(c => ({ card: c, requeue: false }));
   qPos = 0;
   evalPhase = queue.length === 0 ? "done" : "paused";
-  rebuildGroupSelector();
+  updateProgressPanels();
   updateModeChrome();
   renderEvalUI();
   updateEvalOverlay("fresh");
+  if (autoDrewNext && activeList.length > 0) {
+    showToast(`🎲 上一组已全部过关！已自动随机抽取新一组 ${activeList.length} 词`, 3000);
+  }
 }
 
 function startVerifyBatch(cards) {
@@ -1688,7 +1938,8 @@ function markPrevAsHard() {
   delete state.known[prevCard.id];
   delete state.learned[prevCard.id];
   state.hard[prevCard.id] = true;
-  if (!isVerifyRun) addToLearnPool(prevCard.id);
+  addToLearnPool(prevCard.id);
+  if (isVerifyRun) recordPostLearnMiss(prevCard);
   prevWasKnown = false;
   if (state.batchSize === 0 && !isVerifyRun) {
     const insertAt = Math.min(qPos + 10, queue.length);
@@ -1749,7 +2000,7 @@ function renderEvalUI() {
       const learnedInGroupCards = activeList.filter(c => state.learned[c.id]);
       const learnedInGroup = learnedInGroupCards.length;
       const hasPendingHard = state.learnPool.length > 0 || Object.keys(state.hard).length > 0;
-      document.getElementById("doneTitle").textContent = "🎉 本组卡片已快筛完毕！";
+      document.getElementById("doneTitle").textContent = "🎉 本组 50 词已快筛完毕！";
       document.getElementById("doneSummary").textContent =
         queue.length === 0
           ? "当前模式下没有待筛卡片（已清空或该组为空）。"
@@ -1763,19 +2014,19 @@ function renderEvalUI() {
         acts += `<button class="btn-purple" onclick="doneSpaceAction()">📖 进入 Learn 模式学不熟词 <kbd>Space</kbd></button>`;
         if (learnedInGroup > 0) {
           acts += `<button class="btn-amber" onclick="doneEnterAction()">⚡ 3秒验收本组 ${learnedInGroup} 个已学词 <kbd>Enter</kbd></button>`;
-          acts += `<button class="btn-primary" onclick="nextGroup()">继续下一组 →</button>`;
+          acts += `<button class="btn-primary" onclick="nextGroup()">🎲 随机抽取下一组 50 词</button>`;
         } else {
-          acts += `<button class="btn-primary" onclick="doneEnterAction()">继续下一组 → <kbd>Enter</kbd></button>`;
+          acts += `<button class="btn-primary" onclick="doneEnterAction()">🎲 随机抽取下一组 50 词 <kbd>Enter</kbd></button>`;
         }
       } else if (learnedInGroup > 0) {
         doneSpaceAction = () => startVerifyBatch(learnedInGroupCards);
         doneEnterAction = () => nextGroup();
         acts += `<button class="btn-amber" onclick="doneSpaceAction()">⚡ 3秒验收本组 ${learnedInGroup} 个已学词（升级已熟） <kbd>Space</kbd></button>`;
-        acts += `<button class="btn-primary" onclick="doneEnterAction()">继续下一组 → <kbd>Enter</kbd></button>`;
+        acts += `<button class="btn-primary" onclick="doneEnterAction()">🎲 随机抽取下一组 50 词 <kbd>Enter</kbd></button>`;
       } else {
         doneSpaceAction = () => nextGroup();
         doneEnterAction = () => restartCurrentGroup();
-        acts += `<button class="btn-primary" onclick="doneSpaceAction()">继续下一组 → <kbd>Space</kbd></button>`;
+        acts += `<button class="btn-primary" onclick="doneSpaceAction()">🎲 随机抽取下一组 50 词 <kbd>Space</kbd></button>`;
       }
       acts += `<button class="btn-ghost" onclick="restartCurrentGroup()">重筛本组</button>`;
       document.getElementById("doneActions").innerHTML = acts;
@@ -1802,6 +2053,7 @@ function renderEvalUI() {
   if (c.st > 1) tagsHtml += `<span class="tag tag-multi">多义词 · 第 ${c.si}/${c.st} 义</span>`;
   if (state.learned[c.id]) tagsHtml += `<span class="tag tag-learned">📘 刚学过</span>`;
   if (item.requeue) tagsHtml += `<span class="tag tag-requeue">🔁 错词复现</span>`;
+  if ((state.reviewLater || []).includes(c.id)) tagsHtml += `<span class="tag tag-trap">🔥 已加入后续复习库</span>`;
   tagRow.innerHTML = tagsHtml;
 
   document.getElementById("cardIndexLabel").textContent = `卡片 #${c.id}`;
@@ -1932,10 +2184,12 @@ function onCardTimeout() {
   if (qPos >= queue.length) return;
   const c = queue[qPos].card;
 
+  const wasPostLearn = isVerifyRun || !!state.learned[c.id];
   state.hard[c.id] = true;
   delete state.known[c.id];
   delete state.learned[c.id];
   addToLearnPool(c.id);
+  if (wasPostLearn) recordPostLearnMiss(c);
   if (!isVerifyRun) {
     // Only requeue in Evaluate if auto-Learn micro-batch is disabled
     if (state.batchSize === 0) {
@@ -1971,6 +2225,7 @@ function markKnownAndNext() {
   delete state.hard[c.id];
   delete state.learned[c.id];
   removeFromLearnPool(c.id);
+  recordDailyDone(c.id);
   saveState();
 
   prevCard = c;
@@ -2036,16 +2291,13 @@ function startLearnAutoPick() {
 
 function startLearnFromCurrentDeck() {
   const limit = getLearnBatchTarget();
-  const pool = getPool(state.mode);
-  const start = state.groupIdx * GROUP_SIZE;
-  const slice = pool.slice(start, start + GROUP_SIZE);
-  // Pick un-known & un-learned cards first, else un-known, else slice
+  let slice = activeList.length > 0 ? activeList : drawNewRandomBatch(state.mode);
   let candidates = slice.filter(c => !state.known[c.id] && !state.learned[c.id]);
   if (candidates.length === 0) candidates = slice.filter(c => !state.known[c.id]);
   if (candidates.length === 0) candidates = slice;
   const picked = candidates.slice(0, limit);
   const labelMap = { tier1: "高频核心", all: "全词书", traps: "熟词僻义陷阱", multi: "多义词", learned: "已学待验", hard: "不熟错词本" };
-  startLearnFromCards(picked, `${labelMap[state.mode] || "词书"} 第${state.groupIdx + 1}组`);
+  startLearnFromCards(picked, `${labelMap[state.mode] || "词书"} 随机组`);
 }
 
 function startLearnFromCards(cards, sourceLabel) {
@@ -2113,6 +2365,7 @@ function renderLearnUI(shouldSpeak) {
       state.learned[c.id] = true;
       delete state.hard[c.id];
       removeFromLearnPool(c.id);
+      recordDailyDone(c.id);
     });
     saveState();
     updateCounts();
@@ -2164,6 +2417,7 @@ function renderLearnUI(shouldSpeak) {
   if (c.trap) tagsHtml += `<span class="tag tag-trap">⭐ 必考熟词僻义</span>`;
   if (c.st > 1) tagsHtml += `<span class="tag tag-multi">多义词 · 第 ${c.si}/${c.st} 义</span>`;
   if (item.retry) tagsHtml += `<span class="tag tag-requeue">🔁 打回重考</span>`;
+  if ((state.reviewLater || []).includes(c.id)) tagsHtml += `<span class="tag tag-trap">🔥 已加入后续复习库</span>`;
   tagRow.innerHTML = tagsHtml;
 
   document.getElementById("cardIndexLabel").textContent = `${learnSourceLabel} · #${c.id}`;
@@ -2321,6 +2575,8 @@ function handleLearnEnter() {
   }
   // Whether unrevealed ("完全忘了") or revealed ("想错了") -> mark missed & requeue to back
   const item = learnQueue[learnPos];
+  recordPostLearnMiss(item.card);
+  saveState();
   learnQueue.push({ card: item.card, retry: true });
   learnRevealed = true;
   learnMissedThisRound = true;
@@ -2378,18 +2634,76 @@ function handleEnterAction() {
   }
 }
 
+// Mobile-friendly real-human US pronunciation with clean TTS fallback
+const wordAudio = new Audio();
+wordAudio.preload = "auto";
+let speakSeq = 0;
+let cachedVoices = [];
+const BAD_VOICE_RE = /Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Flo|Fred|Good News|Grandma|Grandpa|Jester|Kathy|Organ|Reed|Rocko|Sandy|Shelley|Superstar|Trinoids|Whisper|Wobble|Zarvox|Chinese|Mandarin|Cantonese|Tingting|Sinji|Meijia/i;
+const GOOD_VOICE_RE = /Samantha|Ava|Allison|Google US English|Microsoft Aria|Microsoft Jenny|Microsoft Zira|Microsoft David|Alex|Daniel/i;
+
+if ("speechSynthesis" in window) {
+  const refreshVoices = () => { cachedVoices = window.speechSynthesis.getVoices() || []; };
+  refreshVoices();
+  window.speechSynthesis.onvoiceschanged = refreshVoices;
+}
+
+let audioUnlocked = false;
+function unlockMobileAudio() {
+  if (audioUnlocked) return;
+  audioUnlocked = true;
+  try {
+    wordAudio.src = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+    const p = wordAudio.play();
+    if (p && typeof p.catch === "function") p.catch(() => {});
+  } catch (e) {}
+}
+document.addEventListener("pointerdown", unlockMobileAudio, { once: true, passive: true });
+document.addEventListener("keydown", unlockMobileAudio, { once: true });
+
+function speakFallbackTTS(text, seq) {
+  if (!("speechSynthesis" in window) || seq !== speakSeq) return;
+  const doSpeak = () => {
+    if (seq !== speakSeq) return;
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US";
+    u.rate = 1.0;
+    u.pitch = 1.0;
+    const voices = (cachedVoices && cachedVoices.length > 0) ? cachedVoices : (window.speechSynthesis.getVoices() || []);
+    const cleanEn = voices.filter(v => /^en[-_]/i.test(v.lang) && !BAD_VOICE_RE.test(v.name));
+    const best = cleanEn.find(v => /^en[-_]US/i.test(v.lang) && GOOD_VOICE_RE.test(v.name))
+              || cleanEn.find(v => /^en[-_]US/i.test(v.lang))
+              || cleanEn[0];
+    if (best) u.voice = best;
+    window.speechSynthesis.speak(u);
+  };
+  if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+    window.speechSynthesis.cancel();
+    setTimeout(doSpeak, 60);
+  } else {
+    doSpeak();
+  }
+}
+
 function speakText(text) {
-  if (!("speechSynthesis" in window)) return;
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = "en-US";
-  u.rate = 1.02;
-  const voices = window.speechSynthesis.getVoices();
-  const us = voices.find(v => v.lang === "en-US" && /Google|Samantha|Zira|David|Mark|Aria|Jenny/i.test(v.name))
-          || voices.find(v => v.lang.startsWith("en-US"))
-          || voices.find(v => v.lang.startsWith("en"));
-  if (us) u.voice = us;
-  window.speechSynthesis.speak(u);
+  const clean = (text || "").replace(/[!?()]/g, " ").replace(/\s+/g, " ").trim();
+  if (!clean) return;
+  const seq = ++speakSeq;
+  try { wordAudio.pause(); } catch (e) {}
+  if ("speechSynthesis" in window) {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+  const audioUrl = `https://dict.youdao.com/dictvoice?audio=${encodeURIComponent(clean)}&type=2`;
+  wordAudio.onerror = () => speakFallbackTTS(clean, seq);
+  wordAudio.src = audioUrl;
+  try {
+    const p = wordAudio.play();
+    if (p && typeof p.catch === "function") {
+      p.catch(() => speakFallbackTTS(clean, seq));
+    }
+  } catch (e) {
+    speakFallbackTTS(clean, seq);
+  }
 }
 
 function speakCurrent() {
@@ -2402,12 +2716,13 @@ function speakCurrent() {
 
 function nextGroup() {
   const pool = getPool(state.mode);
-  const totalGroups = Math.max(1, Math.ceil(pool.length / GROUP_SIZE));
-  if (state.groupIdx + 1 < totalGroups) {
-    loadEvalGroup(state.groupIdx + 1);
-  } else {
-    alert("恭喜！当前词库所有分组已全部刷完！");
+  const remainingUnmastered = pool.filter(c => !state.known[c.id]).length + (state.reviewLater || []).length;
+  if (remainingUnmastered === 0 && state.mode !== "hard" && state.mode !== "learned") {
+    showToast("🏆 恭喜！当前词库所有单词已全部掌握！", 4000);
+    return;
   }
+  savedEvalSnapshot = null;
+  loadEvalGroup(true);
 }
 
 function restartCurrentGroup() {
@@ -2452,6 +2767,10 @@ function resetProgress() {
   state.hard = {};
   state.learnPool = [];
   state.groupIdx = 0;
+  state.batchIds = [];
+  state.batchMode = "";
+  state.failCount = {};
+  state.reviewLater = [];
   prevCard = null;
   savedEvalSnapshot = null;
   isVerifyRun = false;
@@ -2459,7 +2778,7 @@ function resetProgress() {
   updatePrevStrip();
   appMode = "evaluate";
   updateModeChrome();
-  loadEvalGroup(0);
+  loadEvalGroup(true);
 }
 
 document.getElementById("chkBlind").addEventListener("change", () => {
@@ -2509,6 +2828,13 @@ function updateBookChrome() {
   document.title = `${meta.title} · 原子刷词器`;
   const lblT1 = document.getElementById("lblTier1");
   if (lblT1) lblT1.textContent = meta.tier1Label;
+  const tag = document.getElementById("modalActiveBookTag");
+  if (tag) tag.textContent = meta.label;
+}
+
+async function onModalSwitchBook(bookId) {
+  await switchBook(bookId);
+  closeSyncModal();
 }
 
 async function switchBook(bookId, opts = {}) {
@@ -2549,7 +2875,7 @@ async function switchBook(bookId, opts = {}) {
   updatePrevStrip();
   appMode = "evaluate";
   updateModeChrome();
-  loadEvalGroup(state.groupIdx);
+  loadEvalGroup(false);
   if (!opts.silent) {
     showToast(`已切换至「${BOOK_MAP[activeBook].label}」（共 ${ALL_CARDS.length} 张卡）`, 2200);
   }
@@ -2557,6 +2883,16 @@ async function switchBook(bookId, opts = {}) {
 
 // Async Init
 (async function initApp() {
+  const progEl = document.getElementById("progressPanel");
+  if (progEl) {
+    try {
+      const savedOpen = localStorage.getItem(PROG_OPEN_KEY);
+      if (savedOpen === "1") progEl.open = true;
+    } catch (e) {}
+    progEl.addEventListener("toggle", () => {
+      try { localStorage.setItem(PROG_OPEN_KEY, progEl.open ? "1" : "0"); } catch (e) {}
+    });
+  }
   loadProfilesAndCloudMeta();
   const urlBook = new URLSearchParams(window.location.search).get("book");
   let initialBook = "cet6";
@@ -2572,7 +2908,7 @@ async function switchBook(bookId, opts = {}) {
   await switchBook(initialBook, { silent: true, skipUrlUpdate: !urlBook });
   const didImportUrl = checkUrlImportOnLoad();
   if (didImportUrl) {
-    loadEvalGroup(state.groupIdx);
+    loadEvalGroup(false);
   }
   if (getEffectiveFirebaseCfg().projectId && getEffectiveFirebaseCfg().apiKey && getEffectiveFirebaseCfg().syncId) {
     pullAndMergeFromCloud(true);
