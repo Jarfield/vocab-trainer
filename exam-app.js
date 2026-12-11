@@ -53,6 +53,11 @@
   let activeBlankNum = 26;
   let focusedQNum = null;
   let reviewFilter = "all";
+  let reportSubTab = "overview"; // overview | writing | translation | readingC | readingB | readingA
+  let reviewOnlyFocus = true;
+  let aiLoadingKey = "";
+  let aiErrorByMod = {};
+  let sharedAiConfig = { proxyUrl: "", model: "deepseek-v4.1-flash" };
   let quickWordClickMode = false;
   let showTrainerHardOverlay = false;
   const collapsedDirs = new Set();
@@ -102,6 +107,7 @@
       dwellMs: {},
       causes: {},
       highlights: [], // [{ id, hlKey, start, end, text, color, qNum }]
+      aiReports: {},  // { writing, translation, readingC, readingB, readingA }
       paraTelemetry: {},
       audioReplays: [],
       audioBuckets: {},
@@ -207,8 +213,8 @@
     return `
       <div class="directions-box ${isCollapsed ? "collapsed" : ""}" id="dirbox_${dirId}">
         <div class="directions-bar">
-          <span>📋 ${escapeHtml(titleLabel || "DIRECTIONS（题目说明）")}</span>
-          <button class="directions-toggle" onclick="toggleDirectionsBox('${dirId}')">${isCollapsed ? "展开说明 ▾" : "收起说明 ▴"}</button>
+          <span>📋 ${escapeHtml(titleLabel || "DIRECTIONS")}</span>
+          <button class="directions-toggle" onclick="toggleDirectionsBox('${dirId}')">${isCollapsed ? "展开 ▾" : "收起 ▴"}</button>
         </div>
         <div class="directions-body"><b class="dir-lead">Directions:</b> ${escapeHtml(body)}</div>
       </div>
@@ -427,6 +433,7 @@
         if (parsed && parsed.paperId === paperId) {
           const merged = Object.assign(makeFreshSession(paperId), parsed);
           if (!Array.isArray(merged.highlights)) merged.highlights = [];
+          if (!merged.aiReports || typeof merged.aiReports !== "object") merged.aiReports = {};
           return merged;
         }
       }
@@ -1459,8 +1466,8 @@
 
     let statusChip = "";
     if (isRight && conf === "sure") statusChip = `<span class="tag-chip good">🟢 稳对</span>`;
-    else if (isRight && conf !== "sure") statusChip = `<span class="tag-chip warn">🟠 蒙对/犹豫对（高危假会）</span>`;
-    else if (!isRight && conf === "sure") statusChip = `<span class="tag-chip bad">🔴 自信做错（高危盲区）</span>`;
+    else if (isRight && conf !== "sure") statusChip = `<span class="tag-chip warn">🟠 蒙对/犹豫对</span>`;
+    else if (!isRight && conf === "sure") statusChip = `<span class="tag-chip bad">🔴 自信做错</span>`;
     else statusChip = `<span class="tag-chip bad">🟡 犹豫/蒙错</span>`;
 
     let flipChip = "";
@@ -1626,13 +1633,13 @@
     return `
       <div class="card">
         <div class="card-head">
-          <div class="card-title">✍️ Part I · Writing（建议 30 分钟）</div>
-          <span class="no-spell-badge">🚫 已禁用浏览器拼写自动纠错（真实暴露拼写盲区）</span>
+          <div class="card-title">✍️ Part I · Writing</div>
+          <span class="no-spell-badge">🚫 已禁用拼写自动纠错</span>
         </div>
         ${renderDirectionsBox("writing", parsed.directionsText, "PART I · WRITING DIRECTIONS")}
         ${parsed.openingSentence ? `
           <div class="writing-prompt-box">
-            <div class="writing-prompt-label">正式题目 · 给定开头句（须抄写在作文开头）</div>
+            <div class="writing-prompt-label">正式题目 · 给定开头句</div>
             “${wrapHighlightScope("writing_opening", parsed.openingSentence, "", "Writing")}”
           </div>
         ` : ""}
@@ -1778,7 +1785,7 @@
       <div class="cloze-viewport">
         <div class="cloze-main-card">
           <div class="cloze-passage-scroll" data-scroll-id="cloze_passage">
-            ${renderDirectionsBox("readingA", secA.directions, "PART III · SECTION A DIRECTIONS（选词填空说明）")}
+            ${renderDirectionsBox("readingA", secA.directions, "PART III · SECTION A DIRECTIONS")}
             ${secA.paragraphs.map((p, idx) => `
               <p class="passage-p indent-p" data-para-key="secA_p${idx + 1}" data-para-label="选词填空 第${idx + 1}段" data-para-sec="readingA">
                 ${renderParaWithBlanks(p, idx)}${paraTelemetryBadge(`secA_p${idx + 1}`)}
@@ -1838,7 +1845,7 @@
     return `
       ${renderReadingToolbar(`匹配进度：<b>${Object.keys(session.answers).filter(n => Number(n) >= 36 && Number(n) <= 45).length}/10</b>`)}
       ${renderQuickMap(36, 45)}
-      ${renderDirectionsBox("readingB", secB.directions, "PART III · SECTION B DIRECTIONS（长篇匹配说明）")}
+      ${renderDirectionsBox("readingB", secB.directions, "PART III · SECTION B DIRECTIONS")}
       <div class="split-pane">
         <div class="card pane-scroll" data-scroll-id="readingB_left">
           <div class="passage-title">${wrapHighlightScope("secB_title", secB.title, "36-45", "长篇匹配")}</div>
@@ -1858,7 +1865,7 @@
     let html = `
       ${renderReadingToolbar(`仔细阅读进度：<b>${Object.keys(session.answers).filter(n => Number(n) >= 46 && Number(n) <= 55).length}/10</b>（每题 14.2 分）`)}
       ${renderQuickMap(46, 55)}
-      ${renderDirectionsBox("readingC", secC.directions, "PART III · SECTION C DIRECTIONS（仔细阅读说明）")}
+      ${renderDirectionsBox("readingC", secC.directions, "PART III · SECTION C DIRECTIONS")}
     `;
     secC.passages.forEach((p, pIdx) => {
       const qNums = p.questions.map(q => q.num);
@@ -1901,8 +1908,8 @@
     return `
       <div class="card">
         <div class="card-head">
-          <div class="card-title">🌏 Part IV · Translation（建议 25 分钟）</div>
-          <span class="no-spell-badge">🚫 已禁用浏览器拼写自动纠错</span>
+          <div class="card-title">🌏 Part IV · Translation</div>
+          <span class="no-spell-badge">🚫 已禁用拼写自动纠错</span>
         </div>
         ${renderDirectionsBox("translation", t.directions, "PART IV · TRANSLATION DIRECTIONS")}
         <div class="trans-source-box">${wrapHighlightScope("trans_source", t.passage, "", "翻译原文")}</div>
@@ -1920,7 +1927,52 @@
     `;
   }
 
+  function renderReportSubNav() {
+    const reps = session.aiReports || {};
+    const tabs = [
+      { id: "overview", label: "📊 总览体检", has: true },
+      { id: "writing", label: "✍️ 写作精批", has: Boolean(reps.writing) },
+      { id: "translation", label: "🌏 翻译精批", has: Boolean(reps.translation) },
+      { id: "readingC", label: "📖 精读报告", has: Boolean(reps.readingC) },
+      { id: "readingB", label: "📑 匹配报告", has: Boolean(reps.readingB) },
+      { id: "readingA", label: "🧩 选词报告", has: Boolean(reps.readingA) }
+    ];
+    const busy = Boolean(aiLoadingKey);
+    return `
+      <div class="rv-subnav">
+        <div class="rv-subnav-tabs">
+          ${tabs.map(t => `
+            <button class="rv-tab ${reportSubTab === t.id ? "active" : ""}" onclick="setReportSubTab('${t.id}')">
+              <span>${t.label}</span>
+              ${t.id !== "overview" && t.has ? `<span class="rv-ready-dot"></span>` : ""}
+            </button>
+          `).join("")}
+        </div>
+        <button class="pill-btn green" ${busy ? "disabled" : ""} onclick="generateAllModuleReviews()">
+          ${busy ? "⏳ AI 生成中…" : "✨ 一键生成全部精批"}
+        </button>
+      </div>
+    `;
+  }
+
   function renderReport() {
+    const subNav = renderReportSubNav();
+    if (reportSubTab !== "overview" && global.ExamReview) {
+      const err = aiErrorByMod[reportSubTab] || "";
+      if (reportSubTab === "writing" || reportSubTab === "translation") {
+        return subNav + global.ExamReview.renderEssayModuleReport(reportSubTab, session, currentPaper, aiLoadingKey, err);
+      }
+      if (reportSubTab === "readingC") {
+        return subNav + global.ExamReview.renderReadingCReport(session, currentPaper, aiLoadingKey, err, reviewOnlyFocus);
+      }
+      if (reportSubTab === "readingB") {
+        return subNav + global.ExamReview.renderReadingBReport(session, currentPaper, aiLoadingKey, err);
+      }
+      if (reportSubTab === "readingA") {
+        return subNav + global.ExamReview.renderReadingAReport(session, currentPaper, aiLoadingKey, err);
+      }
+    }
+
     const a = global.ExamAnalytics.analyzeSession(session, currentPaper);
     const vocabAudit = getVocabAuditMap();
     const falseKnownWords = (session.vocab || []).filter(v => vocabAudit[v.word.toLowerCase()] === "known");
@@ -2035,10 +2087,10 @@
       ? arr.slice(-6).map(p => `<div style="font-size:0.79rem;color:var(--amber-text);margin-top:4px;">⏸ 停顿 ${p.sec}s：<code>...${escapeHtml(p.snippet)}</code></div>`).join("")
       : `<div style="font-size:0.79rem;color:var(--muted);margin-top:4px;">未检测到 >5s 长停顿</div>`;
 
-    return `
+    return subNav + `
       <div class="card">
         <div class="card-head">
-          <div class="card-title">📊 ${escapeHtml(currentPaper.title)} · 多维过程诊断报告</div>
+          <div class="card-title">📊 ${escapeHtml(currentPaper.title)} · 过程诊断总览</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button class="pill-btn green" onclick="copyAiDiagnosticPrompt()">🤖 复制 AI 深度复盘报告</button>
             <button class="pill-btn amber" onclick="openVocabModal()">📤 双向同步生词 (${session.vocab.length})</button>
@@ -2083,22 +2135,22 @@
         </div>
         <div class="matrix-grid">
           <div class="matrix-cell c-blind">
-            <div class="matrix-head"><span class="matrix-title" style="color:var(--red-text);">🔴 自信做错（高危盲区）</span><span class="matrix-cnt" style="color:var(--red-text);">${a.matrix.blind.length} 题</span></div>
-            <div style="font-size:0.78rem;color:var(--text-body);">优先级 #1：以为稳了却错了（干扰项陷阱 / 熟词僻义）。</div>
+            <div class="matrix-head"><span class="matrix-title" style="color:var(--red-text);">🔴 自信做错</span><span class="matrix-cnt" style="color:var(--red-text);">${a.matrix.blind.length} 题</span></div>
+            <div style="font-size:0.78rem;color:var(--text-body);">优先级 #1：以为稳了却答错，重点排查干扰项与审题。</div>
             <div class="q-pill-list">${jumpPills(a.matrix.blind)}</div>
           </div>
           <div class="matrix-cell c-lucky">
-            <div class="matrix-head"><span class="matrix-title" style="color:var(--amber-text);">🟠 蒙对 / 犹豫对（高危假会）</span><span class="matrix-cnt" style="color:var(--amber-text);">${a.matrix.lucky.length} 题</span></div>
-            <div style="font-size:0.78rem;color:var(--text-body);">优先级 #2：线下一定会漏掉的隐患，必须逐题复查！</div>
+            <div class="matrix-head"><span class="matrix-title" style="color:var(--amber-text);">🟠 蒙对 / 犹豫对</span><span class="matrix-cnt" style="color:var(--amber-text);">${a.matrix.lucky.length} 题</span></div>
+            <div style="font-size:0.78rem;color:var(--text-body);">优先级 #2：线下容易漏掉的隐患题，逐题复查。</div>
             <div class="q-pill-list">${jumpPills(a.matrix.lucky)}</div>
           </div>
           <div class="matrix-cell c-gap">
-            <div class="matrix-head"><span class="matrix-title" style="color:var(--purple-text);">🟡 犹豫 / 蒙错（能力缺口）</span><span class="matrix-cnt" style="color:var(--purple-text);">${a.matrix.gap.length} 题</span></div>
+            <div class="matrix-head"><span class="matrix-title" style="color:var(--purple-text);">🟡 犹豫 / 蒙错</span><span class="matrix-cnt" style="color:var(--purple-text);">${a.matrix.gap.length} 题</span></div>
             <div style="font-size:0.78rem;color:var(--text-body);">生词、长难句或听觉辨音不足。</div>
             <div class="q-pill-list">${jumpPills(a.matrix.gap)}</div>
           </div>
           <div class="matrix-cell c-solid">
-            <div class="matrix-head"><span class="matrix-title" style="color:var(--green-text);">🟢 稳对（已掌握）</span><span class="matrix-cnt" style="color:var(--green-text);">${a.matrix.solid.length} 题</span></div>
+            <div class="matrix-head"><span class="matrix-title" style="color:var(--green-text);">🟢 稳对</span><span class="matrix-cnt" style="color:var(--green-text);">${a.matrix.solid.length} 题</span></div>
             <div style="font-size:0.78rem;color:var(--text-body);">有把握且答对，可直接跳过。</div>
             <div class="q-pill-list">${jumpPills(a.matrix.solid)}</div>
           </div>
@@ -2155,6 +2207,130 @@
         </div>
       </div>
     `;
+  }
+
+  function setReportSubTab(tab) {
+    reportSubTab = tab;
+    renderMain();
+    global.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function setReviewModuleFocus(onlyFocus) {
+    reviewOnlyFocus = Boolean(onlyFocus);
+    renderMainPreserveScroll();
+  }
+
+  function focusUpgradePair(id) {
+    const card = document.querySelector(`.rv-upgrade-card[data-up-card="${id}"]`);
+    const spans = document.querySelectorAll(`.rv-up-span[data-up-id="${id}"]`);
+    document.querySelectorAll(".rv-upgrade-card.pulse, .rv-up-span.pulse").forEach(el => el.classList.remove("pulse"));
+    if (card) card.classList.add("pulse");
+    spans.forEach(sp => sp.classList.add("pulse"));
+    if (spans.length) spans[0].scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  function focusClozeClue(num) {
+    document.querySelectorAll(".rv-clue-row.pulse").forEach(el => el.classList.remove("pulse"));
+    const el = document.getElementById(`rv_clue_${num}`);
+    if (el) {
+      el.classList.add("pulse");
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }
+
+  function quickAddVocabWord(word, source) {
+    addWordToSessionVocab(word, "选词填空词库", source || "选词词库");
+  }
+
+  function getAiConfigDocUrl(cfg) {
+    return `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(cfg.projectId)}/databases/(default)/documents/vocab_users/_ai_config?key=${encodeURIComponent(cfg.apiKey)}`;
+  }
+
+  async function loadCloudAiConfig() {
+    const cfg = getEffectiveCfg();
+    if (!cfg.projectId || !cfg.apiKey) return;
+    try {
+      const resp = await fetch(getAiConfigDocUrl(cfg));
+      if (!resp.ok) return;
+      const doc = await resp.json();
+      const raw = doc && doc.fields && doc.fields.payload && doc.fields.payload.stringValue;
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          sharedAiConfig = Object.assign(sharedAiConfig, parsed);
+        }
+      }
+    } catch (e) {}
+  }
+
+  async function generateModuleReview(modKey) {
+    if (!global.ExamReview || !currentPaper) return;
+    if (!session.aiReports || typeof session.aiReports !== "object") session.aiReports = {};
+    aiLoadingKey = modKey;
+    aiErrorByMod[modKey] = "";
+    renderMainPreserveScroll();
+    try {
+      if (!sharedAiConfig.proxyUrl) await loadCloudAiConfig();
+      const cfg = getEffectiveCfg();
+      const result = await global.ExamReview.requestAiJson(
+        modKey,
+        session,
+        currentPaper,
+        sharedAiConfig,
+        cfg.displayName || "local_user"
+      );
+      session.aiReports[modKey] = result;
+      if (modKey === "writing" && result.score != null) session.writingScore = Math.round(Number(result.score));
+      if (modKey === "translation" && result.score != null) session.translationScore = Math.round(Number(result.score));
+      saveDraft();
+      persistCurrentIntoAttempts();
+      pushCloudAttempts(true);
+      showToast(`✨ 已生成「${modKey}」精批报告`);
+    } catch (e) {
+      aiErrorByMod[modKey] = e.message;
+      showToast(`生成失败：${e.message}`);
+    } finally {
+      aiLoadingKey = "";
+      renderMainPreserveScroll();
+    }
+  }
+
+  async function generateAllModuleReviews() {
+    if (!global.ExamReview || !currentPaper) return;
+    if (!session.aiReports || typeof session.aiReports !== "object") session.aiReports = {};
+    const targets = [];
+    if ((session.writingText || "").trim()) targets.push("writing");
+    if ((session.translationText || "").trim()) targets.push("translation");
+    targets.push("readingC", "readingB", "readingA");
+    if (!sharedAiConfig.proxyUrl) await loadCloudAiConfig();
+    const cfg = getEffectiveCfg();
+    aiLoadingKey = "all";
+    renderMainPreserveScroll();
+    let okCnt = 0;
+    await Promise.all(targets.map(async (modKey) => {
+      try {
+        aiErrorByMod[modKey] = "";
+        const res = await global.ExamReview.requestAiJson(
+          modKey,
+          session,
+          currentPaper,
+          sharedAiConfig,
+          cfg.displayName || "local_user"
+        );
+        session.aiReports[modKey] = res;
+        if (modKey === "writing" && res.score != null) session.writingScore = Math.round(Number(res.score));
+        if (modKey === "translation" && res.score != null) session.translationScore = Math.round(Number(res.score));
+        okCnt++;
+      } catch (e) {
+        aiErrorByMod[modKey] = e.message;
+      }
+    }));
+    aiLoadingKey = "";
+    saveDraft();
+    persistCurrentIntoAttempts();
+    pushCloudAttempts(true);
+    renderMainPreserveScroll();
+    showToast(okCnt === targets.length ? `✨ 已全部生成 ${okCnt} 份模块精批报告` : `已生成 ${okCnt}/${targets.length} 份报告`);
   }
 
   function updateSelfScore(kind, val) {
@@ -2679,6 +2855,8 @@
     openPaperToolsModal, onImportPaperJson, downloadCurrentPaperJson,
     openHistoryModal, loadAttemptByIdx, deleteAttemptByIdx, startFreshAttempt,
     openAuthModal, loginCloud, logoutCloud, pushCloudAttempts, pullCloudAttempts, closeModal,
+    setReportSubTab, setReviewModuleFocus, focusUpgradePair, focusClozeClue,
+    quickAddVocabWord, generateModuleReview, generateAllModuleReviews,
     __examTestApi: {
       makeFreshSession,
       normalizePaperDirections,
@@ -2710,6 +2888,7 @@
     }
     loadAttempts();
     loadCloudCfg();
+    loadCloudAiConfig();
     await onSwitchPaper(currentPaperId);
     if (getEffectiveCfg().syncId) pullCloudAttempts(true);
     ensureCet6Index().then(() => { if (currentTab === "report") renderMainPreserveScroll(); });
