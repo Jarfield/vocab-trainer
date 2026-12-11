@@ -303,9 +303,8 @@ window.__CET6_EXAMS__["cet6_2026_06_1"] = {
   },
   "reading": {
     "sectionA": {
-      "directions": "",
+      "directions": "In this section, there is a passage with ten blanks. You are required to select one word for each blank from a list of choices given in a word bank following the passage. Read the passage through carefully before making your choices. Each choice in the bank is identified by a letter. Please mark the corresponding letter for each item on Answer Sheet 2 with a single line through the centre. You may not use any of the words in the bank more than once.",
       "paragraphs": [
-        "Directions: In this section, there is a passage with ten blanks. You are required to select one word for each blank from a list of choices given in a word bank following the passage. Read the passage through carefully before making your choices. Each choice in the bank is identified by a letter. Please mark the corresponding letter for each item on Answer Sheet 2 with a single line through the centre. You may not use any of the words in the bank more than once.",
         "Two proposals are before the state legislature that looks to put some limits on ever-increasing rent prices, which some lawmakers say are contributing to rising homelessness rates. The proposals ___26___ caps on rent increases, preventing landlords in the state from raising rent more than the rate of inflation in most cases. There are exceptions for buildings less than 10 years old, public housing, improvements beyond maintenance, and a hardship ___27___.",
         "In a 2020 study, researchers at the U.S. Government Accountability Office estimated that every $100 in rent increase is ___28___ to a 9% rise in homelessness. Rent increases have an even more detrimental effect on some demographic groups, such as racial minorities.",
         "Representative Alex Ramel explained why he thought that this kind of legislation was so important, telling the story of a ___29___ struggling to live in the community.",

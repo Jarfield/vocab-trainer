@@ -60,20 +60,23 @@
       matrix[quad].push(num);
 
       let flipOutcome = null;
-      if (hist.length >= 2) {
-        const firstAns = hist[0].ans;
-        const finalAns = hist[hist.length - 1].ans;
-        if (firstAns !== correct && finalAns === correct) flipOutcome = "fix";
-        else if (firstAns === correct && finalAns !== correct) flipOutcome = "ruin";
-        else flipOutcome = "still_wrong";
-        flips.push({
-          num,
-          chain: hist.map(h => h.ans),
-          correct,
-          outcome: flipOutcome,
-          elim,
-          conf
-        });
+      const nonEmptyHist = hist.filter(h => h && h.ans);
+      if (nonEmptyHist.length >= 2) {
+        const firstAns = nonEmptyHist[0].ans;
+        const finalAns = chosen || nonEmptyHist[nonEmptyHist.length - 1].ans;
+        if (firstAns !== finalAns) {
+          if (firstAns !== correct && finalAns === correct) flipOutcome = "fix";
+          else if (firstAns === correct && finalAns !== correct) flipOutcome = "ruin";
+          else flipOutcome = "still_wrong";
+          flips.push({
+            num,
+            chain: hist.map(h => h.ans || "空"),
+            correct,
+            outcome: flipOutcome,
+            elim,
+            conf
+          });
+        }
       }
 
       details.push({
@@ -143,26 +146,33 @@
     const xOf = (i) => n <= 1 ? padL + plotW / 2 : padL + (i / (n - 1)) * plotW;
     const yOf = (v) => padT + plotH - ((Math.max(yMin, Math.min(yMax, v)) - yMin) / Math.max(1, yMax - yMin)) * plotH;
 
+    const isLight = typeof document !== "undefined" && document.documentElement.getAttribute("data-theme") !== "dark";
+    const bgHex = isLight ? "#fafaf9" : "#0b1220";
+    const borderHex = isLight ? "#d6d3cb" : "#334155";
+    const gridHex = isLight ? "#e5e7eb" : "#334155";
+    const labelHex = isLight ? "#57534e" : "#94a3b8";
+    const dotStroke = isLight ? "#ffffff" : "#0f172a";
+
     let grid = "";
     const ticks = opts.yTicks || [0, 200, 425, 550, 710];
     ticks.forEach(t => {
       const y = yOf(t);
       const isRef = opts.refLines && opts.refLines.some(r => r.val === t);
-      grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${isRef ? "#f59e0b" : "#334155"}" stroke-width="${isRef ? 1.2 : 0.8}" stroke-dasharray="${isRef ? "5,4" : "2,3"}" opacity="${isRef ? 0.85 : 0.7}"/>`;
-      grid += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="#94a3b8">${t}</text>`;
+      grid += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${isRef ? "#d97706" : gridHex}" stroke-width="${isRef ? 1.2 : 0.8}" stroke-dasharray="${isRef ? "5,4" : "2,3"}" opacity="${isRef ? 0.85 : 0.8}"/>`;
+      grid += `<text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="${labelHex}">${t}</text>`;
     });
 
     if (opts.refLines) {
       opts.refLines.forEach(r => {
         const y = yOf(r.val);
-        grid += `<text x="${W - padR}" y="${y - 4}" text-anchor="end" font-size="10" font-weight="700" fill="${r.color || "#fde68a"}">${escapeHtml(r.label)}</text>`;
+        grid += `<text x="${W - padR}" y="${y - 4}" text-anchor="end" font-size="10" font-weight="700" fill="${isLight ? "#b45309" : (r.color || "#fde68a")}">${escapeHtml(r.label)}</text>`;
       });
     }
 
     let xLabels = "";
     labels.forEach((lbl, i) => {
       const x = xOf(i);
-      xLabels += `<text x="${x}" y="${H - 10}" text-anchor="middle" font-size="10" fill="#94a3b8">${escapeHtml(lbl)}</text>`;
+      xLabels += `<text x="${x}" y="${H - 10}" text-anchor="middle" font-size="10" fill="${labelHex}">${escapeHtml(lbl)}</text>`;
     });
 
     let paths = "";
@@ -175,7 +185,7 @@
       s.values.forEach((v, i) => {
         const cx = xOf(i).toFixed(1);
         const cy = yOf(v).toFixed(1);
-        paths += `<circle cx="${cx}" cy="${cy}" r="4.2" fill="${s.color}" stroke="#0f172a" stroke-width="1.5"><title>${escapeHtml(s.name)} (${escapeHtml(labels[i])}): ${v}</title></circle>`;
+        paths += `<circle cx="${cx}" cy="${cy}" r="4.2" fill="${s.color}" stroke="${dotStroke}" stroke-width="1.5"><title>${escapeHtml(s.name)} (${escapeHtml(labels[i])}): ${v}</title></circle>`;
         if (s.showVal) {
           paths += `<text x="${cx}" y="${Number(cy) - 8}" text-anchor="middle" font-size="10" font-weight="700" fill="${s.color}">${v}</text>`;
         }
@@ -183,14 +193,14 @@
     });
 
     const legend = seriesList.map(s => `
-      <span style="display:inline-flex;align-items:center;gap:5px;font-size:0.76rem;color:#cbd5e1;">
+      <span style="display:inline-flex;align-items:center;gap:5px;font-size:0.76rem;color:var(--muted);">
         <span style="width:10px;height:10px;border-radius:3px;background:${s.color};display:inline-block;"></span>${escapeHtml(s.name)}
       </span>
     `).join("");
 
     return `
       <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:6px;">${legend}</div>
-      <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:#0b1220;border:1px solid #334155;border-radius:10px;display:block;">
+      <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:${bgHex};border:1px solid ${borderHex};border-radius:10px;display:block;">
         ${grid}${xLabels}${paths}
       </svg>
     `;
@@ -412,6 +422,16 @@
       if (d.causes.length) bits.push(`错因:${d.causes.join("+")}`);
       lines.push(`- ${bits.join(" | ")}`);
     });
+    if (session.highlights && session.highlights.length) {
+      const linked = session.highlights.filter(h => h.qNum);
+      if (linked.length) {
+        lines.push(``);
+        lines.push(`## 5b. 考试中划出的题目定位句（共 ${linked.length} 处）`);
+        linked.forEach(h => {
+          lines.push(`- Q${h.qNum} (${h.paraKey}): "${h.text.slice(0, 120)}"`);
+        });
+      }
+    }
     if (session.vocab && session.vocab.length) {
       lines.push(``);
       lines.push(`## 6. 划词标记生词（${session.vocab.length}个，含刷词器双向状态）`);

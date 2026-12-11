@@ -112,14 +112,13 @@
     return regions.length ? regions : [{ start: 0, end: duration }];
   }
 
-  async function decodeFile(file, onUpdate) {
+  async function decodeArrayBuffer(arrBuf, onUpdate) {
     reset();
     state.decoding = true;
     if (onUpdate) onUpdate();
     try {
       const AudioCtx = global.AudioContext || global.webkitAudioContext;
       if (!AudioCtx) throw new Error("浏览器不支持 Web Audio API");
-      const arrBuf = await file.arrayBuffer();
       const ctx = new AudioCtx();
       const audioBuf = await ctx.decodeAudioData(arrBuf);
       const ch = audioBuf.getChannelData(0);
@@ -150,6 +149,33 @@
       state.error = e.message || "波形解码失败";
     }
     if (onUpdate) onUpdate();
+  }
+
+  async function decodeFile(file, onUpdate) {
+    try {
+      const arrBuf = await file.arrayBuffer();
+      await decodeArrayBuffer(arrBuf, onUpdate);
+    } catch (e) {
+      state.decoding = false;
+      state.error = e.message || "文件读取失败";
+      if (onUpdate) onUpdate();
+    }
+  }
+
+  async function decodeUrl(url, onUpdate) {
+    reset();
+    state.decoding = true;
+    if (onUpdate) onUpdate();
+    try {
+      const resp = await fetch(url);
+      if (!resp.ok) throw new Error("音频加载失败 (HTTP " + resp.status + ")");
+      const arrBuf = await resp.arrayBuffer();
+      await decodeArrayBuffer(arrBuf, onUpdate);
+    } catch (e) {
+      state.decoding = false;
+      state.error = "音频可直接播放（本地 file:// 打开时波形需通过在线地址或手动选择文件解码）";
+      if (onUpdate) onUpdate();
+    }
   }
 
   function findSentenceIndex(sec) {
@@ -273,8 +299,9 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
 
-    // Background
-    ctx.fillStyle = "#0b1220";
+    // Theme-aware background
+    const isLight = typeof document !== "undefined" && document.documentElement.getAttribute("data-theme") !== "dark";
+    ctx.fillStyle = isLight ? "#f8fafc" : "#0b1220";
     ctx.fillRect(0, 0, w, h);
 
     const dur = state.duration || (audioEl && audioEl.duration) || 0;
@@ -334,16 +361,16 @@
         const ratio = i / peaks.length;
         const bIdx = dur > 0 ? Math.floor((ratio * dur) / 2) : -1;
         const heat = Number(buckets[bIdx] || 0);
-        if (heat >= 4) ctx.fillStyle = "#f87171";
-        else if (heat === 3) ctx.fillStyle = "#fb923c";
-        else if (heat === 2) ctx.fillStyle = "#fbbf24";
-        else ctx.fillStyle = ratio <= playedRatio ? "#38bdf8" : "#334155";
+        if (heat >= 4) ctx.fillStyle = "#ef4444";
+        else if (heat === 3) ctx.fillStyle = "#f97316";
+        else if (heat === 2) ctx.fillStyle = "#eab308";
+        else ctx.fillStyle = ratio <= playedRatio ? (isLight ? "#0284c7" : "#38bdf8") : (isLight ? "#cbd5e1" : "#334155");
         ctx.fillRect(x, midY - bh, Math.max(1.2, barW - 0.7), bh * 2);
       }
     } else {
-      ctx.fillStyle = "#64748b";
+      ctx.fillStyle = isLight ? "#64748b" : "#94a3b8";
       ctx.font = "12px sans-serif";
-      ctx.fillText(state.decoding ? "正在本地解码音频波形与智能断句…" : (state.error || "加载本地 MP3 后自动生成可交互波形与热点图"), 14, h / 2 + 4);
+      ctx.fillText(state.decoding ? "正在自动解码听力波形与智能断句…" : (state.error || "听力音频已就绪，点击播放"), 14, h / 2 + 4);
     }
 
     // Draw Q1-Q25 answer pins on top strip
@@ -363,7 +390,7 @@
     // Playhead needle
     if (dur > 0) {
       const cx = (cur / dur) * w;
-      ctx.fillStyle = "#f8fafc";
+      ctx.fillStyle = isLight ? "#0f172a" : "#f8fafc";
       ctx.fillRect(cx - 1, 0, 2, h);
     }
   }
@@ -410,6 +437,7 @@
     state,
     reset,
     decodeFile,
+    decodeUrl,
     findSentenceIndex,
     jumpSentence,
     toggleSentenceLoop,

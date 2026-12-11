@@ -1,5 +1,9 @@
-/* Phase-2 Digitized Exam App: Generalized JSON Papers, Paragraph Re-read Telemetry,
-   Waveform Integration, Cross-Paper Growth & Bidirectional Vocab-Trainer Sync */
+/* Phase-2+ Digitized Exam App:
+   - Authentic CET-6 typography, Day/Night mode, separated Directions
+   - Zero scroll-jump surgical DOM updates & clearable options
+   - Exam-mode soft eye-friendly highlighting & Q-number evidence linking (vocab hidden during exam)
+   - Single-viewport Banked Cloze with bottom Word Bank dock
+   - Auto-loaded listening audio & interactive waveform + Cross-Paper Growth + Bidirectional Vocab Sync */
 (function (global) {
   "use strict";
 
@@ -38,40 +42,48 @@
   const VOCAB_STORAGE_KEY = "cet6_atomic_vocab_v1";
   const CUSTOM_VOCAB_KEY = "cet6_exam_custom_vocab_v1";
   const CUSTOM_PAPERS_KEY = "cet6_exam_custom_papers_v1";
+  const THEME_KEY = "cet6_exam_theme_v1";
 
   global.__CET6_EXAMS__ = global.__CET6_EXAMS__ || {};
 
-  let customPapers = []; // [{ id, label, data }]
+  let customPapers = [];
   let currentPaperId = BUILTIN_PAPERS[0].id;
   let currentPaper = null;
-  let currentTab = "writing"; // section id | "report" | "growth"
+  let currentTab = "writing";
   let activeBlankNum = 26;
   let focusedQNum = null;
   let reviewFilter = "all";
   let quickWordClickMode = false;
   let showTrainerHardOverlay = false;
+  const collapsedDirs = new Set();
 
-  // Live timer & local audio
+  // Live timer & audio state
   let timerRunning = false;
   let tickInterval = null;
   let lastQFocusTs = 0;
+  let audioSrcUrl = "";
   let audioObjectUrl = null;
+  let audioDecodedUrl = "";
   let audioEl = null;
   let lastAudioTime = 0;
   let manualMarkA = null;
   let lastWritingKeyTs = 0;
   let lastTransKeyTs = 0;
-  let pendingSelection = { text: "", context: "", source: "" };
+
+  // Selection & Highlight Popover State
+  const hlRawTextMap = new Map(); // hlKey -> raw plain string
+  let pendingSelection = null; // { mode: "new"|"edit", hlKey, start, end, text, context, source, qChoices, editId }
+
   let cloudCfg = { projectId: "", apiKey: "", syncId: "", displayName: "", passHash: "" };
   let attempts = [];
   let toastTimer = null;
 
   // Paragraph re-read IntersectionObserver state
   let paraObserver = null;
-  const visibleParas = new Map(); // key -> enteredTs
+  const visibleParas = new Map();
 
-  // Cached CET-6 vocab lookup for bidirectional awareness
-  let cet6WordIndex = null; // lowerWord -> [cardIds]
+  // Cached CET-6 vocab lookup
+  let cet6WordIndex = null;
   let trainerHardWordsSet = new Set();
 
   function makeFreshSession(paperId) {
@@ -89,9 +101,10 @@
       confidence: {},
       dwellMs: {},
       causes: {},
-      paraTelemetry: {}, // key -> { label, section, visits, dwellMs }
+      highlights: [], // [{ id, hlKey, start, end, text, color, qNum }]
+      paraTelemetry: {},
       audioReplays: [],
-      audioBuckets: {},  // 2-sec bucket index -> play count
+      audioBuckets: {},
       writingText: "",
       writingPauses: [],
       writingBackspaces: 0,
@@ -114,7 +127,7 @@
     el.textContent = msg;
     el.style.display = "block";
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { el.style.display = "none"; }, 2800);
+    toastTimer = setTimeout(() => { el.style.display = "none"; }, 2600);
   }
 
   function escapeHtml(s) {
@@ -133,6 +146,85 @@
   function countEnglishWords(text) {
     const m = String(text || "").trim().match(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g);
     return m ? m.length : 0;
+  }
+
+  // --- Theme (Day / Night Mode) ---
+  function applyTheme(theme) {
+    const t = theme === "dark" ? "dark" : "light";
+    if (typeof document !== "undefined" && document.documentElement) {
+      document.documentElement.setAttribute("data-theme", t);
+    }
+    try { localStorage.setItem(THEME_KEY, t); } catch (e) {}
+    const btn = document.getElementById("btnTheme");
+    if (btn) btn.textContent = t === "dark" ? "☀️ 日间" : "🌙 夜间";
+    if (currentTab === "growth") renderMainPreserveScroll();
+  }
+
+  function toggleTheme() {
+    const cur = document.documentElement.getAttribute("data-theme") || "light";
+    const next = cur === "dark" ? "light" : "dark";
+    applyTheme(next);
+    showToast(next === "dark" ? "🌙 已切换至夜间护眼模式" : "☀️ 已切换至日间纸质考卷模式");
+  }
+
+  function loadSavedTheme() {
+    let saved = "light";
+    try { saved = localStorage.getItem(THEME_KEY) || "light"; } catch (e) {}
+    applyTheme(saved);
+  }
+
+  // --- Paper Normalization (Ensure Directions Separate from Formal Text) ---
+  function normalizePaperDirections(paper) {
+    if (!paper || !paper.reading) return paper;
+    const secA = paper.reading.sectionA;
+    if (secA && Array.isArray(secA.paragraphs) && secA.paragraphs.length) {
+      const first = String(secA.paragraphs[0] || "").trim();
+      if (/^Directions\s*[:：]/i.test(first)) {
+        if (!secA.directions || !secA.directions.trim()) {
+          secA.directions = first.replace(/^Directions\s*[:：]\s*/i, "");
+        }
+        secA.paragraphs = secA.paragraphs.slice(1);
+      }
+    }
+    return paper;
+  }
+
+  function stripDirectionsPrefix(txt) {
+    return String(txt || "").trim().replace(/^Directions\s*[:：]\s*/i, "");
+  }
+
+  function parseWritingDirections(raw) {
+    const clean = stripDirectionsPrefix(raw);
+    const qMatch = clean.match(/[“"]([^”"]{25,})[”"]/);
+    if (!qMatch) return { directionsText: clean, openingSentence: "" };
+    return { directionsText: clean, openingSentence: qMatch[1].trim() };
+  }
+
+  function renderDirectionsBox(dirId, rawText, titleLabel) {
+    const body = stripDirectionsPrefix(rawText);
+    if (!body) return "";
+    const isCollapsed = collapsedDirs.has(dirId);
+    return `
+      <div class="directions-box ${isCollapsed ? "collapsed" : ""}" id="dirbox_${dirId}">
+        <div class="directions-bar">
+          <span>📋 ${escapeHtml(titleLabel || "DIRECTIONS（题目说明）")}</span>
+          <button class="directions-toggle" onclick="toggleDirectionsBox('${dirId}')">${isCollapsed ? "展开说明 ▾" : "收起说明 ▴"}</button>
+        </div>
+        <div class="directions-body"><b class="dir-lead">Directions:</b> ${escapeHtml(body)}</div>
+      </div>
+    `;
+  }
+
+  function toggleDirectionsBox(dirId) {
+    if (collapsedDirs.has(dirId)) collapsedDirs.delete(dirId);
+    else collapsedDirs.add(dirId);
+    const box = document.getElementById(`dirbox_${dirId}`);
+    if (box) {
+      const collapsed = collapsedDirs.has(dirId);
+      box.classList.toggle("collapsed", collapsed);
+      const btn = box.querySelector(".directions-toggle");
+      if (btn) btn.textContent = collapsed ? "展开说明 ▾" : "收起说明 ▴";
+    }
   }
 
   function getAllPapersMeta() {
@@ -159,7 +251,7 @@
         const arr = JSON.parse(raw);
         if (Array.isArray(arr)) {
           customPapers = arr;
-          arr.forEach(cp => { if (cp && cp.id && cp.data) global.__CET6_EXAMS__[cp.id] = cp.data; });
+          arr.forEach(cp => { if (cp && cp.id && cp.data) global.__CET6_EXAMS__[cp.id] = normalizePaperDirections(cp.data); });
         }
       }
     } catch (e) {}
@@ -171,11 +263,11 @@
 
   function loadPaperScript(paperId) {
     return new Promise((resolve, reject) => {
-      if (global.__CET6_EXAMS__[paperId]) return resolve(global.__CET6_EXAMS__[paperId]);
+      if (global.__CET6_EXAMS__[paperId]) return resolve(normalizePaperDirections(global.__CET6_EXAMS__[paperId]));
       const s = document.createElement("script");
       s.src = `exams/${paperId}.js`;
       s.onload = () => {
-        if (global.__CET6_EXAMS__[paperId]) resolve(global.__CET6_EXAMS__[paperId]);
+        if (global.__CET6_EXAMS__[paperId]) resolve(normalizePaperDirections(global.__CET6_EXAMS__[paperId]));
         else reject(new Error("题库加载失败"));
       };
       s.onerror = () => reject(new Error(`无法加载 exams/${paperId}.js`));
@@ -235,9 +327,7 @@
     ]);
     (cards || (global.VOCAB_BOOKS && global.VOCAB_BOOKS.cet6) || []).forEach(c => {
       const word = (c.w || c.word || "").toLowerCase();
-      if (hardIds.has(c.id) && word.length >= 3) {
-        hardSet.add(word);
-      }
+      if (hardIds.has(c.id) && word.length >= 3) hardSet.add(word);
     });
     trainerHardWordsSet = hardSet;
   }
@@ -273,7 +363,7 @@
       const anyHard = ids.some(id => hard[id] || rl.has(id));
       const anyKnown = ids.some(id => known[id]);
       const anyLearned = ids.some(id => learned[id]);
-      if (anyKnown && !anyHard) audit[lw] = "known"; // False-known / regression word!
+      if (anyKnown && !anyHard) audit[lw] = "known";
       else if (anyHard) audit[lw] = "hard";
       else if (anyLearned) audit[lw] = "learned";
       else audit[lw] = "new";
@@ -288,7 +378,7 @@
     const reader = new FileReader();
     reader.onload = async () => {
       try {
-        const obj = JSON.parse(String(reader.result || ""));
+        const obj = normalizePaperDirections(JSON.parse(String(reader.result || "")));
         if (!obj || !obj.id || !obj.reading || !obj.listening || !obj.answers) {
           throw new Error("JSON 缺少必要字段（id / listening / reading / answers）");
         }
@@ -335,7 +425,9 @@
       if (raw) {
         const parsed = JSON.parse(raw);
         if (parsed && parsed.paperId === paperId) {
-          return Object.assign(makeFreshSession(paperId), parsed);
+          const merged = Object.assign(makeFreshSession(paperId), parsed);
+          if (!Array.isArray(merged.highlights)) merged.highlights = [];
+          return merged;
         }
       }
     } catch (e) {}
@@ -360,7 +452,7 @@
     if (hc) hc.textContent = attempts.length;
   }
 
-  // --- Paragraph Re-read Telemetry (IntersectionObserver) ---
+  // --- Paragraph Re-read Telemetry ---
   function flushVisibleParagraphs() {
     const now = Date.now();
     visibleParas.forEach((enteredTs, key) => {
@@ -451,7 +543,132 @@
     else if (session.elapsedSec >= 110 * 60) pill.classList.add("warn");
   }
 
-  // --- Question Focus & Objective Actions ---
+  // --- Zero Scroll-Jump Surgical DOM Sync Helpers ---
+  function updateToolbarProgressText() {
+    const progEl = document.getElementById("sectionProgressText");
+    if (!progEl) return;
+    const countDone = (from, to) => {
+      let c = 0;
+      for (let n = from; n <= to; n++) if (session.answers[String(n)]) c++;
+      return c;
+    };
+    if (currentTab === "listening") progEl.innerHTML = `听力进度：<b>${countDone(1, 25)}/25</b>`;
+    else if (currentTab === "readingA") progEl.innerHTML = `选词进度：<b>${countDone(26, 35)}/10</b> ｜ 当前空：<b>${activeBlankNum}</b>`;
+    else if (currentTab === "readingB") progEl.innerHTML = `匹配进度：<b>${countDone(36, 45)}/10</b>`;
+    else if (currentTab === "readingC") progEl.innerHTML = `仔细阅读进度：<b>${countDone(46, 55)}/10</b>（每题 14.2 分）`;
+  }
+
+  function syncQuickMapDot(qNum) {
+    const dot = document.querySelector(`.qm-dot[data-qm="${qNum}"]`);
+    if (!dot) return;
+    const k = String(qNum);
+    dot.className = "qm-dot";
+    if (session.submitted && currentPaper) {
+      const ok = session.answers[k] === currentPaper.answers[k];
+      const conf = session.confidence[k] || "sure";
+      dot.classList.add(ok ? (conf === "sure" ? "rev-ok" : "rev-lucky") : "rev-bad");
+    } else {
+      if (session.answers[k]) dot.classList.add("done");
+      if (session.confidence[k] === "unsure") dot.classList.add("unsure");
+      if (session.confidence[k] === "guess") dot.classList.add("guess");
+    }
+  }
+
+  function syncQuestionDOM(qNum) {
+    const k = String(qNum);
+    const chosen = session.answers[k] || "";
+    const elim = session.eliminated[k] || [];
+    const conf = session.confidence[k] || "sure";
+
+    // Update focused class on q-cards without touching scroll
+    document.querySelectorAll(".q-card.focused").forEach(el => {
+      if (el.id !== `qcard_${qNum}`) el.classList.remove("focused");
+    });
+    const card = document.getElementById(`qcard_${qNum}`);
+    if (card && !session.submitted) card.classList.add("focused");
+
+    // Update A-D option rows
+    document.querySelectorAll(`.opt-row[data-q="${qNum}"]`).forEach(row => {
+      const L = row.getAttribute("data-opt");
+      row.classList.toggle("selected", !session.submitted && L === chosen);
+      row.classList.toggle("eliminated", !session.submitted && L !== chosen && elim.includes(L));
+    });
+
+    // Update Matching pills
+    document.querySelectorAll(`.match-pill[data-q="${qNum}"]`).forEach(btn => {
+      const L = btn.getAttribute("data-opt");
+      btn.classList.toggle("selected", !session.submitted && L === chosen);
+      btn.classList.toggle("eliminated", !session.submitted && L !== chosen && elim.includes(L));
+    });
+
+    // Update Confidence buttons
+    document.querySelectorAll(`.conf-btn[data-q="${qNum}"]`).forEach(btn => {
+      const lvl = btn.getAttribute("data-conf");
+      btn.classList.toggle("active-unsure", lvl === "unsure" && conf === "unsure");
+      btn.classList.toggle("active-guess", lvl === "guess" && conf === "guess");
+    });
+
+    syncQuickMapDot(qNum);
+    updateToolbarProgressText();
+  }
+
+  function syncClozeDOM() {
+    if (!currentPaper || !currentPaper.reading || !currentPaper.reading.sectionA) return;
+    const secA = currentPaper.reading.sectionA;
+    const usedLetters = new Set();
+    for (let n = 26; n <= 35; n++) {
+      if (session.answers[String(n)]) usedLetters.add(session.answers[String(n)]);
+    }
+
+    // Update blank slots in passage
+    for (let n = 26; n <= 35; n++) {
+      const k = String(n);
+      const chosen = session.answers[k];
+      const word = chosen ? secA.wordBank[chosen] : "";
+      const slot = document.getElementById(`blank_slot_${n}`);
+      if (slot) {
+        slot.className = "blank-slot";
+        if (session.submitted) slot.classList.add(chosen === currentPaper.answers[k] ? "rev-right" : "rev-wrong");
+        else if (activeBlankNum === n) slot.classList.add("active-blank");
+        else if (chosen) slot.classList.add("filled");
+        slot.textContent = chosen ? `${n} · ${chosen}) ${word}` : `${n} · ____`;
+      }
+      const sideVal = document.getElementById(`cloze_side_val_${n}`);
+      if (sideVal) {
+        sideVal.textContent = chosen ? `${chosen}) ${word}` : "未选（点词库填入）";
+        sideVal.style.color = chosen ? "var(--text)" : "var(--muted)";
+      }
+      const sideCard = document.getElementById(`qcard_${n}`);
+      if (sideCard && !session.submitted) {
+        sideCard.classList.toggle("focused", activeBlankNum === n);
+      }
+      syncQuestionDOM(n);
+    }
+
+    // Update dock header
+    const dockTitle = document.getElementById("clozeDockActiveNum");
+    if (dockTitle) dockTitle.textContent = String(activeBlankNum);
+    const clearBtn = document.getElementById("clozeClearBtn");
+    if (clearBtn) clearBtn.style.display = session.answers[String(activeBlankNum)] ? "inline-flex" : "none";
+
+    // Update word bank chips
+    const activeAns = session.answers[String(activeBlankNum)] || "";
+    const activeElim = session.eliminated[String(activeBlankNum)] || [];
+    document.querySelectorAll(".wb-chip[data-wb]").forEach(chip => {
+      const L = chip.getAttribute("data-wb");
+      const isCurrentChoice = activeAns === L;
+      const isUsedElsewhere = usedLetters.has(L) && !isCurrentChoice;
+      chip.classList.toggle("active-choice", isCurrentChoice);
+      chip.classList.toggle("used", isUsedElsewhere);
+      chip.classList.toggle("eliminated", !isCurrentChoice && activeElim.includes(L));
+      const tag = chip.querySelector(".wb-used-tag");
+      if (tag) tag.textContent = isCurrentChoice ? "已选(再点置空)" : (isUsedElsewhere ? "已用" : "");
+    });
+
+    updateToolbarProgressText();
+  }
+
+  // --- Question Focus & Objective Actions (With Clearable Selection & Zero Scroll Jump) ---
   function touchQuestion(qNum) {
     const now = Date.now();
     if (focusedQNum && lastQFocusTs && !session.submitted) {
@@ -465,19 +682,31 @@
 
   function selectOption(qNum, letter) {
     if (session.submitted) return;
+    // Do not select option if user just dragged to highlight text inside the option
+    const sel = global.getSelection && global.getSelection();
+    if (sel && !sel.isCollapsed && sel.toString().trim().length >= 2) return;
+
     touchQuestion(qNum);
     const key = String(qNum);
-    if (session.answers[key] === letter) return;
-    session.answers[key] = letter;
-    if (!Array.isArray(session.history[key])) session.history[key] = [];
     const aSec = (qNum <= 25 && audioEl && !isNaN(audioEl.currentTime)) ? Number(audioEl.currentTime.toFixed(1)) : null;
-    session.history[key].push({ ans: letter, ts: Date.now(), audioSec: aSec });
-    if (Array.isArray(session.eliminated[key])) {
-      session.eliminated[key] = session.eliminated[key].filter(x => x !== letter);
+    if (!Array.isArray(session.history[key])) session.history[key] = [];
+
+    if (session.answers[key] === letter) {
+      // Toggle off -> clear selection!
+      delete session.answers[key];
+      session.history[key].push({ ans: "", cleared: letter, ts: Date.now(), audioSec: aSec });
+    } else {
+      session.answers[key] = letter;
+      session.history[key].push({ ans: letter, ts: Date.now(), audioSec: aSec });
+      if (Array.isArray(session.eliminated[key])) {
+        session.eliminated[key] = session.eliminated[key].filter(x => x !== letter);
+      }
     }
+
     saveDraft();
     renderSectionNav();
-    renderMain();
+    if (currentTab === "readingA") syncClozeDOM();
+    else syncQuestionDOM(qNum);
   }
 
   function toggleEliminate(qNum, letter, evt) {
@@ -488,7 +717,8 @@
     const arr = Array.isArray(session.eliminated[key]) ? session.eliminated[key] : [];
     session.eliminated[key] = arr.includes(letter) ? arr.filter(x => x !== letter) : [...arr, letter];
     saveDraft();
-    renderMain();
+    if (currentTab === "readingA") syncClozeDOM();
+    else syncQuestionDOM(qNum);
   }
 
   function toggleConfidence(qNum, level, evt) {
@@ -496,8 +726,12 @@
     const key = String(qNum);
     session.confidence[key] = (session.confidence[key] === level) ? "sure" : level;
     saveDraft();
-    if (session.submitted) persistCurrentIntoAttempts();
-    renderMain();
+    if (session.submitted) {
+      persistCurrentIntoAttempts();
+      renderMainPreserveScroll();
+    } else {
+      syncQuestionDOM(qNum);
+    }
   }
 
   function toggleErrorCause(qNum, cause) {
@@ -506,26 +740,47 @@
     session.causes[key] = arr.includes(cause) ? arr.filter(x => x !== cause) : [...arr, cause];
     saveDraft();
     persistCurrentIntoAttempts();
-    renderMain();
+    renderMainPreserveScroll();
   }
 
   function selectBlank(num) {
     activeBlankNum = num;
     touchQuestion(num);
-    renderMain();
+    syncClozeDOM();
   }
 
-  function setReviewFilter(f) {
-    reviewFilter = f;
-    renderMain();
+  function clearActiveBlank() {
+    if (session.submitted) return;
+    const key = String(activeBlankNum);
+    const prev = session.answers[key];
+    if (!prev) return;
+    delete session.answers[key];
+    if (!Array.isArray(session.history[key])) session.history[key] = [];
+    session.history[key].push({ ans: "", cleared: prev, ts: Date.now(), audioSec: null });
+    saveDraft();
+    renderSectionNav();
+    syncClozeDOM();
   }
 
   function fillBlank(wordLetter) {
     if (session.submitted) return;
+    const key = String(activeBlankNum);
+    const wasSame = session.answers[key] === wordLetter;
     selectOption(activeBlankNum, wordLetter);
-    for (let n = activeBlankNum + 1; n <= 35; n++) {
-      if (!session.answers[String(n)]) { activeBlankNum = n; renderMain(); return; }
+    if (!wasSame) {
+      for (let n = activeBlankNum + 1; n <= 35; n++) {
+        if (!session.answers[String(n)]) {
+          activeBlankNum = n;
+          syncClozeDOM();
+          return;
+        }
+      }
     }
+  }
+
+  function setReviewFilter(f) {
+    reviewFilter = f;
+    renderMainPreserveScroll();
   }
 
   // --- Writing & Translation Telemetry ---
@@ -541,7 +796,11 @@
       lastWritingKeyTs = now;
       session.writingText = text;
       const wc = document.getElementById("writingWc");
-      if (wc) wc.textContent = countEnglishWords(text);
+      if (wc) {
+        const cnt = countEnglishWords(text);
+        wc.textContent = cnt;
+        wc.style.color = (cnt >= 150 && cnt <= 220) ? "var(--green-text)" : "var(--amber-text)";
+      }
     } else {
       if (lastTransKeyTs && now - lastTransKeyTs > 5000 && text.trim().length > 10) {
         session.translationPauses.push({ sec: Math.round((now - lastTransKeyTs) / 1000), snippet: text.trim().slice(-42) });
@@ -562,10 +821,11 @@
     }
   }
 
-  // --- Highlighted Vocab & Trainer Hard-Word Overlay ---
-  function highlightPassageText(rawText) {
+  // --- Soft Exam Highlighting + Question Linking + Review Vocab Rendering ---
+  function decoratePlainChunkForReview(rawChunk) {
+    const safe = escapeHtml(rawChunk);
+    if (!session.submitted) return safe; // Exam mode: ZERO vocab highlights or click-word wrappers!
     const markedSet = new Set((session.vocab || []).map(v => v.word.toLowerCase()));
-    const safe = escapeHtml(rawText);
     return safe.replace(/\b([A-Za-z][A-Za-z'-]{1,28})\b/g, (word) => {
       const lw = word.toLowerCase();
       if (markedSet.has(lw)) {
@@ -585,21 +845,303 @@
     });
   }
 
-  function handlePassageClick(e) {
-    const hl = e.target.closest("mark.vocab-hl");
-    if (hl) {
-      speakWord(hl.getAttribute("data-w") || hl.textContent);
+  function renderHighlightScopeInner(hlKey, rawText) {
+    const text = String(rawText || "");
+    const list = (session.highlights || [])
+      .filter(h => h.hlKey === hlKey && h.end > h.start && h.start >= 0 && h.end <= text.length)
+      .sort((a, b) => a.start - b.start || (b.end - b.start) - (a.end - a.start));
+
+    if (!list.length) return decoratePlainChunkForReview(text);
+
+    // Build non-overlapping segments
+    let html = "";
+    let cursor = 0;
+    for (const h of list) {
+      const s = Math.max(cursor, h.start);
+      const e = Math.min(text.length, h.end);
+      if (e <= s) continue;
+      if (s > cursor) html += decoratePlainChunkForReview(text.slice(cursor, s));
+      const color = ["yellow", "green", "blue", "purple"].includes(h.color) ? h.color : "yellow";
+      const qBadge = h.qNum ? `<span class="hl-qtag" data-ignore-offset="1">Q${h.qNum}</span>` : "";
+      html += `<mark class="exam-hl hl-${color}" data-hl-id="${escapeHtml(h.id)}" title="${h.qNum ? `关联 Q${h.qNum}（点击编辑或取消）` : "点击编辑颜色、关联题号或取消高亮"}">${decoratePlainChunkForReview(text.slice(s, e))}${qBadge}</mark>`;
+      cursor = e;
+    }
+    if (cursor < text.length) html += decoratePlainChunkForReview(text.slice(cursor));
+    return html;
+  }
+
+  function wrapHighlightScope(hlKey, rawText, qRangeStr, sourceTag) {
+    hlRawTextMap.set(hlKey, String(rawText || ""));
+    const inner = renderHighlightScopeInner(hlKey, rawText);
+    return `<span class="hl-scope" data-hl-key="${escapeHtml(hlKey)}" data-qrange="${escapeHtml(qRangeStr || "")}" data-source="${escapeHtml(sourceTag || "")}">${inner}</span>`;
+  }
+
+  function refreshSingleHlScope(hlKey) {
+    const el = document.querySelector(`.hl-scope[data-hl-key="${hlKey}"]`);
+    if (!el || !hlRawTextMap.has(hlKey)) return;
+    el.innerHTML = renderHighlightScopeInner(hlKey, hlRawTextMap.get(hlKey));
+    const cntEl = document.getElementById("hlCountBadge");
+    if (cntEl) cntEl.textContent = String((session.highlights || []).length);
+  }
+
+  function parseQRangeList(qRangeStr) {
+    const out = [];
+    if (!qRangeStr) return out;
+    qRangeStr.split(",").forEach(part => {
+      const m = part.trim().match(/^(\d+)-(\d+)$/);
+      if (m) {
+        const a = Number(m[1]), b = Number(m[2]);
+        for (let n = a; n <= b; n++) out.push(n);
+      } else if (/^\d+$/.test(part.trim())) {
+        out.push(Number(part.trim()));
+      }
+    });
+    return out;
+  }
+
+  // Compute exact character offset inside a `.hl-scope`, ignoring `.hl-qtag` badge text
+  function getCleanOffsetInScope(scopeEl, targetNode, targetOffset) {
+    let offset = 0;
+    const walker = document.createTreeWalker(scopeEl, NodeFilter.SHOW_TEXT, null);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.parentElement && node.parentElement.closest("[data-ignore-offset]")) continue;
+      if (node === targetNode) return offset + targetOffset;
+      offset += node.nodeValue.length;
+    }
+    // If targetNode is an element node inside scopeEl
+    if (targetNode && targetNode.nodeType === 1) {
+      const range = document.createRange();
+      range.setStart(scopeEl, 0);
+      try { range.setEnd(targetNode, targetOffset); } catch (e) { return offset; }
+      const frag = range.cloneContents();
+      frag.querySelectorAll("[data-ignore-offset]").forEach(n => n.remove());
+      return frag.textContent.length;
+    }
+    return offset;
+  }
+
+  function hideSelPopover() {
+    const pop = document.getElementById("selPopover");
+    if (pop) pop.style.display = "none";
+    pendingSelection = null;
+  }
+
+  function positionPopover(pop, rect) {
+    pop.style.display = "flex";
+    const popW = Math.min(340, pop.offsetWidth || 300);
+    const popH = pop.offsetHeight || 86;
+    const left = Math.max(12, Math.min(global.innerWidth - popW - 12, rect.left + rect.width / 2 - popW / 2));
+    const top = rect.top - popH - 10 > 10 ? rect.top - popH - 10 : Math.min(global.innerHeight - popH - 12, rect.bottom + 8);
+    pop.style.left = `${left}px`;
+    pop.style.top = `${top}px`;
+  }
+
+  function renderSelPopover() {
+    const pop = document.getElementById("selPopover");
+    if (!pop || !pendingSelection) return;
+    const p = pendingSelection;
+    const isEdit = p.mode === "edit";
+    const curHl = isEdit ? (session.highlights || []).find(h => h.id === p.editId) : null;
+    const qChoices = p.qChoices || [];
+
+    const swatches = `
+      <div class="sel-pop-row">
+        <span class="sel-pop-label">${isEdit ? "改色" : "高亮"}:</span>
+        <button class="hl-swatch sw-yellow" title="柔和暖黄" onclick="applyHighlightAction('yellow', null)"></button>
+        <button class="hl-swatch sw-green"  title="柔和薄荷绿" onclick="applyHighlightAction('green', null)"></button>
+        <button class="hl-swatch sw-blue"   title="柔和天青蓝" onclick="applyHighlightAction('blue', null)"></button>
+        <button class="hl-swatch sw-purple" title="柔和淡紫" onclick="applyHighlightAction('purple', null)"></button>
+        ${isEdit ? `<button class="pop-act-btn danger" onclick="removeHighlightById('${escapeHtml(p.editId)}')">✕ 取消高亮</button>` : ""}
+      </div>
+    `;
+
+    const qRow = qChoices.length ? `
+      <div class="sel-pop-row">
+        <span class="sel-pop-label">📌 关联题目:</span>
+        ${isEdit && curHl && curHl.qNum ? `<button class="pop-q-btn" onclick="applyHighlightAction(null, 0)">取消关联</button>` : ""}
+        ${qChoices.map(n => `
+          <button class="pop-q-btn ${curHl && curHl.qNum === n ? "active" : ""}" onclick="applyHighlightAction(null, ${n})">Q${n}</button>
+        `).join("")}
+      </div>
+    ` : "";
+
+    // Vocab & pronunciation ONLY available in Review mode (after submission)!
+    const reviewRow = (session.submitted && !isEdit && p.cleanWord && p.cleanWord.length >= 2) ? `
+      <div class="sel-pop-row" style="padding-top:4px;border-top:1px dashed var(--border);">
+        <button class="pop-act-btn" onclick="markSelectedWord()">🔖 标为生词</button>
+        <button class="pop-act-btn" onclick="speakSelectedWord()">🔊 发音</button>
+      </div>
+    ` : "";
+
+    pop.innerHTML = swatches + qRow + reviewRow;
+  }
+
+  function handleTextSelection(evt) {
+    if (evt && evt.target && evt.target.closest("#selPopover")) return;
+    const sel = global.getSelection && global.getSelection();
+    if (!sel || sel.isCollapsed) return;
+    const rawTxt = sel.toString();
+    const txt = rawTxt.trim();
+    if (!txt || txt.length < 2 || txt.length > 420) return;
+
+    const range = sel.getRangeAt(0);
+    const startEl = range.startContainer.nodeType === 1 ? range.startContainer : range.startContainer.parentElement;
+    const endEl = range.endContainer.nodeType === 1 ? range.endContainer : range.endContainer.parentElement;
+    if (!startEl || !endEl || startEl.closest("textarea, input, .modal-box, .topbar, #selPopover")) return;
+
+    const scopeStart = startEl.closest(".hl-scope");
+    const scopeEnd = endEl.closest(".hl-scope");
+    if (!scopeStart || scopeStart !== scopeEnd) {
+      // Fallback for review-mode vocab outside a single scope
+      if (!session.submitted) { hideSelPopover(); return; }
       return;
     }
-    if (!quickWordClickMode) return;
-    const cw = e.target.closest(".click-word");
-    if (!cw) return;
-    e.stopPropagation();
-    const w = (cw.getAttribute("data-w") || cw.textContent || "").trim();
-    if (w.length < 2) return;
-    const block = cw.closest(".passage-p, .q-card, .directions") || cw;
-    const srcEl = cw.closest("[data-source]");
-    addWordToSessionVocab(w, (block.textContent || "").trim().slice(0, 140), srcEl ? srcEl.getAttribute("data-source") : currentTab);
+
+    const hlKey = scopeStart.getAttribute("data-hl-key");
+    const rawScopeText = hlRawTextMap.get(hlKey) || "";
+    const startOff = getCleanOffsetInScope(scopeStart, range.startContainer, range.startOffset);
+    const endOff = getCleanOffsetInScope(scopeStart, range.endContainer, range.endOffset);
+    if (endOff <= startOff || endOff > rawScopeText.length) return;
+
+    const rect = range.getBoundingClientRect();
+    if (!rect.width && !rect.height) return;
+
+    const cleanWord = txt.length <= 45 ? txt.replace(/^[^A-Za-z]+|[^A-Za-z'-]+$/g, "") : "";
+    const qChoices = parseQRangeList(scopeStart.getAttribute("data-qrange") || "");
+
+    pendingSelection = {
+      mode: "new",
+      hlKey,
+      start: startOff,
+      end: endOff,
+      text: rawScopeText.slice(startOff, endOff),
+      cleanWord,
+      context: rawScopeText.slice(Math.max(0, startOff - 30), Math.min(rawScopeText.length, endOff + 40)),
+      source: scopeStart.getAttribute("data-source") || currentTab,
+      qChoices
+    };
+    const pop = document.getElementById("selPopover");
+    renderSelPopover();
+    positionPopover(pop, rect);
+  }
+
+  function applyHighlightAction(color, qNum) {
+    if (!pendingSelection) return;
+    if (!Array.isArray(session.highlights)) session.highlights = [];
+
+    if (pendingSelection.mode === "edit") {
+      const h = session.highlights.find(x => x.id === pendingSelection.editId);
+      if (h) {
+        if (color) h.color = color;
+        if (qNum !== null && qNum !== undefined) h.qNum = qNum === 0 ? null : Number(qNum);
+        saveDraft();
+        if (session.submitted) persistCurrentIntoAttempts();
+        refreshSingleHlScope(h.hlKey);
+        showToast(qNum ? `📌 已关联至 Q${qNum}` : (qNum === 0 ? "已取消题目关联" : "🖍️ 已更新高亮颜色"));
+      }
+      hideSelPopover();
+      return;
+    }
+
+    const p = pendingSelection;
+    // Remove overlapping highlights in the same scope so ranges stay clean
+    session.highlights = session.highlights.filter(h =>
+      h.hlKey !== p.hlKey || h.end <= p.start || h.start >= p.end
+    );
+    const chosenColor = color || (qNum ? "blue" : "yellow");
+    session.highlights.push({
+      id: `hl_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+      hlKey: p.hlKey,
+      start: p.start,
+      end: p.end,
+      text: p.text,
+      color: chosenColor,
+      qNum: qNum ? Number(qNum) : null
+    });
+    saveDraft();
+    if (session.submitted) persistCurrentIntoAttempts();
+    refreshSingleHlScope(p.hlKey);
+    if (global.getSelection) global.getSelection().removeAllRanges();
+    hideSelPopover();
+    showToast(qNum ? `📌 已高亮并关联至 Q${qNum}` : "🖍️ 已高亮关键词句");
+  }
+
+  function removeHighlightById(id) {
+    const idx = (session.highlights || []).findIndex(h => h.id === id);
+    if (idx < 0) return hideSelPopover();
+    const hlKey = session.highlights[idx].hlKey;
+    session.highlights.splice(idx, 1);
+    saveDraft();
+    if (session.submitted) persistCurrentIntoAttempts();
+    refreshSingleHlScope(hlKey);
+    hideSelPopover();
+    showToast("已取消该处高亮");
+  }
+
+  function clearSectionHighlights() {
+    if (!session.highlights || !session.highlights.length) return showToast("当前没有高亮标注");
+    const scopes = Array.from(document.querySelectorAll(".hl-scope")).map(el => el.getAttribute("data-hl-key"));
+    const scopeSet = new Set(scopes);
+    const before = session.highlights.length;
+    session.highlights = session.highlights.filter(h => !scopeSet.has(h.hlKey));
+    const removed = before - session.highlights.length;
+    if (!removed) return showToast("本板块暂无高亮标注");
+    saveDraft();
+    scopes.forEach(k => refreshSingleHlScope(k));
+    showToast(`🧹 已清除本板块 ${removed} 处高亮`);
+  }
+
+  function handleDocumentClick(e) {
+    // Keep popover open when clicking inside it
+    if (e.target.closest("#selPopover")) return;
+
+    // Click on existing exam highlight -> open edit/unlink/remove popover
+    const examHl = e.target.closest("mark.exam-hl");
+    if (examHl) {
+      e.stopPropagation();
+      const id = examHl.getAttribute("data-hl-id");
+      const h = (session.highlights || []).find(x => x.id === id);
+      const scope = examHl.closest(".hl-scope");
+      if (h && scope) {
+        pendingSelection = {
+          mode: "edit",
+          editId: id,
+          hlKey: h.hlKey,
+          qChoices: parseQRangeList(scope.getAttribute("data-qrange") || "")
+        };
+        const pop = document.getElementById("selPopover");
+        renderSelPopover();
+        positionPopover(pop, examHl.getBoundingClientRect());
+        return;
+      }
+    }
+
+    // Review-mode vocab click
+    if (session.submitted) {
+      const vhl = e.target.closest("mark.vocab-hl");
+      if (vhl) {
+        speakWord(vhl.getAttribute("data-w") || vhl.textContent);
+        return;
+      }
+      if (quickWordClickMode) {
+        const cw = e.target.closest(".click-word");
+        if (cw) {
+          e.stopPropagation();
+          const w = (cw.getAttribute("data-w") || cw.textContent || "").trim();
+          if (w.length >= 2) {
+            const scope = cw.closest(".hl-scope");
+            const src = scope ? scope.getAttribute("data-source") : currentTab;
+            addWordToSessionVocab(w, ((scope && scope.textContent) || "").trim().slice(0, 140), src);
+          }
+          return;
+        }
+      }
+    }
+
+    // Hide popover if clicking elsewhere with no active selection
+    const sel = global.getSelection && global.getSelection();
+    if (!sel || sel.isCollapsed) hideSelPopover();
   }
 
   function addWordToSessionVocab(word, context, source) {
@@ -609,43 +1151,18 @@
       if (session.submitted) persistCurrentIntoAttempts();
       document.getElementById("vocabCnt").textContent = session.vocab.length;
       showToast(`🔖 已标生词：${word}`);
-      renderMain();
+      renderMainPreserveScroll();
     } else {
       showToast(`「${word}」已在生词本中`);
     }
   }
 
-  function handleTextSelection() {
-    const sel = global.getSelection();
-    const pop = document.getElementById("selPopover");
-    if (!pop) return;
-    if (!sel || sel.isCollapsed) { pop.style.display = "none"; return; }
-    const txt = sel.toString().trim();
-    if (!txt || txt.length > 48 || !/[A-Za-z]{2,}/.test(txt)) { pop.style.display = "none"; return; }
-    const node = sel.anchorNode;
-    const el = node && (node.nodeType === 1 ? node : node.parentElement);
-    if (!el || el.closest("textarea, input, .modal-box, .topbar")) { pop.style.display = "none"; return; }
-    const rect = sel.getRangeAt(0).getBoundingClientRect();
-    if (!rect.width && !rect.height) { pop.style.display = "none"; return; }
-    const cleanWord = txt.replace(/^[^A-Za-z]+|[^A-Za-z'-]+$/g, "");
-    if (cleanWord.length < 2) { pop.style.display = "none"; return; }
-    const blockText = (el.closest(".passage-p, .q-card, .directions") || el).textContent || "";
-    const sourceEl = el.closest("[data-source]");
-    pendingSelection = {
-      text: cleanWord,
-      context: blockText.trim().slice(0, 140),
-      source: sourceEl ? sourceEl.getAttribute("data-source") : currentTab
-    };
-    pop.style.left = `${Math.max(12, Math.min(global.innerWidth - 180, rect.left + rect.width / 2 - 75))}px`;
-    pop.style.top = `${Math.max(12, rect.top - 42)}px`;
-    pop.style.display = "inline-flex";
-  }
-
   function markSelectedWord() {
-    document.getElementById("selPopover").style.display = "none";
-    if (!pendingSelection.text) return;
-    addWordToSessionVocab(pendingSelection.text, pendingSelection.context, pendingSelection.source);
-    global.getSelection().removeAllRanges();
+    if (!pendingSelection || !pendingSelection.cleanWord) return hideSelPopover();
+    const p = pendingSelection;
+    hideSelPopover();
+    addWordToSessionVocab(p.cleanWord, p.context, p.source);
+    if (global.getSelection) global.getSelection().removeAllRanges();
   }
 
   function speakWord(w) {
@@ -657,16 +1174,18 @@
   }
 
   function speakSelectedWord() {
-    if (pendingSelection.text) speakWord(pendingSelection.text);
+    if (pendingSelection && pendingSelection.cleanWord) speakWord(pendingSelection.cleanWord);
   }
 
   function toggleQuickWordClick() {
+    if (!session.submitted) return;
     quickWordClickMode = !quickWordClickMode;
-    showToast(quickWordClickMode ? "🖊️ 已开启「单击英文词即标生词」模式" : "已切回普通划选模式");
-    renderMain();
+    showToast(quickWordClickMode ? "🖊️ 已开启「单击英文词即标生词」" : "已关闭单击标生词");
+    renderMainPreserveScroll();
   }
 
   async function toggleTrainerHardOverlay() {
+    if (!session.submitted) return;
     showTrainerHardOverlay = !showTrainerHardOverlay;
     if (showTrainerHardOverlay) {
       await ensureCet6Index();
@@ -674,24 +1193,36 @@
     } else {
       showToast("已关闭刷词器不熟词联动高亮");
     }
-    renderMain();
+    renderMainPreserveScroll();
   }
 
-  // --- Audio & Waveform Binding ---
+  // --- Auto-Loaded Audio & Waveform Binding ---
+  function getDefaultAudioUrlForPaper(paper) {
+    if (!paper) return "";
+    if (paper.audioUrl) return paper.audioUrl;
+    if (paper.audioFile) return `audio/${paper.audioFile}`;
+    return "";
+  }
+
   function onPickAudioFile(input) {
     const file = input.files && input.files[0];
     if (!file) return;
     if (audioObjectUrl) URL.revokeObjectURL(audioObjectUrl);
     audioObjectUrl = URL.createObjectURL(file);
+    audioSrcUrl = audioObjectUrl;
+    audioDecodedUrl = audioObjectUrl;
     session._audioName = file.name;
     manualMarkA = null;
-    showToast(`🎧 已加载本地音频：${file.name}，正在本地解码波形…`);
+    showToast(`🎧 已切换本地音频：${file.name}，正在解码波形…`);
     if (global.ExamWaveform) {
       global.ExamWaveform.decodeFile(file, () => {
-        if (currentTab === "listening") renderMain();
+        const st = document.getElementById("waveStatusText");
+        if (st && global.ExamWaveform.state.sentences.length) {
+          st.textContent = `波形与智能断句已就绪（共 ${global.ExamWaveform.state.sentences.length} 句）`;
+        }
       });
     }
-    renderMain();
+    renderMainPreserveScroll();
   }
 
   function getListeningPins() {
@@ -699,10 +1230,11 @@
     const pins = [];
     for (let n = 1; n <= 25; n++) {
       const h = session.history[String(n)];
-      if (h && h.length && h[h.length - 1].audioSec != null) {
+      const lastAns = h && h.filter(x => x.ans).slice(-1)[0];
+      if (lastAns && lastAns.audioSec != null) {
         pins.push({
           num: n,
-          audioSec: h[h.length - 1].audioSec,
+          audioSec: lastAns.audioSec,
           isRight: session.answers[String(n)] === currentPaper.answers[String(n)],
           submitted: session.submitted
         });
@@ -731,6 +1263,18 @@
       }
       lastAudioTime = nowT;
     });
+
+    // Auto-decode bundled MP3 waveform in background without interrupting playback
+    if (audioSrcUrl && audioDecodedUrl !== audioSrcUrl && global.ExamWaveform && global.ExamWaveform.decodeUrl) {
+      audioDecodedUrl = audioSrcUrl;
+      global.ExamWaveform.decodeUrl(audioSrcUrl, () => {
+        const st = document.getElementById("waveStatusText");
+        if (st && global.ExamWaveform.state.sentences.length) {
+          st.textContent = `🎧 已自动导入音频与波形（智能断句 ${global.ExamWaveform.state.sentences.length} 句）`;
+        }
+      });
+    }
+
     if (canvas && global.ExamWaveform) {
       global.ExamWaveform.attach(canvas, audioEl, session, getListeningPins, (txt) => {
         const el = document.getElementById("waveStatusText");
@@ -757,13 +1301,14 @@
     if (!audioEl || !global.ExamWaveform) return;
     const on = global.ExamWaveform.toggleSentenceLoop(audioEl);
     showToast(on ? "🔁 已开启当前单句循环精听" : "已关闭单句循环");
-    renderMain();
+    const btn = document.getElementById("btnWaveLoop");
+    if (btn) btn.className = `pill-btn ${on ? "purple" : "ghost"}`;
   }
 
   function waveSetPointA() {
     if (!audioEl) return;
     manualMarkA = audioEl.currentTime || 0;
-    showToast(`📍 已设起点 A：${fmtSec(manualMarkA)}（再点「设B点」开启区间循环）`);
+    showToast(`📍 已设起点 A：${fmtSec(manualMarkA)}`);
   }
 
   function waveSetPointB() {
@@ -772,15 +1317,13 @@
     const b = audioEl.currentTime || 0;
     if (b <= manualMarkA + 0.5) { showToast("B 点需要晚于 A 点至少 0.5 秒"); return; }
     global.ExamWaveform.setCustomLoop(manualMarkA, b, audioEl);
-    showToast(`🔁 已开启 A–B 精听循环 (${fmtSec(manualMarkA)}–${fmtSec(b)})`);
-    renderMain();
+    showToast(`🔁 已开启 A–B 循环 (${fmtSec(manualMarkA)}–${fmtSec(b)})`);
   }
 
   function waveClearLoop() {
     manualMarkA = null;
     if (global.ExamWaveform) global.ExamWaveform.clearLoop();
-    showToast("已清除 A–B 循环");
-    renderMain();
+    showToast("已清除循环");
   }
 
   function jumpToHotspot(startSec, endSec) {
@@ -790,11 +1333,9 @@
     setTimeout(() => {
       if (audioEl && global.ExamWaveform) {
         global.ExamWaveform.setCustomLoop(startSec, endSec, audioEl);
-        showToast(`🔥 已定位并循环热点片段 ${fmtSec(startSec)}–${fmtSec(endSec)}`);
-      } else {
-        showToast("请先在听力页加载本地 MP3 音频即可直接循环该热点");
+        showToast(`🔥 已定位并循环片段 ${fmtSec(startSec)}–${fmtSec(endSec)}`);
       }
-    }, 80);
+    }, 100);
   }
 
   // --- Submit & Persist ---
@@ -817,12 +1358,12 @@
     saveDraft();
     persistCurrentIntoAttempts();
     pushCloudAttempts(true);
-    ensureCet6Index().then(() => { if (currentTab === "report") renderMain(); });
+    ensureCet6Index().then(() => { if (currentTab === "report") renderMainPreserveScroll(); });
     currentTab = "report";
     updateTimerUI();
     renderSectionNav();
     renderMain();
-    showToast("🏁 已交卷！二期多维诊断报告已生成");
+    showToast("🏁 已交卷！现已解锁复盘诊断与生词双向同步");
   }
 
   function persistCurrentIntoAttempts() {
@@ -874,11 +1415,18 @@
     }
     html += `<button class="sec-tab growth-tab ${currentTab === "growth" ? "active" : ""}" onclick="switchTab('growth')">📈 跨卷成长 (${attempts.filter(a => a.submitted).length})</button>`;
     nav.innerHTML = html;
-    document.getElementById("btnSubmitExam").textContent = session.submitted ? "📊 本卷诊断" : "✅ 交卷诊断";
-    document.getElementById("vocabCnt").textContent = session.vocab.length;
+
+    const btnSub = document.getElementById("btnSubmitExam");
+    if (btnSub) btnSub.textContent = session.submitted ? "📊 本卷诊断" : "✅ 交卷诊断";
+    // Show Vocab top button ONLY in review mode (after submission)
+    const btnVocab = document.getElementById("btnVocabTop");
+    if (btnVocab) btnVocab.style.display = session.submitted ? "inline-flex" : "none";
+    const vc = document.getElementById("vocabCnt");
+    if (vc) vc.textContent = session.vocab.length;
   }
 
   function switchTab(tabId) {
+    hideSelPopover();
     detachParaObserver();
     currentTab = tabId;
     renderSectionNav();
@@ -890,8 +1438,8 @@
     const c = session.confidence[String(qNum)] || "sure";
     return `
       <div class="conf-group">
-        <button class="conf-btn ${c === "unsure" ? "active-unsure" : ""}" onclick="toggleConfidence(${qNum},'unsure',event)" title="标记犹豫（快捷键 U）">🤔 犹豫</button>
-        <button class="conf-btn ${c === "guess" ? "active-guess" : ""}" onclick="toggleConfidence(${qNum},'guess',event)" title="标记蒙的（快捷键 G）">🎲 蒙的</button>
+        <button class="conf-btn ${c === "unsure" ? "active-unsure" : ""}" data-q="${qNum}" data-conf="unsure" onclick="toggleConfidence(${qNum},'unsure',event)" title="标记犹豫（快捷键 U）">🤔 犹豫</button>
+        <button class="conf-btn ${c === "guess" ? "active-guess" : ""}" data-q="${qNum}" data-conf="guess" onclick="toggleConfidence(${qNum},'guess',event)" title="标记蒙的（快捷键 G）">🎲 蒙的</button>
       </div>
     `;
   }
@@ -907,6 +1455,7 @@
     const elim = session.eliminated[k] || [];
     const causes = session.causes[k] || [];
     const dwell = Math.round((session.dwellMs[qNum] || 0) / 1000);
+    const linkedHls = (session.highlights || []).filter(h => Number(h.qNum) === qNum);
 
     let statusChip = "";
     if (isRight && conf === "sure") statusChip = `<span class="tag-chip good">🟢 稳对</span>`;
@@ -915,15 +1464,23 @@
     else statusChip = `<span class="tag-chip bad">🟡 犹豫/蒙错</span>`;
 
     let flipChip = "";
-    if (hist.length >= 2) {
-      const chain = hist.map(h => h.ans).join(" → ");
-      const ruined = hist[0].ans === correct && chosen !== correct;
-      const fixed = hist[0].ans !== correct && chosen === correct;
+    const nonEmptyHist = hist.filter(h => h && h.ans);
+    if (nonEmptyHist.length >= 2 && nonEmptyHist[0].ans !== chosen) {
+      const chain = hist.map(h => h.ans || "空").join(" → ");
+      const ruined = nonEmptyHist[0].ans === correct && chosen !== correct;
+      const fixed = nonEmptyHist[0].ans !== correct && chosen === correct;
       flipChip = `<span class="tag-chip ${ruined ? "bad" : fixed ? "good" : "warn"}">🔄 改选: ${chain}${ruined ? "（一改就错！）" : fixed ? "（改对了）" : ""}</span>`;
     }
     const elimChip = elim.length ? `<span class="tag-chip info">✕ 已排除: ${elim.join(",")}</span>` : "";
-    const audioMark = (qNum <= 25 && hist.length && hist[hist.length - 1].audioSec != null)
-      ? `<span class="tag-chip info" style="cursor:pointer;" onclick="jumpToHotspot(${Math.max(0, hist[hist.length - 1].audioSec - 8)}, ${hist[hist.length - 1].audioSec + 3})">🎧 音频 ${fmtSec(hist[hist.length - 1].audioSec)}（点此精听）</span>` : "";
+    const lastAudio = nonEmptyHist.slice(-1)[0];
+    const audioMark = (qNum <= 25 && lastAudio && lastAudio.audioSec != null)
+      ? `<span class="tag-chip info" style="cursor:pointer;" onclick="jumpToHotspot(${Math.max(0, lastAudio.audioSec - 8)}, ${lastAudio.audioSec + 3})">🎧 音频 ${fmtSec(lastAudio.audioSec)}（点此精听）</span>` : "";
+
+    const evidenceRow = linkedHls.length ? `
+      <div class="rev-row">
+        <span class="tag-chip info">📌 考试定位句：${escapeHtml(linkedHls.map(h => `“${h.text.slice(0, 68)}${h.text.length > 68 ? "…" : ""}”`).join("；"))}</span>
+      </div>
+    ` : "";
 
     const causeHtml = (!isRight || conf !== "sure") ? `
       <div class="rev-row">
@@ -936,10 +1493,11 @@
       <div class="rev-strip">
         <div class="rev-row">
           ${statusChip}
-          <span class="tag-chip">你的答案: <b>${chosen}</b> ｜ 正确答案: <b style="color:#86efac;">${correct}</b></span>
+          <span class="tag-chip">你的答案: <b>${chosen}</b> ｜ 正确答案: <b style="color:var(--green-text);">${correct}</b></span>
           ${flipChip}${elimChip}${audioMark}
           ${dwell > 0 ? `<span class="tag-chip">⏱ ${dwell}s</span>` : ""}
         </div>
+        ${evidenceRow}
         ${causeHtml}
       </div>
     `;
@@ -970,12 +1528,13 @@
         else if (elim.includes(L)) cls += " eliminated";
       }
       return `
-        <div class="${cls}" data-source="${sourceTag}"
+        <div class="${cls}" data-q="${qNum}" data-opt="${L}"
              onclick="selectOption(${qNum},'${L}')"
-             oncontextmenu="toggleEliminate(${qNum},'${L}',event)">
-          <span class="opt-key">${L}</span>
-          <span class="opt-text">${highlightPassageText(options[L] || "")}</span>
-          ${!session.submitted ? `<button class="opt-elim-btn" title="划掉排除此项（也可右键点击）" onclick="toggleEliminate(${qNum},'${L}',event)">✕</button>` : ""}
+             oncontextmenu="toggleEliminate(${qNum},'${L}',event)"
+             title="${!session.submitted ? "单击选中，再次单击可取消置空 · 右键划掉排除" : ""}">
+          <span class="opt-key">${L})</span>
+          <span class="opt-text">${wrapHighlightScope(`q${qNum}_opt_${L}`, options[L] || "", String(qNum), sourceTag)}</span>
+          ${!session.submitted ? `<button class="opt-elim-btn" title="划掉排除此项（也可右键）" onclick="toggleEliminate(${qNum},'${L}',event)">✕</button>` : ""}
         </div>
       `;
     }).join("") + `</div>`;
@@ -995,24 +1554,39 @@
         if (session.confidence[k] === "unsure") cls += " unsure";
         if (session.confidence[k] === "guess") cls += " guess";
       }
-      dots += `<button class="${cls}" onclick="scrollToQ(${n})">${n}</button>`;
+      dots += `<button class="${cls}" data-qm="${n}" onclick="scrollToQ(${n})">${n}</button>`;
     }
     return `<div class="q-map">${dots}</div>`;
   }
 
   function renderReadingToolbar(progressText) {
+    const hlCnt = (session.highlights || []).length;
+    if (!session.submitted) {
+      // Authentic Exam Mode: Highlighting + Q-linking only, NO vocab buttons!
+      return `
+        <div class="hint-bar">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <span>🖍️ 鼠标划选词句可<strong>护眼高亮</strong>或<strong>关联对应题号</strong> · 再次点击已选选项可<strong>取消置空</strong> · 右键排除干扰项</span>
+            <span class="tag-chip info">标注 <b id="hlCountBadge">${hlCnt}</b> 处</span>
+            <button class="pill-btn ghost" style="padding:2px 8px;font-size:0.74rem;" onclick="clearSectionHighlights()">🧹 清空本节高亮</button>
+          </div>
+          <span id="sectionProgressText">${progressText}</span>
+        </div>
+      `;
+    }
+    // Review Mode: Unlock vocab extraction & vocab-trainer sync overlay
     return `
       <div class="hint-bar">
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <button class="pill-btn ${quickWordClickMode ? "amber" : "ghost"}" style="padding:3px 9px;" onclick="toggleQuickWordClick()">
-            🖊️ ${quickWordClickMode ? "单击划词：开" : "单击划词：关"}
+            🖊️ ${quickWordClickMode ? "单击标生词：开" : "单击标生词：关"}
           </button>
           <button class="pill-btn ${showTrainerHardOverlay ? "purple" : "ghost"}" style="padding:3px 9px;" onclick="toggleTrainerHardOverlay()">
             🔗 ${showTrainerHardOverlay ? "刷词器不熟词高亮：开" : "联动高亮刷词器不熟词"}
           </button>
-          <span>系统正静默记录段落回看次数与停留时长</span>
+          <span>复盘模式：划选单词可标生词并双向同步至刷词器</span>
         </div>
-        <span>${progressText}</span>
+        <span id="sectionProgressText">${progressText}</span>
       </div>
     `;
   }
@@ -1032,29 +1606,43 @@
     else if (num >= 36 && num <= 45 && currentTab !== "readingB") { currentTab = "readingB"; renderSectionNav(); renderMain(); }
     else if (num >= 46 && num <= 55 && currentTab !== "readingC") { currentTab = "readingC"; renderSectionNav(); renderMain(); }
     setTimeout(() => {
+      if (num >= 26 && num <= 35) {
+        activeBlankNum = num;
+        syncClozeDOM();
+        const slot = document.getElementById(`blank_slot_${num}`);
+        if (slot) slot.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
       const el = document.getElementById(`qcard_${num}`);
       if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
-    }, 60);
+    }, 50);
   }
 
   // --- Section Views ---
   function renderWriting() {
     const w = currentPaper.writing;
     const wc = countEnglishWords(session.writingText);
+    const parsed = parseWritingDirections(w.directions);
     return `
       <div class="card">
         <div class="card-head">
           <div class="card-title">✍️ Part I · Writing（建议 30 分钟）</div>
           <span class="no-spell-badge">🚫 已禁用浏览器拼写自动纠错（真实暴露拼写盲区）</span>
         </div>
-        <div class="directions" data-source="Writing">${highlightPassageText(w.directions)}</div>
+        ${renderDirectionsBox("writing", parsed.directionsText, "PART I · WRITING DIRECTIONS")}
+        ${parsed.openingSentence ? `
+          <div class="writing-prompt-box">
+            <div class="writing-prompt-label">正式题目 · 给定开头句（须抄写在作文开头）</div>
+            “${wrapHighlightScope("writing_opening", parsed.openingSentence, "", "Writing")}”
+          </div>
+        ` : ""}
         <textarea class="essay-area" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off"
-          placeholder="在此作答（请按题目要求以给定首句开头，目标 150–200 词）..."
+          placeholder="在此作答（请以给定首句开头，目标 150–200 词）..."
           oninput="onEditorInput('writing', this)"
           onkeydown="onEditorKeydown('writing', event)"
           ${session.submitted ? "readonly" : ""}>${escapeHtml(session.writingText)}</textarea>
         <div class="editor-meta">
-          <span>当前词数：<b id="writingWc" style="color:${wc >= 150 && wc <= 220 ? "#86efac" : "#fde68a"};">${wc}</b> 词（要求 150–200 词）</span>
+          <span>当前词数：<b id="writingWc" style="color:${wc >= 150 && wc <= 220 ? "var(--green-text)" : "var(--amber-text)"};">${wc}</b> 词（要求 150–200 词）</span>
           <span>回删：<b>${session.writingBackspaces}</b> 次 ｜ >5s 停顿：<b>${session.writingPauses.length}</b> 次 ｜ 已用时：<b>${fmtSec(session.sectionSec.writing)}</b></span>
         </div>
         ${session.submitted && w.sample ? `<div class="sample-box"><b>📘 高分参考范文：</b>\n\n${escapeHtml(w.sample)}</div>` : ""}
@@ -1065,41 +1653,40 @@
   function renderListening() {
     const groups = currentPaper.listening.groups;
     const wf = global.ExamWaveform && global.ExamWaveform.state;
-    const audioHint = session._audioName
-      ? `当前音频：<b>${escapeHtml(session._audioName)}</b>`
-      : `选择本地 MP3（如 <code>${escapeHtml(currentPaper.audioFile)}</code>），自动生成可交互波形、静音断句与重播热力图（纯本地内存解码，绝不上传）`;
+    const audioLabel = session._audioName || currentPaper.audioFile || "已就绪音频";
 
     let html = `
       <div class="audio-bar">
-        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;width:100%;">
-          <label class="audio-drop">
-            📂 加载本地 MP3
-            <input type="file" accept="audio/*" style="display:none;" onchange="onPickAudioFile(this)">
-          </label>
-          ${audioObjectUrl ? `
-            <audio id="listeningAudio" controls src="${audioObjectUrl}"></audio>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:9px;width:100%;">
+          ${audioSrcUrl ? `
+            <span class="tag-chip good">🎧 自动导入：${escapeHtml(audioLabel)}</span>
+            <audio id="listeningAudio" controls preload="metadata" src="${escapeHtml(audioSrcUrl)}"></audio>
             <select class="paper-select" style="padding:4px 8px;font-size:0.76rem;" onchange="setAudioRate(this.value)">
               <option value="0.8">0.8x 精听</option>
               <option value="1" selected>1.0x 原速</option>
               <option value="1.15">1.15x 强化</option>
             </select>
-          ` : `<div class="audio-meta">${audioHint}</div>`}
+          ` : `<div class="audio-meta">该自定义试卷未内置音频，可点击右侧加载本地 MP3</div>`}
+          <label class="audio-drop">
+            📂 替换本地 MP3
+            <input type="file" accept="audio/*" style="display:none;" onchange="onPickAudioFile(this)">
+          </label>
         </div>
-        ${audioObjectUrl ? `
+        ${audioSrcUrl ? `
           <div style="width:100%;">
             <canvas id="waveCanvas" class="wave-canvas"></canvas>
             <div class="wave-controls">
               <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
                 <button class="pill-btn ghost" style="padding:3px 9px;" onclick="waveJumpSentence(-1)">⏮ 上一句</button>
                 <button class="pill-btn ghost" style="padding:3px 9px;" onclick="waveJumpSentence(1)">⏭ 下一句</button>
-                <button class="pill-btn ${wf && wf.loopActive ? "purple" : "ghost"}" style="padding:3px 9px;" onclick="waveToggleLoop()">🔁 单句循环</button>
+                <button class="pill-btn ${wf && wf.loopActive ? "purple" : "ghost"}" id="btnWaveLoop" style="padding:3px 9px;" onclick="waveToggleLoop()">🔁 单句循环</button>
                 <button class="pill-btn ghost" style="padding:3px 9px;" onclick="waveSetPointA()">📍 设A点</button>
                 <button class="pill-btn ghost" style="padding:3px 9px;" onclick="waveSetPointB()">📍 设B点</button>
-                ${wf && wf.loopActive ? `<button class="pill-btn red" style="padding:3px 9px;" onclick="waveClearLoop()">✕ 停循环</button>` : ""}
+                <button class="pill-btn ghost" style="padding:3px 8px;" onclick="waveClearLoop()">✕ 停循环</button>
                 <button class="pill-btn ghost" style="padding:3px 8px;" onclick="jumpAudio(-5)">-5s</button>
                 <button class="pill-btn ghost" style="padding:3px 8px;" onclick="jumpAudio(5)">+5s</button>
               </div>
-              <span id="waveStatusText" style="font-size:0.76rem;color:var(--muted);">点击波形任意位置跳转 · 橙红区为高频重播热点</span>
+              <span id="waveStatusText" style="font-size:0.75rem;color:var(--muted);">点击波形任意位置跳转 · 橙红区为高频重播热点</span>
             </div>
           </div>
         ` : ""}
@@ -1108,11 +1695,13 @@
       ${renderQuickMap(1, 25)}
     `;
 
-    groups.forEach(g => {
+    groups.forEach((g, gIdx) => {
+      if (g.directions) {
+        html += renderDirectionsBox(`listen_sec_${g.section}_${gIdx}`, g.directions, `PART II · LISTENING SECTION ${g.section} DIRECTIONS`);
+      }
       html += `<div class="card">`;
       html += `<div class="card-head"><div class="card-title">🎧 ${escapeHtml(g.label)} <span class="tag-chip info">${g.range}</span></div></div>`;
-      if (g.directions) html += `<div class="directions">${escapeHtml(g.directions)}</div>`;
-      html += `<p style="font-size:0.84rem;color:var(--muted);margin-bottom:10px;font-style:italic;">${escapeHtml(g.prompt)}</p>`;
+      html += `<p class="listening-prompt">${escapeHtml(g.prompt)}</p>`;
       g.questions.forEach(q => {
         html += `
           <div class="q-card ${qCardReviewClass(q.num)}" id="qcard_${q.num}" onclick="touchQuestion(${q.num})">
@@ -1135,9 +1724,9 @@
     const usedLetters = new Set();
     for (let n = 26; n <= 35; n++) if (session.answers[String(n)]) usedLetters.add(session.answers[String(n)]);
 
-    const renderParaWithBlanks = (p) => p.split(/(___\d{2}___)/g).map(part => {
+    const renderParaWithBlanks = (p, pIdx) => p.split(/(___\d{2}___)/g).map((part, segIdx) => {
       const m = part.match(/^___(\d{2})___$/);
-      if (!m) return highlightPassageText(part);
+      if (!m) return wrapHighlightScope(`secA_p${pIdx + 1}_s${segIdx}`, part, "26-35", "选词填空");
       const num = Number(m[1]);
       const chosen = session.answers[String(num)];
       const word = chosen ? secA.wordBank[chosen] : "";
@@ -1145,17 +1734,20 @@
       if (session.submitted) cls += chosen === currentPaper.answers[String(num)] ? " rev-right" : " rev-wrong";
       else if (activeBlankNum === num) cls += " active-blank";
       else if (chosen) cls += " filled";
-      return `<span class="${cls}" id="qcard_${num}" onclick="selectBlank(${num})">${num}${chosen ? ` · ${chosen}) ${escapeHtml(word)}` : " · ____"}</span>`;
+      return `<span class="${cls}" id="blank_slot_${num}" onclick="selectBlank(${num})">${num}${chosen ? ` · ${chosen}) ${escapeHtml(word)}` : " · ____"}</span>`;
     }).join("");
 
+    const activeAns = session.answers[String(activeBlankNum)] || "";
     const bankHtml = Object.entries(secA.wordBank).map(([L, word]) => {
-      const used = usedLetters.has(L);
+      const isCur = activeAns === L;
+      const isUsedElsewhere = usedLetters.has(L) && !isCur;
       const elim = (session.eliminated[String(activeBlankNum)] || []).includes(L);
       return `
-        <div class="wb-chip ${used ? "used" : ""} ${elim ? "eliminated" : ""}" data-source="选词词库"
-             onclick="fillBlank('${L}')" oncontextmenu="toggleEliminate(${activeBlankNum},'${L}',event)">
-          <span><b>${L})</b> ${highlightPassageText(word)}</span>
-          ${used ? `<span style="font-size:0.7rem;color:var(--muted);">已用</span>` : ""}
+        <div class="wb-chip ${isCur ? "active-choice" : ""} ${isUsedElsewhere ? "used" : ""} ${!isCur && elim ? "eliminated" : ""}"
+             data-wb="${L}" onclick="fillBlank('${L}')" oncontextmenu="toggleEliminate(${activeBlankNum},'${L}',event)"
+             title="单击填入第 ${activeBlankNum} 空（再点可置空）· 右键排除">
+          <span><b>${L})</b> ${escapeHtml(word)}</span>
+          <span class="wb-used-tag">${isCur ? "已选" : (isUsedElsewhere ? "已用" : "")}</span>
         </div>
       `;
     }).join("");
@@ -1165,12 +1757,12 @@
       const k = String(n);
       const chosen = session.answers[k];
       blankControls += `
-        <div class="q-card ${qCardReviewClass(n)}" style="padding:9px 12px;" onclick="selectBlank(${n})">
+        <div class="q-card ${qCardReviewClass(n)} ${!session.submitted && activeBlankNum === n ? "focused" : ""}" id="qcard_${n}" style="padding:8px 10px;margin-bottom:7px;cursor:pointer;" onclick="selectBlank(${n})">
           <div class="q-head" style="margin-bottom:${session.submitted ? "6px" : "0"};align-items:center;">
-            <div class="q-num-wrap" style="align-items:center;">
+            <div class="q-num-wrap" style="align-items:center;gap:6px;">
               <span class="q-num">${n}</span>
-              <span style="font-size:0.86rem;font-weight:700;color:${chosen ? "#e2e8f0" : "var(--muted)"};">
-                ${chosen ? `${chosen}) ${escapeHtml(secA.wordBank[chosen] || "")}` : "点左侧词库填入"}
+              <span id="cloze_side_val_${n}" style="font-family:var(--font-exam-en);font-size:14.5px;font-weight:700;color:${chosen ? "var(--text)" : "var(--muted)"};">
+                ${chosen ? `${chosen}) ${escapeHtml(secA.wordBank[chosen] || "")}` : "未选（点词库填入）"}
               </span>
             </div>
             ${renderConfButtons(n)}
@@ -1183,21 +1775,28 @@
     return `
       ${renderReadingToolbar(`选词进度：<b>${Object.keys(session.answers).filter(n => Number(n) >= 26 && Number(n) <= 35).length}/10</b> ｜ 当前空：<b>${activeBlankNum}</b>`)}
       ${renderQuickMap(26, 35)}
-      <div class="split-pane">
-        <div class="card pane-scroll">
-          <div class="card-head"><div class="card-title">📄 Part III · Section A 选词填空</div></div>
-          <div class="directions">${escapeHtml(secA.directions)}</div>
-          ${secA.paragraphs.map((p, idx) => `
-            <p class="passage-p" data-source="选词填空" data-para-key="secA_p${idx + 1}" data-para-label="选词填空 第${idx + 1}段" data-para-sec="readingA">
-              ${renderParaWithBlanks(p)}${paraTelemetryBadge(`secA_p${idx + 1}`)}
-            </p>
-          `).join("")}
-          <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);">
-            <div style="font-size:0.84rem;font-weight:700;color:var(--accent);">Word Bank（点击填入第 ${activeBlankNum} 空 · 右键排除）</div>
+      <div class="cloze-viewport">
+        <div class="cloze-main-card">
+          <div class="cloze-passage-scroll" data-scroll-id="cloze_passage">
+            ${renderDirectionsBox("readingA", secA.directions, "PART III · SECTION A DIRECTIONS（选词填空说明）")}
+            ${secA.paragraphs.map((p, idx) => `
+              <p class="passage-p indent-p" data-para-key="secA_p${idx + 1}" data-para-label="选词填空 第${idx + 1}段" data-para-sec="readingA">
+                ${renderParaWithBlanks(p, idx)}${paraTelemetryBadge(`secA_p${idx + 1}`)}
+              </p>
+            `).join("")}
+          </div>
+          <div class="cloze-bank-dock">
+            <div class="cloze-bank-head">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span style="font-weight:800;color:var(--accent);">Word Bank · 当前第 <b id="clozeDockActiveNum">${activeBlankNum}</b> 空</span>
+                <button id="clozeClearBtn" class="pill-btn ghost" style="padding:2px 8px;font-size:0.72rem;display:${activeAns ? "inline-flex" : "none"};" onclick="clearActiveBlank()">✕ 置空当前空</button>
+              </div>
+              <span style="font-size:0.74rem;color:var(--muted);">点击填入 · 再次点击已选词置空 · 右键排除</span>
+            </div>
             <div class="word-bank-grid">${bankHtml}</div>
           </div>
         </div>
-        <div class="pane-scroll">${blankControls}</div>
+        <div class="cloze-side-scroll" data-scroll-id="cloze_side">${blankControls}</div>
       </div>
     `;
   }
@@ -1219,14 +1818,14 @@
           if (L === chosen) cls += " selected";
           else if (elim.includes(L)) cls += " eliminated";
         }
-        return `<button class="${cls}" onclick="selectOption(${st.num},'${L}')" oncontextmenu="toggleEliminate(${st.num},'${L}',event)">${L}</button>`;
+        return `<button class="${cls}" data-q="${st.num}" data-opt="${L}" onclick="selectOption(${st.num},'${L}')" oncontextmenu="toggleEliminate(${st.num},'${L}',event)" title="单击选中，再次单击取消置空 · 右键排除">${L}</button>`;
       }).join("");
       return `
         <div class="q-card ${qCardReviewClass(st.num)}" id="qcard_${st.num}" onclick="touchQuestion(${st.num})">
           <div class="q-head">
             <div class="q-num-wrap">
               <span class="q-num">${st.num}</span>
-              <div class="q-stem" data-source="匹配 Q${st.num}">${highlightPassageText(st.text)}</div>
+              <div class="q-stem">${wrapHighlightScope(`q${st.num}_stem`, st.text, String(st.num), `匹配 Q${st.num}`)}</div>
             </div>
             ${renderConfButtons(st.num)}
           </div>
@@ -1239,18 +1838,17 @@
     return `
       ${renderReadingToolbar(`匹配进度：<b>${Object.keys(session.answers).filter(n => Number(n) >= 36 && Number(n) <= 45).length}/10</b>`)}
       ${renderQuickMap(36, 45)}
+      ${renderDirectionsBox("readingB", secB.directions, "PART III · SECTION B DIRECTIONS（长篇匹配说明）")}
       <div class="split-pane">
-        <div class="card pane-scroll">
-          <div class="card-head"><div class="card-title">📑 Part III · Section B 长篇匹配</div></div>
-          <div class="directions">${escapeHtml(secB.directions)}</div>
-          <div class="passage-title" data-source="长篇匹配">${highlightPassageText(secB.title)}</div>
+        <div class="card pane-scroll" data-scroll-id="readingB_left">
+          <div class="passage-title">${wrapHighlightScope("secB_title", secB.title, "36-45", "长篇匹配")}</div>
           ${secB.paragraphs.map(p => `
-            <p class="passage-p" data-source="匹配段 ${p.label}" data-para-key="secB_${p.label}" data-para-label="长篇匹配 段${p.label}" data-para-sec="readingB">
-              <span class="para-label">${p.label}</span>${highlightPassageText(p.text)}${paraTelemetryBadge(`secB_${p.label}`)}
+            <p class="passage-p" data-para-key="secB_${p.label}" data-para-label="长篇匹配 段${p.label}" data-para-sec="readingB">
+              <span class="para-label">${p.label}</span>${wrapHighlightScope(`secB_${p.label}`, p.text, "36-45", `匹配段 ${p.label}`)}${paraTelemetryBadge(`secB_${p.label}`)}
             </p>
           `).join("")}
         </div>
-        <div class="pane-scroll">${stmtsHtml}</div>
+        <div class="pane-scroll" data-scroll-id="readingB_right">${stmtsHtml}</div>
       </div>
     `;
   }
@@ -1260,14 +1858,17 @@
     let html = `
       ${renderReadingToolbar(`仔细阅读进度：<b>${Object.keys(session.answers).filter(n => Number(n) >= 46 && Number(n) <= 55).length}/10</b>（每题 14.2 分）`)}
       ${renderQuickMap(46, 55)}
+      ${renderDirectionsBox("readingC", secC.directions, "PART III · SECTION C DIRECTIONS（仔细阅读说明）")}
     `;
     secC.passages.forEach((p, pIdx) => {
+      const qNums = p.questions.map(q => q.num);
+      const qRange = qNums.length ? `${qNums[0]}-${qNums[qNums.length - 1]}` : "46-55";
       const qsHtml = p.questions.map(q => `
         <div class="q-card ${qCardReviewClass(q.num)}" id="qcard_${q.num}" onclick="touchQuestion(${q.num})">
           <div class="q-head">
             <div class="q-num-wrap">
               <span class="q-num">${q.num}</span>
-              <div class="q-stem" data-source="${p.label} Q${q.num}">${highlightPassageText(q.stem)}</div>
+              <div class="q-stem">${wrapHighlightScope(`q${q.num}_stem`, q.stem, String(q.num), `${p.label} Q${q.num}`)}</div>
             </div>
             ${renderConfButtons(q.num)}
           </div>
@@ -1277,17 +1878,17 @@
       `).join("");
       html += `
         <div class="split-pane" style="margin-bottom:18px;">
-          <div class="card pane-scroll">
+          <div class="card pane-scroll" data-scroll-id="readingC_p${pIdx}_left">
             <div class="card-head">
-              <div class="card-title">📖 ${escapeHtml(p.label)} <span class="tag-chip info">${p.range}</span></div>
+              <div class="card-title" style="font-family:var(--font-exam-en);font-size:1.05rem;">${escapeHtml(p.label)} <span class="tag-chip info" style="font-family:var(--font-ui);">${p.range}</span></div>
             </div>
             ${p.paragraphs.map((para, idx) => `
-              <p class="passage-p" data-source="${p.label}" data-para-key="secC_p${pIdx + 1}_${idx + 1}" data-para-label="${p.label} 第${idx + 1}段" data-para-sec="readingC">
-                ${highlightPassageText(para)}${paraTelemetryBadge(`secC_p${pIdx + 1}_${idx + 1}`)}
+              <p class="passage-p indent-p" data-para-key="secC_p${pIdx + 1}_${idx + 1}" data-para-label="${p.label} 第${idx + 1}段" data-para-sec="readingC">
+                ${wrapHighlightScope(`secC_p${pIdx + 1}_${idx + 1}`, para, qRange, p.label)}${paraTelemetryBadge(`secC_p${pIdx + 1}_${idx + 1}`)}
               </p>
             `).join("")}
           </div>
-          <div class="pane-scroll">${qsHtml}</div>
+          <div class="pane-scroll" data-scroll-id="readingC_p${pIdx}_right">${qsHtml}</div>
         </div>
       `;
     });
@@ -1303,10 +1904,8 @@
           <div class="card-title">🌏 Part IV · Translation（建议 25 分钟）</div>
           <span class="no-spell-badge">🚫 已禁用浏览器拼写自动纠错</span>
         </div>
-        <div class="directions">${escapeHtml(t.directions)}</div>
-        <div style="background:rgba(15,23,42,0.75);border:1px solid var(--border);border-radius:11px;padding:14px 16px;font-size:1rem;line-height:1.9;margin-bottom:14px;color:#f1f5f9;">
-          ${escapeHtml(t.passage)}
-        </div>
+        ${renderDirectionsBox("translation", t.directions, "PART IV · TRANSLATION DIRECTIONS")}
+        <div class="trans-source-box">${wrapHighlightScope("trans_source", t.passage, "", "翻译原文")}</div>
         <textarea class="essay-area" spellcheck="false" autocorrect="off" autocapitalize="off" autocomplete="off"
           placeholder="在此输入英文译文..."
           oninput="onEditorInput('translation', this)"
@@ -1316,7 +1915,7 @@
           <span>译文字数：<b id="transWc">${wc}</b> 词</span>
           <span>回删：<b>${session.translationBackspaces}</b> 次 ｜ >5s 停顿：<b>${session.translationPauses.length}</b> 次 ｜ 已用时：<b>${fmtSec(session.sectionSec.translation)}</b></span>
         </div>
-        ${session.submitted && t.sample ? `<div class="sample-box"><b>📘 高配参考译文：</b>\n\n${escapeHtml(t.sample)}</div>` : ""}
+        ${session.submitted && t.sample ? `<div class="sample-box"><b>📘 高分参考译文：</b>\n\n${escapeHtml(t.sample)}</div>` : ""}
       </div>
     `;
   }
@@ -1347,7 +1946,6 @@
       `;
     }).join("");
 
-    // Paragraph re-read heatmap card
     const maxVisits = Math.max(1, ...a.paraStats.map(p => p.visits));
     const paraHtml = a.paraStats.length ? a.paraStats.slice(0, 8).map(p => {
       const pct = Math.min(100, Math.round((p.visits / maxVisits) * 100));
@@ -1361,13 +1959,12 @@
       `;
     }).join("") : `<p style="font-size:0.82rem;color:var(--muted);">在阅读板块滚动浏览段落时会自动采集各段回看次数与停留时长。</p>`;
 
-    // Listening replay hotspots + timeline
     const hotspotsHtml = a.audioHotspots.length ? `
       <div style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);">
         <div style="font-size:0.83rem;font-weight:700;margin-bottom:6px;">🔥 精听高频重播热点（点任意标签直接循环精听）：</div>
         <div class="q-pill-list">
           ${a.audioHotspots.map(h => `
-            <button class="q-jump" style="border-color:var(--amber);color:#fde68a;" onclick="jumpToHotspot(${h.start},${h.end})">
+            <button class="q-jump" style="border-color:var(--amber);color:var(--amber-text);" onclick="jumpToHotspot(${h.start},${h.end})">
               🔁 ${h.label}（重播 ${h.maxCnt} 次）
             </button>
           `).join("")}
@@ -1394,14 +1991,13 @@
       </div>
     ` : "";
 
-    // Bidirectional false-known words alert
     const falseKnownHtml = falseKnownWords.length ? `
-      <div class="card" style="border-color:rgba(245,158,11,0.6);background:rgba(245,158,11,0.06);">
+      <div class="card" style="border-color:var(--amber);background:var(--amber-soft);">
         <div class="card-head">
-          <div class="card-title" style="color:#fde68a;">⚠️ 双向闭环预警：发现 ${falseKnownWords.length} 个「假熟 / 熟词僻义回归词」</div>
+          <div class="card-title" style="color:var(--amber-text);">⚠️ 双向闭环预警：发现 ${falseKnownWords.length} 个「假熟 / 熟词僻义回归词」</div>
           <button class="pill-btn amber" onclick="syncVocabToTrainer(true)">↩ 全部打回刷词器重练（本地+云端）</button>
         </div>
-        <p style="font-size:0.82rem;color:#fef3c7;margin-bottom:8px;">
+        <p style="font-size:0.82rem;color:var(--text-body);margin-bottom:8px;">
           以下单词你在「原子刷词器」中曾标记为已熟，但在本次真题语境中依然划为生词——高度疑似假熟或熟词僻义：
         </p>
         <div class="q-pill-list">
@@ -1419,7 +2015,7 @@
           <div>
             <button class="q-jump" style="margin-right:6px;" onclick="scrollToQ(${f.num})">Q${f.num}</button>
             <b>${f.chain.join(" → ")}</b>
-            <span style="color:var(--muted);margin-left:8px;">正解 <b style="color:#86efac;">${f.correct}</b></span>
+            <span style="color:var(--muted);margin-left:8px;">正解 <b style="color:var(--green-text);">${f.correct}</b></span>
             ${f.elim.length ? `<span style="color:var(--muted);margin-left:8px;">曾排除: ${f.elim.join(",")}</span>` : ""}
           </div>
           ${tag}
@@ -1431,12 +2027,12 @@
       if (reviewFilter === "wrong") return !d.isRight;
       if (reviewFilter === "blind") return d.quad === "blind";
       if (reviewFilter === "lucky") return d.quad === "lucky";
-      if (reviewFilter === "flipped") return d.hist.length >= 2;
+      if (reviewFilter === "flipped") return d.hist.filter(x => x.ans).length >= 2;
       return true;
     });
 
     const pauseList = (arr) => arr.length
-      ? arr.slice(-6).map(p => `<div style="font-size:0.79rem;color:#fde68a;margin-top:4px;">⏸ 停顿 ${p.sec}s：<code>...${escapeHtml(p.snippet)}</code></div>`).join("")
+      ? arr.slice(-6).map(p => `<div style="font-size:0.79rem;color:var(--amber-text);margin-top:4px;">⏸ 停顿 ${p.sec}s：<code>...${escapeHtml(p.snippet)}</code></div>`).join("")
       : `<div style="font-size:0.79rem;color:var(--muted);margin-top:4px;">未检测到 >5s 长停顿</div>`;
 
     return `
@@ -1453,7 +2049,7 @@
         <div class="kpi-grid">
           <div class="kpi-box">
             <div class="kpi-label">预估总分（710分制）</div>
-            <div class="kpi-val" style="color:${a.total710 >= 550 ? "#86efac" : a.total710 >= 425 ? "#38bdf8" : "#fca5a5"};">${a.total710}</div>
+            <div class="kpi-val" style="color:${a.total710 >= 550 ? "var(--green-text)" : a.total710 >= 425 ? "var(--accent)" : "var(--red-text)"};">${a.total710}</div>
             <div class="kpi-sub">客观题 ${a.totalRight}/55 ｜ 用时 ${fmtSec(session.elapsedSec)}</div>
           </div>
           <div class="kpi-box">
@@ -1472,7 +2068,7 @@
             <div class="kpi-sub">写作 ${session.writingScore}/15 · 翻译 ${session.translationScore}/15</div>
           </div>
         </div>
-        <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center;background:rgba(15,23,42,0.55);padding:10px 14px;border-radius:10px;border:1px solid var(--border);font-size:0.82rem;">
+        <div style="display:flex;gap:18px;flex-wrap:wrap;align-items:center;background:var(--surface-sub);padding:10px 14px;border-radius:10px;border:1px solid var(--border);font-size:0.82rem;">
           <label>✍️ 写作自评（0–15）：<input type="range" min="0" max="15" value="${session.writingScore}" oninput="updateSelfScore('writing',this.value)"> <b>${session.writingScore}</b></label>
           <label>🌏 翻译自评（0–15）：<input type="range" min="0" max="15" value="${session.translationScore}" oninput="updateSelfScore('translation',this.value)"> <b>${session.translationScore}</b></label>
         </div>
@@ -1487,23 +2083,23 @@
         </div>
         <div class="matrix-grid">
           <div class="matrix-cell c-blind">
-            <div class="matrix-head"><span class="matrix-title" style="color:#fca5a5;">🔴 自信做错（高危盲区）</span><span class="matrix-cnt" style="color:#fca5a5;">${a.matrix.blind.length} 题</span></div>
-            <div style="font-size:0.78rem;color:#fecaca;">优先级 #1：以为稳了却错了（干扰项陷阱 / 熟词僻义）。</div>
+            <div class="matrix-head"><span class="matrix-title" style="color:var(--red-text);">🔴 自信做错（高危盲区）</span><span class="matrix-cnt" style="color:var(--red-text);">${a.matrix.blind.length} 题</span></div>
+            <div style="font-size:0.78rem;color:var(--text-body);">优先级 #1：以为稳了却错了（干扰项陷阱 / 熟词僻义）。</div>
             <div class="q-pill-list">${jumpPills(a.matrix.blind)}</div>
           </div>
           <div class="matrix-cell c-lucky">
-            <div class="matrix-head"><span class="matrix-title" style="color:#fde68a;">🟠 蒙对 / 犹豫对（高危假会）</span><span class="matrix-cnt" style="color:#fde68a;">${a.matrix.lucky.length} 题</span></div>
-            <div style="font-size:0.78rem;color:#fef3c7;">优先级 #2：线下一定会漏掉的隐患，必须逐题复查！</div>
+            <div class="matrix-head"><span class="matrix-title" style="color:var(--amber-text);">🟠 蒙对 / 犹豫对（高危假会）</span><span class="matrix-cnt" style="color:var(--amber-text);">${a.matrix.lucky.length} 题</span></div>
+            <div style="font-size:0.78rem;color:var(--text-body);">优先级 #2：线下一定会漏掉的隐患，必须逐题复查！</div>
             <div class="q-pill-list">${jumpPills(a.matrix.lucky)}</div>
           </div>
           <div class="matrix-cell c-gap">
-            <div class="matrix-head"><span class="matrix-title" style="color:#e9d5ff;">🟡 犹豫 / 蒙错（能力缺口）</span><span class="matrix-cnt" style="color:#e9d5ff;">${a.matrix.gap.length} 题</span></div>
-            <div style="font-size:0.78rem;color:#f3e8ff;">生词、长难句或听觉辨音不足。</div>
+            <div class="matrix-head"><span class="matrix-title" style="color:var(--purple-text);">🟡 犹豫 / 蒙错（能力缺口）</span><span class="matrix-cnt" style="color:var(--purple-text);">${a.matrix.gap.length} 题</span></div>
+            <div style="font-size:0.78rem;color:var(--text-body);">生词、长难句或听觉辨音不足。</div>
             <div class="q-pill-list">${jumpPills(a.matrix.gap)}</div>
           </div>
           <div class="matrix-cell c-solid">
-            <div class="matrix-head"><span class="matrix-title" style="color:#86efac;">🟢 稳对（已掌握）</span><span class="matrix-cnt" style="color:#86efac;">${a.matrix.solid.length} 题</span></div>
-            <div style="font-size:0.78rem;color:#dcfce7;">有把握且答对，可直接跳过。</div>
+            <div class="matrix-head"><span class="matrix-title" style="color:var(--green-text);">🟢 稳对（已掌握）</span><span class="matrix-cnt" style="color:var(--green-text);">${a.matrix.solid.length} 题</span></div>
+            <div style="font-size:0.78rem;color:var(--text-body);">有把握且答对，可直接跳过。</div>
             <div class="q-pill-list">${jumpPills(a.matrix.solid)}</div>
           </div>
         </div>
@@ -1553,7 +2149,7 @@
         <div class="q-pill-list">
           ${filtered.map(d => `
             <button class="q-jump" style="border-color:${d.isRight ? (d.quad === "lucky" ? "var(--amber)" : "var(--green)") : "var(--red)"};" onclick="scrollToQ(${d.num})">
-              Q${d.num} ${d.chosen || "-"}/${d.correct}${d.hist.length >= 2 ? " 🔄" : ""}${d.conf !== "sure" ? (d.conf === "guess" ? " 🎲" : " 🤔") : ""}
+              Q${d.num} ${d.chosen || "-"}/${d.correct}${d.hist.filter(x => x.ans).length >= 2 ? " 🔄" : ""}${d.conf !== "sure" ? (d.conf === "guess" ? " 🎲" : " 🤔") : ""}
             </button>
           `).join("")}
         </div>
@@ -1566,11 +2162,13 @@
     else session.translationScore = Number(val);
     saveDraft();
     persistCurrentIntoAttempts();
-    renderMain();
+    renderMainPreserveScroll();
   }
 
   function renderMain() {
     detachParaObserver();
+    hideSelPopover();
+    hlRawTextMap.clear();
     const root = document.getElementById("mainRoot");
     if (!root) return;
     if (currentTab === "growth") {
@@ -1587,16 +2185,32 @@
     else if (currentTab === "report") root.innerHTML = renderReport();
   }
 
+  function renderMainPreserveScroll() {
+    const winY = global.scrollY || 0;
+    const saved = {};
+    document.querySelectorAll("[data-scroll-id]").forEach(el => {
+      saved[el.getAttribute("data-scroll-id")] = el.scrollTop;
+    });
+    renderMain();
+    document.querySelectorAll("[data-scroll-id]").forEach(el => {
+      const id = el.getAttribute("data-scroll-id");
+      if (saved[id] != null) el.scrollTop = saved[id];
+    });
+    if (global.scrollTo) global.scrollTo(0, winY);
+  }
+
   // --- AI Report Export ---
   function copyAiDiagnosticPrompt() {
     const a = global.ExamAnalytics.analyzeSession(session, currentPaper);
     const md = global.ExamAnalytics.buildAiMarkdownReport(session, currentPaper, a, getVocabAuditMap());
     navigator.clipboard.writeText(md).then(() => {
-      showToast("📋 已复制二期 AI 深度复盘报告，直接粘贴发给教练即可！");
-    }).catch(() => prompt("请复制以下诊断报告：", md));
+      showToast("📋 已复制完整 AI 诊断报告！直接粘贴到对话即可精讲批改");
+    }).catch(() => {
+      prompt("复制以下报告内容：", md);
+    });
   }
 
-  // --- Bidirectional Vocab Sync (Local + Firebase Cloud vocab_users/{safeDocId}) ---
+  // --- Bidirectional Vocab Sync Modal ---
   async function openVocabModal() {
     document.getElementById("vocabSyncMsg").textContent = "";
     await ensureCet6Index();
@@ -1607,7 +2221,7 @@
   function renderVocabModalBody() {
     const body = document.getElementById("vocabListBody");
     if (!session.vocab.length) {
-      body.innerHTML = `<p style="font-size:0.84rem;color:var(--muted);">还没有标记生词。做题时划选任意英文单词（或开启「单击划词」）即可一键收集。</p>`;
+      body.innerHTML = `<p style="font-size:0.84rem;color:var(--muted);">还没有标记生词。交卷复盘时划选任意英文单词（或开启「单击标生词」）即可一键收集。</p>`;
       return;
     }
     const audit = getVocabAuditMap();
@@ -1621,7 +2235,7 @@
     body.innerHTML = session.vocab.map((v, i) => `
       <div class="vocab-item">
         <div>
-          <div style="font-weight:800;color:#fde68a;display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+          <div style="font-weight:800;color:var(--amber-text);display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             ${escapeHtml(v.word)} <span class="tag-chip">${escapeHtml(v.source)}</span> ${badgeOf(audit[v.word.toLowerCase()])}
           </div>
           <div style="font-size:0.76rem;color:var(--muted);margin-top:3px;">${escapeHtml(v.context)}</div>
@@ -1640,7 +2254,7 @@
     if (session.submitted) persistCurrentIntoAttempts();
     document.getElementById("vocabCnt").textContent = session.vocab.length;
     renderVocabModalBody();
-    renderMain();
+    renderMainPreserveScroll();
   }
 
   function addManualVocab() {
@@ -1676,7 +2290,6 @@
       });
       const uniqueIds = Array.from(new Set(matchedIds));
 
-      // 1. Safe Local Merge into vocab-trainer CET-6 state
       const vState = readLocalTrainerState();
       vState.known = vState.known || {};
       vState.hard = vState.hard || {};
@@ -1706,7 +2319,6 @@
         localStorage.setItem(CUSTOM_VOCAB_KEY, JSON.stringify(merged));
       }
 
-      // 2. Bidirectional Cloud Push to vocab_users/{safeDocId} (preserving all existing fields!)
       let cloudMsg = "";
       const cfg = getEffectiveCfg();
       if (cfg.syncId && uniqueIds.length) {
@@ -1758,7 +2370,7 @@
       if (msgEl) msgEl.textContent = summary;
       showToast(summary);
       if (document.getElementById("vocabModal").classList.contains("open")) renderVocabModalBody();
-      if (currentTab === "report") renderMain();
+      if (currentTab === "report") renderMainPreserveScroll();
     } catch (e) {
       if (msgEl) msgEl.textContent = `同步失败：${e.message}`;
     }
@@ -1784,7 +2396,7 @@
             <div>
               <div style="font-weight:800;">${escapeHtml(pMeta ? pMeta.label : at.paperId)}</div>
               <div style="font-size:0.77rem;color:var(--muted);margin-top:2px;">
-                ${dt} · 估分 <b style="color:#86efac;">${s.total710 || "-"}</b> · 客观 ${s.totalRight || 0}/55 · 自信错 ${s.blindCnt || 0} · 蒙对 ${s.luckyCnt || 0} · 改错 ${s.ruinFlips || 0}
+                ${dt} · 估分 <b style="color:var(--green-text);">${s.total710 || "-"}</b> · 客观 ${s.totalRight || 0}/55 · 自信错 ${s.blindCnt || 0} · 蒙对 ${s.luckyCnt || 0} · 改错 ${s.ruinFlips || 0}
               </div>
             </div>
             <div style="display:flex;gap:5px;flex-shrink:0;">
@@ -1805,6 +2417,8 @@
     currentPaperId = at.paperId;
     refreshPaperSelect();
     currentPaper = await loadPaperScript(currentPaperId);
+    audioSrcUrl = getDefaultAudioUrlForPaper(currentPaper);
+    audioDecodedUrl = "";
     session = Object.assign(makeFreshSession(currentPaperId), JSON.parse(JSON.stringify(at)));
     timerRunning = false;
     currentTab = "report";
@@ -1820,7 +2434,7 @@
     pushCloudAttempts(true);
     if (document.getElementById("historyModal").classList.contains("open")) openHistoryModal();
     renderSectionNav();
-    if (currentTab === "growth") renderMain();
+    if (currentTab === "growth") renderMainPreserveScroll();
   }
 
   function startFreshAttempt() {
@@ -1843,7 +2457,7 @@
     if (el) el.classList.remove("open");
   }
 
-  // --- Firebase Cloud Auth & Exam Sync (Isolated Doc: vocab_users/exam_<safeDocId>) ---
+  // --- Firebase Cloud Auth & Exam Sync ---
   function toSafeDocId(rawId) {
     const cleaned = rawId.trim().toLowerCase();
     if (/^[a-z0-9_-]{2,40}$/.test(cleaned)) return cleaned;
@@ -2003,7 +2617,7 @@
           attempts = Array.from(byId.values()).sort((x, y) => (y.submittedAt || 0) - (x.submittedAt || 0)).slice(0, 40);
           saveAttempts();
           renderSectionNav();
-          if (currentTab === "growth") renderMain();
+          if (currentTab === "growth") renderMainPreserveScroll();
         }
       }
       if (!silent) showToast(`☁️ 已合并云端模考记录（共 ${attempts.length} 条）`);
@@ -2018,38 +2632,44 @@
   async function onSwitchPaper(paperId) {
     if (focusedQNum) touchQuestion(focusedQNum);
     detachParaObserver();
+    hideSelPopover();
     saveDraft();
     currentPaperId = paperId;
     timerRunning = false;
     if (audioObjectUrl) { URL.revokeObjectURL(audioObjectUrl); audioObjectUrl = null; }
+    audioDecodedUrl = "";
     if (global.ExamWaveform) global.ExamWaveform.reset();
     document.getElementById("mainRoot").innerHTML = `<div class="card">正在加载 ${escapeHtml(paperId)}…</div>`;
     try {
       currentPaper = await loadPaperScript(paperId);
+      audioSrcUrl = getDefaultAudioUrlForPaper(currentPaper);
       session = loadDraftOrNew(paperId);
       currentTab = session.submitted ? "report" : "writing";
       updateTimerUI();
       renderSectionNav();
       renderMain();
     } catch (e) {
-      document.getElementById("mainRoot").innerHTML = `<div class="card" style="color:#fca5a5;">加载失败：${escapeHtml(e.message)}</div>`;
+      document.getElementById("mainRoot").innerHTML = `<div class="card" style="color:var(--red-text);">加载失败：${escapeHtml(e.message)}</div>`;
     }
   }
 
-  document.addEventListener("mouseup", () => setTimeout(handleTextSelection, 20));
-  document.addEventListener("click", handlePassageClick);
+  document.addEventListener("mouseup", (e) => setTimeout(() => handleTextSelection(e), 20));
+  document.addEventListener("click", handleDocumentClick);
   document.addEventListener("keydown", (e) => {
     if (e.target && /^(TEXTAREA|INPUT|SELECT)$/.test(e.target.tagName)) return;
+    if (e.key === "Escape") { hideSelPopover(); return; }
     if (!focusedQNum) return;
     if (e.key === "u" || e.key === "U") { toggleConfidence(focusedQNum, "unsure"); showToast(`Q${focusedQNum} 切换「🤔 犹豫」`); }
     else if (e.key === "g" || e.key === "G") { toggleConfidence(focusedQNum, "guess"); showToast(`Q${focusedQNum} 切换「🎲 蒙的」`); }
   });
 
-  // Expose handlers for inline HTML attributes
   Object.assign(global, {
+    toggleTheme, toggleDirectionsBox,
     onSwitchPaper, switchTab, toggleExamTimer, submitExam,
     touchQuestion, selectOption, toggleEliminate, toggleConfidence, toggleErrorCause,
-    selectBlank, setReviewFilter, fillBlank, scrollToQ, onEditorInput, onEditorKeydown,
+    selectBlank, clearActiveBlank, fillBlank, setReviewFilter, scrollToQ,
+    onEditorInput, onEditorKeydown,
+    applyHighlightAction, removeHighlightById, clearSectionHighlights,
     markSelectedWord, speakSelectedWord, speakWord,
     toggleQuickWordClick, toggleTrainerHardOverlay,
     onPickAudioFile, jumpAudio, setAudioRate,
@@ -2059,13 +2679,13 @@
     openPaperToolsModal, onImportPaperJson, downloadCurrentPaperJson,
     openHistoryModal, loadAttemptByIdx, deleteAttemptByIdx, startFreshAttempt,
     openAuthModal, loginCloud, logoutCloud, pushCloudAttempts, pullCloudAttempts, closeModal,
-    // Test helpers
     __examTestApi: {
       makeFreshSession,
+      normalizePaperDirections,
       candidateStems,
       getSession: () => session,
       setSession: (s) => { session = s; },
-      setPaper: (p) => { currentPaper = p; },
+      setPaper: (p) => { currentPaper = normalizePaperDirections(p); audioSrcUrl = getDefaultAudioUrlForPaper(currentPaper); },
       setAttempts: (arr) => { attempts = arr; },
       renderReport,
       renderListening,
@@ -2073,11 +2693,13 @@
       renderReadingB,
       renderReadingC,
       renderWriting,
-      renderTranslation
+      renderTranslation,
+      renderHighlightScopeInner
     }
   });
 
   async function init() {
+    loadSavedTheme();
     loadCustomPapers();
     refreshPaperSelect();
     const params = new URLSearchParams(location.search);
@@ -2090,7 +2712,7 @@
     loadCloudCfg();
     await onSwitchPaper(currentPaperId);
     if (getEffectiveCfg().syncId) pullCloudAttempts(true);
-    ensureCet6Index().then(() => { if (currentTab === "report") renderMain(); });
+    ensureCet6Index().then(() => { if (currentTab === "report") renderMainPreserveScroll(); });
   }
 
   if (!global.__DISABLE_EXAM_AUTOBOOT__) init();
