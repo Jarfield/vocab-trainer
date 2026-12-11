@@ -113,7 +113,11 @@
   }
 
   async function decodeArrayBuffer(arrBuf, onUpdate) {
-    reset();
+    // Keep existing RAF loop alive; only clear decoded arrays
+    state.peaks = [];
+    state.duration = 0;
+    state.sentences = [];
+    state.error = "";
     state.decoding = true;
     if (onUpdate) onUpdate();
     try {
@@ -163,7 +167,10 @@
   }
 
   async function decodeUrl(url, onUpdate) {
-    reset();
+    state.peaks = [];
+    state.duration = 0;
+    state.sentences = [];
+    state.error = "";
     state.decoding = true;
     if (onUpdate) onUpdate();
     try {
