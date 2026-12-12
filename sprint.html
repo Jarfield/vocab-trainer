@@ -3,356 +3,599 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CET-6 作文与翻译考前速查卡</title>
+<title>CET-6 全模块考场技巧与必备表达</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --navy: #1B365D;
+    --navy-dark: #102442;
+    --teal: #0F766E;
+    --teal-bg: #F0FDFA;
+    --amber: #B45309;
+    --amber-bg: #FFFBEB;
+    --red: #B91C1C;
+    --red-bg: #FEF2F2;
+    --slate: #0F172A;
+    --muted: #475569;
+    --line: #E2E8F0;
+    --bg: #F8FAFC;
+  }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
-    background: #F8FAFC;
-    color: #0F172A;
-    line-height: 1.65;
-    padding: 16px 12px 48px;
+    background: var(--bg);
+    color: var(--slate);
+    line-height: 1.62;
+    padding: 0 0 48px;
   }
-  .wrap { max-width: 780px; margin: 0 auto; }
-  header {
-    background: linear-gradient(135deg, #102442, #1B365D);
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: linear-gradient(135deg, var(--navy-dark), var(--navy));
     color: #fff;
-    padding: 18px 20px;
-    border-radius: 12px;
-    margin-bottom: 16px;
+    padding: 12px 12px 10px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.16);
   }
-  header h1 { font-size: 1.28rem; margin-bottom: 4px; }
-  header p { font-size: 0.85rem; color: #CBD5E1; }
-  .nav {
-    display: flex; flex-wrap: wrap; gap: 8px;
-    margin-bottom: 16px;
+  .topbar-inner { max-width: 820px; margin: 0 auto; }
+  .topbar h1 { font-size: 1.08rem; font-weight: 700; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; }
+  .topbar h1 span { font-size: 0.74rem; font-weight: 500; color: #CBD5E1; }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
   }
-  .nav a {
-    text-decoration: none;
-    background: #fff;
-    color: #1B365D;
-    border: 1px solid #CBD5E1;
-    padding: 5px 12px;
-    border-radius: 999px;
-    font-size: 0.84rem;
-    font-weight: 600;
+  .tab-btn {
+    border: 1px solid rgba(255,255,255,0.22);
+    background: rgba(255,255,255,0.1);
+    color: #E2E8F0;
+    font-size: 0.88rem;
+    font-weight: 700;
+    padding: 8px 4px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.12s ease;
+    font-family: inherit;
   }
+  .tab-btn.active {
+    background: #FFFFFF;
+    color: var(--navy);
+    border-color: #FFFFFF;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.18);
+  }
+  .wrap { max-width: 820px; margin: 14px auto 0; padding: 0 12px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+
   section {
     background: #fff;
-    border: 1px solid #E2E8F0;
+    border: 1px solid var(--line);
     border-radius: 12px;
-    padding: 16px 18px;
-    margin-bottom: 16px;
+    padding: 15px 16px;
+    margin-bottom: 14px;
   }
   h2 {
-    font-size: 1.08rem;
-    color: #1B365D;
-    border-bottom: 2px solid #1B365D;
-    padding-bottom: 6px;
-    margin-bottom: 12px;
+    font-size: 1.04rem;
+    color: var(--navy);
+    border-bottom: 2px solid var(--navy);
+    padding-bottom: 5px;
+    margin-bottom: 11px;
   }
   h3 {
-    font-size: 0.94rem;
-    color: #0F766E;
-    margin: 14px 0 8px;
+    font-size: 0.92rem;
+    color: var(--teal);
+    margin: 12px 0 7px;
   }
   .sent {
     background: #F8FAFC;
-    border-left: 3.5px solid #1B365D;
+    border-left: 3.5px solid var(--navy);
     padding: 9px 12px;
     border-radius: 6px;
-    margin-bottom: 9px;
+    margin-bottom: 8px;
   }
   .sent .lbl {
     font-size: 0.78rem;
     font-weight: 700;
-    color: #0F766E;
+    color: var(--teal);
     margin-bottom: 3px;
   }
   .en {
     font-family: Georgia, "Times New Roman", serif;
-    font-size: 0.97rem;
+    font-size: 0.95rem;
     color: #0F172A;
   }
   .slot {
     font-family: -apple-system, "Microsoft YaHei", sans-serif;
-    font-size: 0.8rem;
+    font-size: 0.79rem;
     font-weight: 600;
-    color: #0F766E;
+    color: var(--teal);
     background: #CCFBF1;
     padding: 1px 5px;
     border-radius: 4px;
   }
+  .box-teal {
+    background: var(--teal-bg);
+    border: 1px solid #99F6E4;
+    border-left: 4px solid var(--teal);
+    border-radius: 8px;
+    padding: 10px 13px;
+    margin-bottom: 10px;
+    font-size: 0.89rem;
+  }
+  .box-warn {
+    background: var(--amber-bg);
+    border: 1px solid #FDE68A;
+    border-left: 4px solid var(--amber);
+    border-radius: 8px;
+    padding: 10px 13px;
+    margin-bottom: 10px;
+    font-size: 0.89rem;
+  }
+  .box-red {
+    background: var(--red-bg);
+    border: 1px solid #FECACA;
+    border-left: 4px solid var(--red);
+    border-radius: 8px;
+    padding: 10px 13px;
+    margin-bottom: 10px;
+    font-size: 0.89rem;
+  }
+  .box-title { font-weight: 700; margin-bottom: 4px; }
+  .box-teal .box-title { color: var(--teal); }
+  .box-warn .box-title { color: #92400E; }
+  .box-red .box-title { color: var(--red); }
+
   table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     margin-bottom: 8px;
   }
   th {
-    background: #1B365D;
+    background: var(--navy);
     color: #fff;
     text-align: left;
-    padding: 7px 9px;
-    font-size: 0.82rem;
+    padding: 6px 8px;
+    font-size: 0.8rem;
   }
   td {
-    padding: 7px 9px;
-    border-bottom: 1px solid #E2E8F0;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--line);
     vertical-align: top;
   }
   tr:nth-child(even) td { background: #F8FAFC; }
-  .warn {
-    background: #FFFBEB;
-    border: 1px solid #FDE68A;
-    border-left: 4px solid #B45309;
-    border-radius: 8px;
-    padding: 11px 14px;
-    font-size: 0.88rem;
-  }
-  .warn b { color: #92400E; }
+
   .pill {
     display: inline-block;
     background: #EFF6FF;
-    color: #1B365D;
+    color: var(--navy);
     font-weight: 600;
     padding: 1px 6px;
     border-radius: 4px;
     font-family: "Segoe UI", Arial, sans-serif;
-    font-size: 0.84rem;
+    font-size: 0.82rem;
     margin: 2px 3px 2px 0;
   }
-  ul { padding-left: 18px; font-size: 0.9rem; }
+  .pill.hot { background: #FEF3C7; color: #92400E; }
+  .pill.ok { background: #DCFCE7; color: #166534; }
+  ul { padding-left: 18px; font-size: 0.89rem; }
   li { margin-bottom: 5px; }
+  .link-btn {
+    display: inline-block;
+    text-decoration: none;
+    background: var(--navy);
+    color: #fff;
+    font-size: 0.84rem;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 8px;
+    margin-top: 6px;
+  }
+  .pace {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .pace div {
+    background: #F8FAFC;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 6px 8px;
+    text-align: center;
+    font-size: 0.8rem;
+  }
+  .pace b { color: var(--teal); display: block; font-size: 0.9rem; }
   footer {
     text-align: center;
     font-size: 0.78rem;
     color: #64748B;
-    margin-top: 20px;
+    margin-top: 16px;
   }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <h1>CET-6 作文 & 翻译考前必备句式与表达</h1>
-    <p>纯文字极速版 · 手机随时翻看 · 拼写安全直接套用</p>
-  </header>
 
-  <nav class="nav">
-    <a href="#w-sent">作文 6 大高分句式</a>
-    <a href="#w-base">写作基本表达</a>
-    <a href="#w-up">写作高级替换</a>
-    <a href="#t-sent">翻译 5 大连贯骨架</a>
-    <a href="#t-base">翻译基本主题表达</a>
-    <a href="#check">交卷前 5 分钟查错</a>
-  </nav>
-
-  <!-- ==================== 1. 作文必备句式 ==================== -->
-  <section id="w-sent">
-    <h2>一、作文三段骨架 & 必备 6 大高分句式</h2>
-    <p style="font-size:0.86rem;color:#475569;margin-bottom:10px;">
-      <b>结构铁律：</b>必须分三段；题目给定首句必须一字不差抄在第一段最开头；控制在 180–200 词。
-    </p>
-
-    <div class="sent">
-      <div class="lbl">① 第一段 · 承接首句 + 破题立意</div>
-      <div class="en">This view rings particularly true in today's fast-changing world, as <span class="slot">[核心主题]</span> is not merely a personal choice, but a key foundation for both individual growth and social progress.</div>
+<div class="topbar">
+  <div class="topbar-inner">
+    <h1>CET-6 考场做题技巧 & 必备表达 <span>考前极速速查</span></h1>
+    <div class="tabs" id="tabBar">
+      <button class="tab-btn active" data-tab="listening" onclick="switchTab('listening')">🎧 听力</button>
+      <button class="tab-btn" data-tab="cloze" onclick="switchTab('cloze')">🧩 选词</button>
+      <button class="tab-btn" data-tab="writing" onclick="switchTab('writing')">✍️ 作文</button>
+      <button class="tab-btn" data-tab="translation" onclick="switchTab('translation')">🌏 翻译</button>
     </div>
-
-    <div class="sent">
-      <div class="lbl">② 第二段开头 · 非谓语作状语 + 个人层面论证</div>
-      <div class="en">Faced with mounting pressure and rapid changes, young people who <span class="slot">[主题行动]</span> are far better able to <span class="slot">[积极结果]</span>, thereby avoiding <span class="slot">[反面后果]</span>.</div>
-    </div>
-
-    <div class="sent">
-      <div class="lbl">③ 第二段推进 · 表语前置倒装，切换社会/长远维度</div>
-      <div class="en">Equally important is its lasting impact on society as a whole. When people <span class="slot">[具体做法]</span>, they not only strengthen themselves, but also bring fresh energy to the community around them.</div>
-    </div>
-
-    <div class="sent">
-      <div class="lbl">④ 第二段举例 · 自然落地不空洞</div>
-      <div class="en">Take daily study and career planning for example: those who <span class="slot">[扣题行为]</span> tend to handle unexpected setbacks more calmly and achieve steady progress over time.</div>
-    </div>
-
-    <div class="sent">
-      <div class="lbl">⑤ 第二段升华 · 让步转折（体现思辨深度）</div>
-      <div class="en">Admittedly, <span class="slot">[主题行动]</span> may require extra time and effort at first; however, its long-term rewards far outweigh the short-term cost.</div>
-    </div>
-
-    <div class="sent">
-      <div class="lbl">⑥ 第三段结尾 · 双主体举措 + Only 倒装压轴</div>
-      <div class="en">While schools and society should offer better guidance and platforms, individuals themselves must take daily steps to <span class="slot">[落地行动]</span>. Only through such lasting commitment can we embrace a brighter and more rewarding future.</div>
-    </div>
-  </section>
-
-  <!-- ==================== 2. 写作基本表达 ==================== -->
-  <section id="w-base">
-    <h2>二、写作基本功能表达（行文衔接不卡壳）</h2>
-    <table>
-      <thead><tr><th style="width:26%">功能场景</th><th>直接能写的基本表达</th></tr></thead>
-      <tbody>
-        <tr><td><b>引出观点</b></td><td class="en">From my perspective, ... / I hold the view that ... / There is no denying that ... / It is widely recognized that ...</td></tr>
-        <tr><td><b>引出原因</b></td><td class="en">The reasons behind this are twofold. / First and foremost, ... / Primarily, ... / Equally important is that ...</td></tr>
-        <tr><td><b>递进补充</b></td><td class="en">Moreover, ... / Furthermore, ... / In addition, ... / What is more, ... / Beyond that, ...</td></tr>
-        <tr><td><b>举例说明</b></td><td class="en">Take ... for example: ... / A case in point is ... / For instance, ... / such as ... and ...</td></tr>
-        <tr><td><b>因果与结果</b></td><td class="en">As a result, ... / Therefore, ... / Consequently, ... / ..., thereby doing ... / ..., which leads to ...</td></tr>
-        <tr><td><b>让步与转折</b></td><td class="en">Admittedly, ...; however, ... / While it is true that ..., we should not overlook ... / Nevertheless, ...</td></tr>
-        <tr><td><b>总结与倡议</b></td><td class="en">In conclusion, ... / To sum up, ... / All in all, ... / To turn this idea into real action, ... / It is high time that we took action to ...</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <!-- ==================== 3. 写作高级安全替换 ==================== -->
-  <section id="w-up">
-    <h2>三、写作高级表达安全替换（零错拼高分词）</h2>
-    <table>
-      <thead><tr><th style="width:30%">普通表达</th><th>高级安全替换（拼写稳妥）</th></tr></thead>
-      <tbody>
-        <tr><td>very important</td><td class="en">vital / essential / crucial / indispensable</td></tr>
-        <tr><td>more and more</td><td class="en">a growing number of / an increasing number of / increasingly</td></tr>
-        <tr><td>good for / helpful</td><td class="en">beneficial to / conducive to / rewarding / valuable</td></tr>
-        <tr><td>bad for / harmful</td><td class="en">harmful to / detrimental to / negative / undermine</td></tr>
-        <tr><td>make ... better / develop</td><td class="en">foster / cultivate / strengthen / enhance / boost</td></tr>
-        <tr><td>face (challenges)</td><td class="en">confront / cope with / deal with / handle</td></tr>
-        <tr><td>solve (problems)</td><td class="en">address / tackle / resolve / overcome</td></tr>
-        <tr><td>have a big effect on</td><td class="en">exert a deep impact on / play a vital role in / reshape</td></tr>
-        <tr><td>cause / lead to</td><td class="en">give rise to / bring about / result in / trigger</td></tr>
-        <tr><td>many / various</td><td class="en">a wide range of / diverse / numerous / multiple</td></tr>
-        <tr><td>try hard to</td><td class="en">make joint efforts to / strive to / spare no effort to</td></tr>
-        <tr><td>build a base for</td><td class="en">lay a solid foundation for / serve as a cornerstone of</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <!-- ==================== 4. 翻译必备连贯骨架 ==================== -->
-  <section id="t-sent">
-    <h2>四、翻译必备 5 大连贯骨架 & 降维意译法</h2>
-    <p style="font-size:0.86rem;color:#475569;margin-bottom:10px;">
-      <b>核心原则：</b>遇到不会的中文词<b>绝不生造假英文词</b>，先转成大白话，再用初中常见词套下面 5 个骨架粘连流畅。
-    </p>
-
-    <div class="sent">
-      <div class="lbl">骨架① 定位与定义句（首句介绍传统、工程、科技成果）</div>
-      <div class="en"><span class="slot">[主题]</span> is a major <span class="slot">[身份/成就]</span>, deeply rooted in <span class="slot">[历史/文化]</span>, which serves as <span class="slot">[地位/基石]</span>.</div>
-    </div>
-
-    <div class="sent">
-      <div class="lbl">骨架② 近年发展变化句（避免每句都用 China has...）</div>
-      <div class="en">In recent years, <span class="slot">[主题]</span> has developed rapidly, bringing <span class="slot">[好处]</span> to a growing number of people.</div>
-    </div>
-
-    <div class="sent">
-      <div class="lbl">骨架③ 多动词流水句合体（1 个主谓 + 分词伴随结果）</div>
-      <div class="en"><span class="slot">[主语]</span> helps <span class="slot">[对象]</span> do <span class="slot">[动作1]</span>, thereby improving <span class="slot">[结果1]</span> and reducing <span class="slot">[结果2]</span>.</div>
-    </div>
-
-    <div class="sent">
-      <div class="lbl">骨架④ 举例衔接句（绝不把 Such as 放句首当主语！）</div>
-      <div class="en"><span class="slot">[完整主干句]</span>, such as <span class="slot">[动名词/名词1]</span> and <span class="slot">[动名词/名词2]</span>.</div>
-    </div>
-
-    <div class="sent">
-      <div class="lbl">骨架⑤ 意义升华尾句</div>
-      <div class="en"><span class="slot">[主题]</span> not only <span class="slot">[作用1]</span>, but also plays a key role in <span class="slot">[作用2]</span>.</div>
-    </div>
-
-    <h3>万能降维动词 & 常见中文结构直译模板</h3>
-    <table>
-      <thead><tr><th style="width:30%">中文高频结构</th><th>最稳妥英文基本表达</th></tr></thead>
-      <tbody>
-        <tr><td>自古以来 / 历史悠久</td><td class="en">since ancient times / have a long history (of over ... years) / date back to ...</td></tr>
-        <tr><td>深植于…之中</td><td class="en">be deeply rooted in ...</td></tr>
-        <tr><td>被誉为 / 被称为</td><td class="en">be known as ... / be hailed as ...</td></tr>
-        <tr><td>广泛使用 / 广泛认可 / 广泛传承</td><td class="en">be widely used / be widely recognized / be widely passed down</td></tr>
-        <tr><td>发挥重要作用</td><td class="en">play a key (vital) role in doing ...</td></tr>
-        <tr><td>为…奠定坚实基础</td><td class="en">lay a solid foundation for ...</td></tr>
-        <tr><td>取得巨大进步 / 重大突破</td><td class="en">make great progress in ... / achieve major breakthroughs in ...</td></tr>
-        <tr><td>采取 / 出台一系列政策措施</td><td class="en">introduce (take) a series of policies (measures) to ...</td></tr>
-        <tr><td>满足人民的…需求</td><td class="en">meet people's growing needs for ...</td></tr>
-        <tr><td>位居世界前列 / 领先全球</td><td class="en">rank among the top in the world / lead the world in ...</td></tr>
-        <tr><td>高达 / 超过 / 占…比例</td><td class="en">reach up to ... / exceed (over) ... / account for ... percent of ...</td></tr>
-        <tr><td>从 A 到 B（列举领域）</td><td class="en">ranging from A to B / in various fields such as A, B and C</td></tr>
-      </tbody>
-    </table>
-  </section>
-
-  <!-- ==================== 5. 翻译高频基本主题表达 ==================== -->
-  <section id="t-base">
-    <h2>五、翻译高频主题基本表达（最稳妥、好拼写）</h2>
-
-    <h3>1. 科技、AI 与数字经济</h3>
-    <div>
-      <span class="pill">science and technology 科技</span>
-      <span class="pill">artificial intelligence (AI) 人工智能</span>
-      <span class="pill">independent innovation 自主创新</span>
-      <span class="pill">e-commerce 电子商务</span>
-      <span class="pill">mobile payment 移动支付</span>
-      <span class="pill">online platforms 线上平台</span>
-      <span class="pill">high-speed rail 高铁</span>
-      <span class="pill">space station 空间站</span>
-      <span class="pill">digital economy 数字经济</span>
-      <span class="pill">delivery / logistics network 物流网络</span>
-    </div>
-
-    <h3>2. 经济、基建与社会民生</h3>
-    <div>
-      <span class="pill">reform and opening-up 改革开放</span>
-      <span class="pill">high-quality development 高质量发展</span>
-      <span class="pill">rural areas / urban residents 农村/城市居民</span>
-      <span class="pill">farm products 农产品</span>
-      <span class="pill">living standards 生活水平</span>
-      <span class="pill">public services 公共服务</span>
-      <span class="pill">medical care / healthcare 医疗保健</span>
-      <span class="pill">online medical services 远程医疗</span>
-      <span class="pill">aging population 人口老龄化</span>
-      <span class="pill">elderly care services 养老服务</span>
-      <span class="pill">higher education 高等教育</span>
-      <span class="pill">social harmony 社会和谐</span>
-    </div>
-
-    <h3>3. 生态环保与绿色能源</h3>
-    <div>
-      <span class="pill">green and low-carbon development 绿色低碳发展</span>
-      <span class="pill">sustainable development 可持续发展</span>
-      <span class="pill">clean / renewable energy 清洁/可再生能源</span>
-      <span class="pill">new energy vehicles (NEVs) 新能源汽车</span>
-      <span class="pill">solar / wind power 太阳能/风能</span>
-      <span class="pill">environmental protection 环境保护</span>
-      <span class="pill">reduce carbon emissions 减少碳排放</span>
-      <span class="pill">water resources 水资源</span>
-    </div>
-
-    <h3>4. 传统文化与精神美德</h3>
-    <div>
-      <span class="pill">traditional Chinese culture 中华传统文化</span>
-      <span class="pill">traditional virtues 传统美德</span>
-      <span class="pill">cultural confidence 文化自信</span>
-      <span class="pill">cultural exchange 文化交流</span>
-      <span class="pill">respecting the elderly 尊老</span>
-      <span class="pill">self-reliance 自强自立</span>
-      <span class="pill">shared belief / social consensus 社会共识</span>
-      <span class="pill">traditional festivals 传统节日</span>
-      <span class="pill">cultural products 文化产品</span>
-      <span class="pill">international influence 国际影响力</span>
-    </div>
-  </section>
-
-  <!-- ==================== 6. 交卷前 5 分钟排雷 ==================== -->
-  <section id="check">
-    <h2>六、交卷前 5 分钟必查清单</h2>
-    <div class="warn">
-      <ul>
-        <li><b>分段与首句</b>：作文是否清晰分三段？给定首句是否逐字抄对？</li>
-        <li><b>单三与单复数</b>：<span class="pill">which / it / society / government</span> 后动词是否加了 <b>-s</b>？<span class="pill">a series of policies</span> 复数写了没？<span class="pill">progress / information / advice</span> 不可数绝不加 <span class="pill">a</span>！</li>
-        <li><b>主动与被动</b>：“深深植根于 / 被广泛使用 / 被认可”必须用被动过去分词：<span class="pill">deeply rooted</span> / <span class="pill">widely used</span> / <span class="pill">widely recognized</span>，别写成 -ing！</li>
-        <li><b>禁止逗号直连双句</b>：两个完整主谓句不能只用逗号隔开，必须改句号、分号，或把后句改为 <span class="pill">which ...</span> / <span class="pill">, doing ...</span>。</li>
-        <li><b>高频错拼黑名单</b>：<span class="pill">national</span>（别写成 rational）、<span class="pill">nation</span>（别写成 ration）、<span class="pill">spirit</span>（别写成 sprite）、<span class="pill">although</span>（无尾 t）、<span class="pill">losing</span>（非 losting）、<span class="pill">opinion</span>（非 opion）、<span class="pill">achieve</span>（非 archive）、<span class="pill">medicine</span>（非 medinism）。拿不准的词一律换简单词！</li>
-      </ul>
-    </div>
-  </section>
-
-  <footer>CET-6 考前速查页 · 祝考试顺利 550+</footer>
+  </div>
 </div>
+
+<div class="wrap">
+
+  <!-- ==================== TAB 1: 听力 ==================== -->
+  <div class="panel active" id="panel-listening">
+
+    <section>
+      <h2>一、进场最先记住的 4 条保命铁律</h2>
+      <div class="box-red">
+        <div class="box-title">严防 3 大最高频失分黑洞</div>
+        <ul>
+          <li><b>绝对不准“改错手”</b>：音频播放时第一直觉选下的题，除非听到明确反证，<b>绝不回头乱改！</b></li>
+          <li><b>Q4 一提问，眼睛立刻甩到 Q5–8！</b>长对话 2 最容易因留恋 Q3–Q4 错过预读而盲听崩盘。</li>
+          <li><b>眼睛永远领先耳朵半题</b>：笔尖刚勾完当前题，视线立刻下移盯下一题，绝不回头品刚才那句，防中间题连环掉线。</li>
+          <li><b>走神漏听立刻标 <span class="pill">?</span> 跳过</b>：只对标 <span class="pill">?</span> 的纯蒙题启用下方排除与字母法则，<b>绝不动听懂的题！</b></li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>二、听前 20 秒预读 + 听中抓词爆点</h2>
+      <h3>1. 听前 20 秒三步标靶法（每组开始前必做）</h3>
+      <ul>
+        <li><b>纵观全组圈主题词</b>：3–4 题里反复出现的名词/动词就是本段主题（如某组多次出现 <span class="pill">Medication</span>，听不清时优先选带该主题词的凝练项）。</li>
+        <li><b>横向只划差异词</b>：忽略 4 个选项相同开头，只划核心动词、名词与态度词。</li>
+        <li><b>提前标靶排雷</b>：在<b>最短/最凝练的 2 项</b>下划横线（锁定 Top-2）；在<b>明显最臃肿冗长的选项</b>旁画轻 <span class="pill hot">×</span>（除非原音清晰念到，否则绝不蒙它）。</li>
+      </ul>
+
+      <h3>2. 听中只抓“视听一致”与 3 大出题爆点</h3>
+      <table>
+        <thead><tr><th style="width:24%">出题爆点</th><th style="width:42%">高频信号词 / 位置</th><th>常考对应题</th></tr></thead>
+        <tbody>
+          <tr><td><b>开头前 3 句</b></td><td class="en">Today I'd like to talk about... / Recently... / Have you heard...</td><td>本组第 1 题（主旨/背景/身份）</td></tr>
+          <tr><td><b>转折强调后</b></td><td class="en">but / however / actually / in fact / well / the truth is</td><td>中间细节题（<b>转折前多为干扰，转折后出答案</b>）</td></tr>
+          <tr><td><b>因果与结尾 2 句</b></td><td class="en">because / the reason is / suggest / recommend / in the end</td><td>原因题 & 本组最后 1 题（结论/建议）</td></tr>
+        </tbody>
+      </table>
+      <ul>
+        <li><b>视听一致优先</b>：听不懂整句没关系，只要耳朵抓到 2 个连续实词或核心动作落在你的 Top-2 选项里，直接勾上。</li>
+        <li><b>警惕精确数字陷阱</b>：选项里带极其具体的数字/小数点（如 <span class="pill">333.4 °F</span>）常把原文对象或比较方向张冠李戴，没听清对比关系别因听到数字就盲选。</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>三、每段内部 2 秒“防撞字母”救援法（不用数 25 题！）</h2>
+      <div class="box-teal">
+        <div class="box-title">核心规律：跨组边界（Q4→Q5）允许重复，但同一段音频内部高度防重复，全卷绝无三连同字母（AAA/BBB/CCC/DDD）！</div>
+        <ul>
+          <li><b>【3 题组】Q9–11、Q16–18、Q19–21（后两组是 2 分题！）</b><br>
+            同组 3 题几乎绝不重字母！只要你听懂了 2 题（如选了 <span class="pill">A</span> 和 <span class="pill">B</span>），第 3 题没听清时<b>直接划掉 A 和 B，在剩下 2 个未用字母（C/D）里二选一</b>，再去掉更长那个，直接锁死！</li>
+          <li><b>【4 题组】Q1–4、Q5–8、Q12–15、Q22–25</b><br>
+            ① 蒙题<b>尽量不选和紧挨着上一题/下一题相同的字母</b>；<br>
+            ② 若听懂的 3 题里<b>已经重复了 1 个字母</b>（如 <span class="pill">A, B, A</span>），第 4 题直接排除已用的 A/B，<b>只在没出现过的 2 个字母（C/D）里选</b>；<br>
+            ③ 若听懂的 3 题字母各不相同（如 <span class="pill">A, B, C</span>），优先重点看唯一没出现的第 4 个字母（<span class="pill">D</span>）。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>四、A / B / C 三节各自打法 & 通用选项排雷</h2>
+      <table>
+        <thead><tr><th style="width:22%">题节</th><th style="width:32%">本节字母分布边界</th><th>本节最赚打法</th></tr></thead>
+        <tbody>
+          <tr><td><b>Sec A (Q1–8)</b></td><td>多为 <span class="pill">2,2,2,2</span> 或 <span class="pill">3,2,2,1</span><br>绝无 0 次、不超 3 次</td><td><b>最吃“短选项”！</b>听完 8 题扫一眼：没出现过的字母优先补，已达 3 个的字母蒙题直接弃。</td></tr>
+          <tr><td><b>Sec B (Q9–15)</b></td><td>多为 <span class="pill">2,2,2,1</span><br>单字母不超 3 次</td><td><b>“划掉最长项”全场最准！</b>Q9–11 立刻套用 3 题组排重法（4 选 1 变 2 选 1）。</td></tr>
+          <tr><td><b>Sec C (Q16–25)</b><br>每题 2 分</td><td>多为 <span class="pill">3,3,2,2</span><br>绝无 0 次</td><td>长短规律弱于 A/B，<b>主靠视听一致 + Q16–18 / Q19–21 三题排重</b>；本节单字母满 3 个后蒙题换别的字母。</td></tr>
+        </tbody>
+      </table>
+
+      <div class="box-warn" style="margin-bottom:0;">
+        <div class="box-title">通用蒙题排雷 + 涂卡铁律</div>
+        <ul>
+          <li><b>避极端、选温和</b>：避开 <span class="pill">always / never / all / none / only / must / completely / impossible</span>；偏重 <span class="pill ok">may / often / tend to / help / more / different / important</span>。</li>
+          <li><b>避最长、选凝练</b>：干扰项常硬塞多余修饰词凑字数；未听清时绝不盲选最长项。</li>
+          <li><b>边听边涂卡</b>：听力播完立刻收答题卡 1，每题听完即涂，最后 30 秒只补标 <span class="pill">?</span> 的空题（若全卷某字母明显少于 5 个，往缺口字母倾斜）。</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== TAB 2: 选词填空 ==================== -->
+  <div class="panel" id="panel-cloze">
+
+    <section>
+      <h2>一、核心战法：不认识词也能把“15 选 1”缩成“2~3 选 1”</h2>
+      <div class="box-red">
+        <div class="box-title">最重要一条：严禁从 Q26 顺着做到 Q35！</div>
+        <div>按顺序做会被大桶（名词/形容词）卡死并把后面窄桶的词填错位置。必须<b>先贴词尾标签 → 先抢 4 个黄金窄桶（用一划一）→ 最后做剩余大桶</b>。总耗时严卡 <b>≤ 8 分钟</b>，放到全卷最后做！</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>二、第 1 步（1 分钟）：只看尾巴，给 15 个词分 7 个小桶</h2>
+      <table>
+        <thead><tr><th style="width:20%">词性小桶</th><th style="width:48%">一眼识别词尾（不看词义！）</th><th>考场简标 & 顺序</th></tr></thead>
+        <tbody>
+          <tr><td><b>副词桶</b></td><td class="en">-ly <span style="font-family:inherit;font-size:0.78rem;color:#475569;">(除 friendly/costly/likely)</span> 及 ever / once / anywhere</td><td>标 <b>[副]</b> · <span class="pill hot">第1批抢</span></td></tr>
+          <tr><td><b>-ing 桶</b></td><td class="en">-ing <span style="font-family:inherit;font-size:0.78rem;color:#475569;">(动名词 / 进行时 / 伴随结果 / 定语)</span></td><td>标 <b>[ing]</b> · <span class="pill hot">第1批抢</span></td></tr>
+          <tr><td><b>-ed 桶</b></td><td class="en">-ed <span style="font-family:inherit;font-size:0.78rem;color:#475569;">(过去式 / 被动 / 完成 / 修饰人或物)</span></td><td>标 <b>[ed]</b> · <span class="pill hot">第1批抢</span></td></tr>
+          <tr><td><b>带 -s 桶</b></td><td class="en">-s / -es <span style="font-family:inherit;font-size:0.78rem;color:#475569;">(除 -ous/-less/-us)；-tions/-ments/-ents 为复数名词</span></td><td>标 <b>[复/三单]</b> · <span class="pill hot">第1批抢</span></td></tr>
+          <tr><td><b>名词后缀桶</b></td><td class="en">-tion / -sion / -ment / -ity / -ness / -ance / -ence / -ship / -ism</td><td>标 <b>[名]</b> · 第 2 批</td></tr>
+          <tr><td><b>形容词后缀桶</b></td><td class="en">-al / -ic / -ive / -ous / -ful / -less / -able / -ible / -ary / -ory</td><td>标 <b>[形]</b> · 第 2 批</td></tr>
+          <tr><td><b>动词与光杆桶</b></td><td class="en">-ize / -ise / -ify / -ate <span style="font-family:inherit;font-size:0.78rem;color:#475569;">明确为动词；无词尾短词多为动原/单名</span></td><td>标 <b>[动/光]</b> · 消元后做</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>三、第 2 步（2 分钟）：只看空格“左右 2 个功能词”定词性</h2>
+      <div class="box-teal">
+        <div class="box-title">特别盯紧这 4 个超高频送分结构（绝不再漏！）</div>
+        <ul>
+          <li><b><span class="pill hot">逗号 , + ___ + the / a / 名词</span></b>（前面主谓宾已完整）→ <b>100% 是 <span class="pill">-ing</span> 伴随结果！</b></li>
+          <li><b><span class="pill hot">the + ___ + of</span></b> → <b>100% 是名词！</b>（绝不会填形容词或 -ing 词）</li>
+          <li><b><span class="pill hot">-ed ..., ___ ..., -ed ...</span> 平行三连</b>（如 increased..., ___..., poisoned...）→ <b>直接进 <span class="pill">-ed</span> 窄桶！</b></li>
+          <li><b><span class="pill hot">人作主语 + be + ___</span></b>（如 They were ___）→ 优先看 <b><span class="pill">-ed</span> 表情绪/状态</b>（如 intrigued）。</li>
+        </ul>
+      </div>
+
+      <table>
+        <thead><tr><th style="width:62%">空格左右常见功能词结构</th><th>锁定词性桶</th></tr></thead>
+        <tbody>
+          <tr><td><span class="pill">to + ___</span> 或 情态动词 (<span class="pill">will / can / may / must / should / do</span>) + ___</td><td><b>动词原形</b></td></tr>
+          <tr><td><span class="pill">have / has / had + ___</span> 或 <span class="pill">be / been + ___ + by / to</span></td><td><b>-ed 桶</b></td></tr>
+          <tr><td><span class="pill">be + ___ + 名词</span> 或 介词 (<span class="pill">of / in / for / by / with / without</span>) + ___ + 冠词/名词</td><td><b>-ing 桶</b></td></tr>
+          <tr><td><span class="pill">many / several / some / these / those + ___</span>（后接介词或标点）</td><td><b>复数名词 (-s)</b></td></tr>
+          <tr><td>单数主语 (<span class="pill">it / he / this / research</span>) + ___ + 宾语</td><td><b>三单动词 (-s)</b></td></tr>
+          <tr><td>句首/句尾逗号旁；或夹在助动词/be 与动词/形容词中间（去掉句子仍完整）</td><td><b>副词 (-ly)</b></td></tr>
+          <tr><td><span class="pill">a / an / the / their + ___</span> + 介词 / 标点 / 动词</td><td><b>单数名词</b></td></tr>
+          <tr><td><span class="pill">a / an / the / their + ___</span> + 名词</td><td><b>形容词 / -ing / -ed</b></td></tr>
+          <tr><td><span class="pill">be / become / seem / remain + ___</span>（后接标点或介词）</td><td><b>形容词 / -ed</b></td></tr>
+          <tr><td>并列结构 <span class="pill">A and ___</span> / <span class="pill">___ or B</span></td><td><b>与 A / B 同词性形态</b></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>四、第 3 步：词池缩到 2~3 个生词后，用 4 个零词义绝杀技</h2>
+      <ul>
+        <li><b>① 冠词 <span class="pill">an</span> 秒杀</b>：空格前是 <span class="pill">an</span>，直接排除非元音字母（<span class="pill">a / e / i / o / u</span>）开头的词，常直接变 1 选 1！</li>
+        <li><b>② 前缀判正负情绪</b>：上下文是负面/批评/危害语境，优先选带 <span class="pill hot">de- / dis- / un- / in- / im- / mal- / mis- / over-</span> 前缀的词（如 devastating / disregard / infringement / overstated）；正面语境反向排除！</li>
+        <li><b>③ 盯空后固定介词</b>：<span class="pill">prone to</span>、<span class="pill">correlated with/to</span>、<span class="pill">impose ... on</span>、<span class="pill">exempt from</span>、<span class="pill">differentiate from</span>、<span class="pill">originate in/from</span>。</li>
+        <li><b>④ 拆熟词根猜意思</b>：如看到 <span class="pill">maximise</span> 认出 <b>max（最大）</b>→ 最大化；<span class="pill">behavioural</span> 认出 <b>behavior</b>；<span class="pill">mortality</span> 认出 <b>mort（死）</b>。</li>
+      </ul>
+      <a class="link-btn" href="index.html?book=sprint_cloze">🔥 立即速刷《考前冲刺·选词 200 热词》→</a>
+    </section>
+  </div>
+
+  <!-- ==================== TAB 3: 作文 ==================== -->
+  <div class="panel" id="panel-writing">
+
+    <section>
+      <h2>一、作文三段骨架 & 必备 6 大高分句式</h2>
+      <div class="box-teal">
+        <div class="box-title">结构铁律：必须分三段 · 给定首句逐字照抄在段首 · 篇幅 180–200 词</div>
+        <div><b>第 1 段</b>：抄首句 + 破题立意 → <b>第 2 段</b>：个人层面论证 + 社会/长远层面 + 举例 + 让步转折 → <b>第 3 段</b>：双主体行动 + Only 倒装收尾。</div>
+      </div>
+
+      <div class="sent">
+        <div class="lbl">① 第一段 · 承接首句 + 破题立意</div>
+        <div class="en">This view rings particularly true in today's fast-changing world, as <span class="slot">[核心主题]</span> is not merely a personal choice, but a key foundation for both individual growth and social progress.</div>
+      </div>
+      <div class="sent">
+        <div class="lbl">② 第二段开头 · 非谓语作状语 + 个人层面论证</div>
+        <div class="en">Faced with mounting pressure and rapid changes, young people who <span class="slot">[主题行动]</span> are far better able to <span class="slot">[积极结果]</span>, thereby avoiding <span class="slot">[反面后果]</span>.</div>
+      </div>
+      <div class="sent">
+        <div class="lbl">③ 第二段推进 · 表语前置倒装，切换社会/长远维度</div>
+        <div class="en">Equally important is its lasting impact on society as a whole. When people <span class="slot">[具体做法]</span>, they not only strengthen themselves, but also bring fresh energy to the community around them.</div>
+      </div>
+      <div class="sent">
+        <div class="lbl">④ 第二段举例 · 自然落地不空洞</div>
+        <div class="en">Take daily study and career planning for example: those who <span class="slot">[扣题行为]</span> tend to handle unexpected setbacks more calmly and achieve steady progress over time.</div>
+      </div>
+      <div class="sent">
+        <div class="lbl">⑤ 第二段升华 · 让步转折（体现思辨深度）</div>
+        <div class="en">Admittedly, <span class="slot">[主题行动]</span> may require extra time and effort at first; however, its long-term rewards far outweigh the short-term cost.</div>
+      </div>
+      <div class="sent">
+        <div class="lbl">⑥ 第三段结尾 · 双主体举措 + Only 倒装压轴</div>
+        <div class="en">While schools and society should offer better guidance and platforms, individuals themselves must take daily steps to <span class="slot">[落地行动]</span>. Only through such lasting commitment can we embrace a brighter and more rewarding future.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>二、写作基本功能表达（行文衔接不卡壳）</h2>
+      <table>
+        <thead><tr><th style="width:24%">功能场景</th><th>直接能写的基本表达</th></tr></thead>
+        <tbody>
+          <tr><td><b>引出观点</b></td><td class="en">From my perspective, ... / I hold the view that ... / There is no denying that ... / It is widely recognized that ...</td></tr>
+          <tr><td><b>引出原因</b></td><td class="en">The reasons behind this are twofold. / First and foremost, ... / Primarily, ... / Equally important is that ...</td></tr>
+          <tr><td><b>递进补充</b></td><td class="en">Moreover, ... / Furthermore, ... / In addition, ... / What is more, ... / Beyond that, ...</td></tr>
+          <tr><td><b>举例说明</b></td><td class="en">Take ... for example: ... / A case in point is ... / For instance, ... / such as ... and ...</td></tr>
+          <tr><td><b>因果与结果</b></td><td class="en">As a result, ... / Therefore, ... / Consequently, ... / ..., thereby doing ... / ..., which leads to ...</td></tr>
+          <tr><td><b>让步与转折</b></td><td class="en">Admittedly, ...; however, ... / While it is true that ..., we should not overlook ... / Nevertheless, ...</td></tr>
+          <tr><td><b>总结与倡议</b></td><td class="en">In conclusion, ... / To sum up, ... / All in all, ... / To turn this idea into real action, ...</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>三、写作高级安全替换词 & 交卷前 5 分钟查错</h2>
+      <table>
+        <thead><tr><th style="width:30%">普通表达</th><th>高级安全替换（拼写稳妥）</th></tr></thead>
+        <tbody>
+          <tr><td>very important</td><td class="en">vital / essential / crucial / indispensable</td></tr>
+          <tr><td>more and more</td><td class="en">a growing number of / an increasing number of / increasingly</td></tr>
+          <tr><td>good for / helpful</td><td class="en">beneficial to / conducive to / rewarding / valuable</td></tr>
+          <tr><td>bad for / harmful</td><td class="en">harmful to / detrimental to / negative / undermine</td></tr>
+          <tr><td>make ... better / develop</td><td class="en">foster / cultivate / strengthen / enhance / boost</td></tr>
+          <tr><td>face (challenges)</td><td class="en">confront / cope with / deal with / handle</td></tr>
+          <tr><td>solve (problems)</td><td class="en">address / tackle / resolve / overcome</td></tr>
+          <tr><td>have a big effect on</td><td class="en">exert a deep impact on / play a vital role in / reshape</td></tr>
+          <tr><td>cause / lead to</td><td class="en">give rise to / bring about / result in / trigger</td></tr>
+          <tr><td>many / various</td><td class="en">a wide range of / diverse / numerous / multiple</td></tr>
+          <tr><td>try hard to</td><td class="en">make joint efforts to / strive to / spare no effort to</td></tr>
+          <tr><td>build a base for</td><td class="en">lay a solid foundation for / serve as a cornerstone of</td></tr>
+        </tbody>
+      </table>
+
+      <div class="box-warn" style="margin-bottom:0;">
+        <div class="box-title">写作最后 5 分钟必查（拼写黑名单 + 语法雷区）</div>
+        <ul>
+          <li><b>分段与首句</b>：分三段；给定首句逐字核对无漏词。</li>
+          <li><b>高频语法</b>：<span class="pill">progress / information / advice</span> 不可数不加 <span class="pill">a</span>；检查 <span class="pill">which / it</span> 后的动词单三 <b>-s</b>；禁止逗号直连两个完整句。</li>
+          <li><b>拼写黑名单</b>：<span class="pill hot">national</span>（非 rational）、<span class="pill hot">nation</span>（非 ration）、<span class="pill hot">spirit</span>（非 sprite）、<span class="pill hot">although</span>（无尾 t）、<span class="pill hot">losing</span>（非 losting）、<span class="pill hot">opinion</span>（非 opion）、<span class="pill hot">achieve</span>（非 archive）。拿不准一律换简单词！</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <!-- ==================== TAB 4: 翻译 ==================== -->
+  <div class="panel" id="panel-translation">
+
+    <section>
+      <h2>一、零生词连贯翻译：降维意译 + 5 大胶水骨架</h2>
+      <div class="box-teal">
+        <div class="box-title">核心原则：绝不生造假英文词！不会的名词拆成大白话，动词收束到 make / help / enable / allow / offer / bring / build / carry out</div>
+        <div>四步定型：<b>① 定主时态</b>（近年/自古至今用 <span class="pill">has done</span>，现状用一般现在时，历史用过去时）→ <b>② 先抓“谁+干了什么”主干</b> → <b>③ 长定语与多动词用定从/分词后置挂载</b> → <b>④ 查单三与被动（rooted / used / recognized）</b>。</div>
+      </div>
+
+      <div class="sent">
+        <div class="lbl">骨架① 定位与定义句（首句介绍传统、工程、科技成果）</div>
+        <div class="en"><span class="slot">[主题]</span> is a major <span class="slot">[身份/成就]</span>, deeply rooted in <span class="slot">[历史/文化]</span>, which serves as <span class="slot">[地位/基石]</span>.</div>
+      </div>
+      <div class="sent">
+        <div class="lbl">骨架② 近年发展变化句（交替使用时间主语，避免通篇 China has...）</div>
+        <div class="en">In recent years, <span class="slot">[主题]</span> has developed rapidly, bringing <span class="slot">[好处]</span> to a growing number of people.</div>
+      </div>
+      <div class="sent">
+        <div class="lbl">骨架③ 多动词流水句合体（主干只留 1 个谓语 + 分词伴随结果）</div>
+        <div class="en"><span class="slot">[主语]</span> helps <span class="slot">[对象]</span> do <span class="slot">[动作1]</span>, thereby improving <span class="slot">[结果1]</span> and reducing <span class="slot">[结果2]</span>.</div>
+      </div>
+      <div class="sent">
+        <div class="lbl">骨架④ 举例衔接句（切忌把 Such as 放句首当主语！）</div>
+        <div class="en"><span class="slot">[完整主干句]</span>, such as <span class="slot">[动名词/名词1]</span> and <span class="slot">[动名词/名词2]</span>.</div>
+      </div>
+      <div class="sent">
+        <div class="lbl">骨架⑤ 意义升华尾句</div>
+        <div class="en"><span class="slot">[主题]</span> not only <span class="slot">[作用1]</span>, but also plays a key role in <span class="slot">[作用2]</span>.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>二、高频中文结构直译模板（零生僻词）</h2>
+      <table>
+        <thead><tr><th style="width:30%">中文高频结构</th><th>最稳妥英文基本表达</th></tr></thead>
+        <tbody>
+          <tr><td>自古以来 / 历史悠久</td><td class="en">since ancient times / have a long history (of over ... years) / date back to ...</td></tr>
+          <tr><td>深植于…之中</td><td class="en">be deeply rooted in ...</td></tr>
+          <tr><td>被誉为 / 被称为</td><td class="en">be known as ... / be hailed as ...</td></tr>
+          <tr><td>广泛使用 / 认可 / 传承</td><td class="en">be widely used / be widely recognized / be widely passed down</td></tr>
+          <tr><td>发挥重要作用</td><td class="en">play a key (vital) role in doing ...</td></tr>
+          <tr><td>为…奠定坚实基础</td><td class="en">lay a solid foundation for ...</td></tr>
+          <tr><td>取得巨大进步 / 重大突破</td><td class="en">make great progress in ... / achieve major breakthroughs in ...</td></tr>
+          <tr><td>出台一系列政策措施</td><td class="en">introduce (take) a series of policies (measures) to ...</td></tr>
+          <tr><td>满足人民的…需求</td><td class="en">meet people's growing needs for ...</td></tr>
+          <tr><td>位居世界前列 / 领先全球</td><td class="en">rank among the top in the world / lead the world in ...</td></tr>
+          <tr><td>高达 / 超过 / 占…比例</td><td class="en">reach up to ... / exceed (over) ... / account for ... percent of ...</td></tr>
+          <tr><td>远程医疗 / 电子档案 / 早期症状</td><td class="en">online medical services / digital health records / early signs of illness</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>三、四大高频主题基本表达（最稳妥、好拼写）</h2>
+
+      <h3>1. 科技、AI 与数字经济</h3>
+      <div>
+        <span class="pill">science and technology 科技</span>
+        <span class="pill">artificial intelligence (AI) 人工智能</span>
+        <span class="pill">independent innovation 自主创新</span>
+        <span class="pill">e-commerce 电子商务</span>
+        <span class="pill">mobile payment 移动支付</span>
+        <span class="pill">online platforms 线上平台</span>
+        <span class="pill">high-speed rail 高铁</span>
+        <span class="pill">space station 空间站</span>
+        <span class="pill">digital economy 数字经济</span>
+        <span class="pill">delivery / logistics network 物流网络</span>
+      </div>
+
+      <h3>2. 经济、基建与社会民生</h3>
+      <div>
+        <span class="pill">reform and opening-up 改革开放</span>
+        <span class="pill">high-quality development 高质量发展</span>
+        <span class="pill">rural areas / urban residents 农村/城市居民</span>
+        <span class="pill">farm products 农产品</span>
+        <span class="pill">living standards 生活水平</span>
+        <span class="pill">public services 公共服务</span>
+        <span class="pill">medical care / healthcare 医疗保健</span>
+        <span class="pill">aging population 人口老龄化</span>
+        <span class="pill">elderly care services 养老服务</span>
+        <span class="pill">higher education 高等教育</span>
+        <span class="pill">social harmony 社会和谐</span>
+      </div>
+
+      <h3>3. 生态环保与绿色能源</h3>
+      <div>
+        <span class="pill">green and low-carbon development 绿色低碳发展</span>
+        <span class="pill">sustainable development 可持续发展</span>
+        <span class="pill">clean / renewable energy 清洁/可再生能源</span>
+        <span class="pill">new energy vehicles (NEVs) 新能源汽车</span>
+        <span class="pill">solar / wind power 太阳能/风能</span>
+        <span class="pill">environmental protection 环境保护</span>
+        <span class="pill">reduce carbon emissions 减少碳排放</span>
+        <span class="pill">water resources 水资源</span>
+      </div>
+
+      <h3>4. 传统文化与精神美德</h3>
+      <div>
+        <span class="pill">traditional Chinese culture 中华传统文化</span>
+        <span class="pill">traditional virtues 传统美德</span>
+        <span class="pill">cultural confidence 文化自信</span>
+        <span class="pill">cultural exchange 文化交流</span>
+        <span class="pill">respecting the elderly 尊老</span>
+        <span class="pill">self-reliance 自强自立</span>
+        <span class="pill">shared belief / social consensus 社会共识</span>
+        <span class="pill">traditional festivals 传统节日</span>
+        <span class="pill">cultural products 文化产品</span>
+        <span class="pill">international influence 国际影响力</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>四、全卷考场时间节奏</h2>
+      <div class="pace">
+        <div>1. 写作<b>30 min</b>25m写+5m查</div>
+        <div>2. 听力<b>30 min</b>边听边涂</div>
+        <div>3. 仔细阅读<b>20 min</b>先题后文</div>
+        <div>4. 长篇匹配<b>15 min</b>双词核验</div>
+        <div>5. 翻译<b>25 min</b>降维意译</div>
+        <div>6. 选词填空<b>8 min</b>最后抢窄桶</div>
+      </div>
+    </section>
+  </div>
+
+  <footer>CET-6 考场技巧速查站 · 祝 15:00 考试顺利 550+</footer>
+</div>
+
+<script>
+function switchTab(id) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + id));
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  try { history.replaceState(null, '', '#' + id); } catch (e) {}
+}
+(function () {
+  var h = (location.hash || '').replace('#', '');
+  if (['listening', 'cloze', 'writing', 'translation'].indexOf(h) !== -1) switchTab(h);
+})();
+</script>
 </body>
 </html>
