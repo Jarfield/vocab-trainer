@@ -41,20 +41,21 @@
   .topbar h1 span { font-size: 0.74rem; font-weight: 500; color: #CBD5E1; }
   .tabs {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 6px;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
   }
   .tab-btn {
     border: 1px solid rgba(255,255,255,0.22);
     background: rgba(255,255,255,0.1);
     color: #E2E8F0;
-    font-size: 0.88rem;
+    font-size: 0.82rem;
     font-weight: 700;
-    padding: 8px 4px;
+    padding: 8px 2px;
     border-radius: 8px;
     cursor: pointer;
     transition: all 0.12s ease;
     font-family: inherit;
+    white-space: nowrap;
   }
   .tab-btn.active {
     background: #FFFFFF;
@@ -223,6 +224,7 @@
       <button class="tab-btn" data-tab="cloze" onclick="switchTab('cloze')">🧩 选词</button>
       <button class="tab-btn" data-tab="writing" onclick="switchTab('writing')">✍️ 作文</button>
       <button class="tab-btn" data-tab="translation" onclick="switchTab('translation')">🌏 翻译</button>
+      <button class="tab-btn" data-tab="rules" onclick="switchTab('rules')">📋 考场</button>
     </div>
   </div>
 </div>
@@ -582,6 +584,95 @@
     </section>
   </div>
 
+  <!-- ==================== TAB 5: 考场须知 ==================== -->
+  <div class="panel" id="panel-rules">
+
+    <section>
+      <h2>一、出门必带清单 & 严禁物品</h2>
+      <div class="box-teal">
+        <div class="box-title">必带物品（出门前逐项摸一遍）</div>
+        <ul>
+          <li><b>证件</b>：纸质<b>准考证</b> + <b>身份证原件</b> + 学生证/校园卡（按考点要求）。</li>
+          <li><b>听力设备</b>：<b>调频耳机 / 收音机</b> + <b>全新备用电池</b>（提前试好音，确认考场频道）。</li>
+          <li><b>文具</b>：<b>黑色 0.5mm 签字笔</b>（带 2 支防断墨）+ <b>2B 涂卡铅笔</b>（削好或配足铅芯）+ <b>橡皮</b> + 透明文具袋。</li>
+          <li><b>其他</b>：无计算/联网功能的指针手表（可选）、纸巾、撕掉标签的透明矿泉水（按考点要求放地上）。</li>
+        </ul>
+      </div>
+
+      <div class="box-red" style="margin-bottom:0;">
+        <div class="box-title">绝对禁止带入座位（否则直接按违规处理）</div>
+        <ul>
+          <li><b>手机、智能手表/手环、蓝牙耳机</b>：进场前必须<b>彻底关机（关掉闹钟！）</b>放到考场指定存包处，绝不能揣在口袋里。</li>
+          <li><b>涂改液、修正带、自带草稿纸</b>：均不可使用；写错直接用黑笔划掉，打草稿用试题册空白处即可。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>二、六级下午精确时间轴（14:40 – 17:25）</h2>
+      <table>
+        <thead>
+          <tr><th style="width:23%">时间段</th><th style="width:36%">该干什么</th><th>绝对不可以干什么</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>14:40 – 15:00</b></td>
+            <td>核验证件入场、对号入座、戴耳机调频试音。</td>
+            <td><b>15:00 后禁止入场</b>，务必提前到楼下！</td>
+          </tr>
+          <tr>
+            <td><b>15:00 – 15:10</b></td>
+            <td>下发答题卡 1、答题卡 2 与试题册；填涂姓名、准考证号、<b>粘贴条形码</b>，看试题册背面的注意事项。</td>
+            <td><b>严禁翻开试题册内页！</b>也不可提前动笔写作文！</td>
+          </tr>
+          <tr>
+            <td><b>15:10 – 15:40</b><br>（30 分钟）</td>
+            <td><b>Part I 写作</b>（写在<b>答题卡 1</b>）：<br>15:10–15:35 成文三段；15:35–15:40 专查拼写黑名单与语法。</td>
+            <td><b>严禁翻开试题册内页偷看听力或阅读题！</b>（被监考发现直接算违纪）</td>
+          </tr>
+          <tr>
+            <td><b>15:40 – 16:10</b><br>（30 分钟）</td>
+            <td><b>Part II 听力</b>（涂在<b>答题卡 1</b>）：<br>播 Directions 时速读 Q1–4，<b>全程边听边涂卡</b>，播完即刻停笔。</td>
+            <td><b>绝不留到最后再涂卡！</b>听力结束立刻收卡，没有补涂时间！</td>
+          </tr>
+          <tr>
+            <td><b>16:10 – 16:15</b><br>（5 分钟）</td>
+            <td>监考老师<b>回收答题卡 1</b>（写作 + 听力）。安静等待发令。</td>
+            <td><b>严禁继续涂卡/修改作文，严禁提前翻看或做阅读/翻译！</b></td>
+          </tr>
+          <tr>
+            <td><b>16:15 – 17:25</b><br>（共 70 分钟）</td>
+            <td><b>Part III 阅读 + Part IV 翻译</b>（全在<b>答题卡 2</b>，自由分配）：<br>
+              • <b>16:15 – 16:35</b> 仔细阅读（20m，2分/题）<br>
+              • <b>16:35 – 16:50</b> 长篇匹配（15m，1分/题）<br>
+              • <b>16:50 – 17:15</b> 翻译（25m，写完查单三/被动）<br>
+              • <b>17:15 – 17:23</b> 选词填空（8m，先抢窄桶）<br>
+              • <b>17:23 – 17:25</b> 核对涂卡无漏题、无错行！
+            </td>
+            <td><b>不要先做选词填空！</b>避免 0.5 分题拖垮 2 分精读与翻译时间。</td>
+          </tr>
+          <tr>
+            <td><b>17:25</b></td>
+            <td>铃响立刻停笔，放平答题卡 2 与试题册，清点无误后离场。</td>
+            <td><b>铃响后绝不再写一个字或补涂一格！</b>（延时作答算违纪）</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>三、容易忽略的 4 个考场小细节</h2>
+      <div class="box-warn" style="margin-bottom:0;">
+        <ul>
+          <li><b>条形码别贴歪/漏贴</b>：六级多题多卷，机器全靠答题卡 1 上的条形码识别你的试卷类型，贴完用手压平确认。</li>
+          <li><b>作文与翻译写对答题卡</b>：<b>作文 + 听力 = 答题卡 1</b>；<b>阅读（26–55）+ 翻译 = 答题卡 2</b>，千万别写串位置！</li>
+          <li><b>作文首句</b>：题目给定首句时，抄在答题卡 1 作文区第一行开头，不要写多余标题（除非题目明确要求）。</li>
+          <li><b>涂卡防串行</b>：每做完一个大题（如 46–55、36–45）立刻核对题号涂完对应 10 题，绝不把 30 道阅读全攒到最后涂。</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
   <footer>CET-6 考场技巧速查站 · 祝 15:00 考试顺利 550+</footer>
 </div>
 
@@ -594,7 +685,7 @@ function switchTab(id) {
 }
 (function () {
   var h = (location.hash || '').replace('#', '');
-  if (['listening', 'cloze', 'writing', 'translation'].indexOf(h) !== -1) switchTab(h);
+  if (['listening', 'cloze', 'writing', 'translation', 'rules'].indexOf(h) !== -1) switchTab(h);
 })();
 </script>
 </body>
