@@ -9,9 +9,16 @@
 
   const BUILTIN_PAPERS = [
     { id: "cet6_2026_06_1", label: "2026年6月六级真题（第1套）" },
+    { id: "cet6_2026_06_2", label: "2026年6月六级真题（第2套）" },
     { id: "cet6_2025_12_1", label: "2025年12月六级真题（第1套）" },
+    { id: "cet6_2025_12_2", label: "2025年12月六级真题（第2套）" },
     { id: "cet6_2025_06_1", label: "2025年6月六级真题（第1套）" },
-    { id: "cet6_2024_12_1", label: "2024年12月六级真题（第1套）" }
+    { id: "cet6_2024_12_1", label: "2024年12月六级真题（第1套）" },
+    { id: "cet6_2024_06_1", label: "2024年6月六级真题（第1套）" },
+    { id: "cet6_2023_12_1", label: "2023年12月六级真题（第1套）" },
+    { id: "cet6_2023_06_1", label: "2023年6月六级真题（第1套）" },
+    { id: "cet6_2022_12_1", label: "2022年12月六级真题（第1套）" },
+    { id: "cet6_2022_06_1", label: "2022年6月六级真题（第1套）" }
   ];
 
   const SECTIONS = [
@@ -1225,7 +1232,10 @@
   function getDefaultAudioUrlForPaper(paper) {
     if (!paper) return "";
     if (paper.audioUrl) return paper.audioUrl;
-    if (paper.audioFile) return `audio/${paper.audioFile}`;
+    if (paper.audioFile) {
+      if (/^https?:\/\//i.test(paper.audioFile)) return paper.audioFile;
+      return `audio/${paper.audioFile}`;
+    }
     return "";
   }
 
@@ -1799,7 +1809,7 @@
               <option value="1" selected>1.0x 原速</option>
               <option value="1.15">1.15x 强化</option>
             </select>
-          ` : `<div class="audio-meta">该自定义试卷未内置音频，可点击右侧加载本地 MP3</div>`}
+          ` : `<div class="audio-meta">该试卷暂未内置音频，可点击右侧加载本地 MP3</div>`}
           <label class="audio-drop">
             📂 替换本地 MP3
             <input type="file" accept="audio/*" style="display:none;" onchange="onPickAudioFile(this)">
