@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CET-6 备考工作台 · 刷词 / 刷卷 / 技巧</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(160deg, #0F172A 0%, #1B365D 55%, #0F2942 100%);
+    color: #F8FAFC;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+  }
+  .wrap { width: 100%; max-width: 920px; }
+  header { text-align: center; margin-bottom: 28px; }
+  header h1 { font-size: 1.7rem; font-weight: 800; letter-spacing: 0.4px; margin-bottom: 8px; }
+  header p { font-size: 0.92rem; color: #CBD5E1; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .card {
+    background: rgba(255, 255, 255, 0.97);
+    color: #0F172A;
+    border-radius: 16px;
+    padding: 22px 20px 20px;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+    border: 2px solid transparent;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.36);
+  }
+  .card.c-vocab:hover { border-color: #38BDF8; }
+  .card.c-exam:hover  { border-color: #34D399; }
+  .card.c-tips:hover  { border-color: #FBBF24; }
+
+  .icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.55rem;
+    margin-bottom: 14px;
+  }
+  .c-vocab .icon { background: #E0F2FE; }
+  .c-exam  .icon { background: #D1FAE5; }
+  .c-tips  .icon { background: #FEF3C7; }
+
+  .card h2 { font-size: 1.18rem; font-weight: 800; color: #0F172A; margin-bottom: 8px; }
+  .card p { font-size: 0.87rem; color: #475569; line-height: 1.6; flex: 1; margin-bottom: 14px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .tag {
+    font-size: 0.74rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #F1F5F9;
+    color: #334155;
+  }
+  .enter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.9rem;
+    font-weight: 700;
+    padding: 10px 14px;
+    border-radius: 10px;
+    color: #FFFFFF;
+  }
+  .c-vocab .enter { background: #0284C7; }
+  .c-exam  .enter { background: #059669; }
+  .c-tips  .enter { background: #D97706; }
+
+  .quick-bar {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .q-link {
+    text-decoration: none;
+    color: #E2E8F0;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    transition: background 0.12s;
+  }
+  .q-link:hover { background: rgba(255, 255, 255, 0.2); color: #fff; }
+
+  footer {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 0.78rem;
+    color: #94A3B8;
+  }
+
+  @media (max-width: 760px) {
+    .grid { grid-template-columns: 1fr; gap: 14px; }
+    header h1 { font-size: 1.4rem; }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>CET-6 英语备考工作台</h1>
+      <p>刷词 · 刷卷 · 考场技巧三合一入口，点击直接进入</p>
+    </header>
+
+    <div class="grid">
+      <a class="card c-vocab" href="index.html">
+        <div class="icon">⚡</div>
+        <h2>刷词训练</h2>
+        <p>3 秒高频快测 + Learn 学习闭环，内置六级、四级、中小学及《考前冲刺·选词 200 词》独立词库，支持账号云同步。</p>
+        <div class="tags">
+          <span class="tag">考前冲刺词书</span>
+          <span class="tag">多词库切换</span>
+          <span class="tag">云端同步</span>
+        </div>
+        <div class="enter"><span>进入刷词</span><span>→</span></div>
+      </a>
+
+      <a class="card c-exam" href="exam.html">
+        <div class="icon">📝</div>
+        <h2>线上刷卷</h2>
+        <p>内置近五年（2022–2026）11 套完整六级真题，自动加载听力与断句波形，支持划线关联题号、日夜模式与 AI 分模块精批。</p>
+        <div class="tags">
+          <span class="tag">近五年 11 套</span>
+          <span class="tag">自动听力波形</span>
+          <span class="tag">AI 考后复盘</span>
+        </div>
+        <div class="enter"><span>进入刷卷</span><span>→</span></div>
+      </a>
+
+      <a class="card c-tips" href="sprint.html">
+        <div class="icon">🎯</div>
+        <h2>考试技巧</h2>
+        <p>考前极速速查站：顶部一键切换听力抓点与排重、选词缩池五步法、作文万能句式、零生词翻译骨架与考场时间须知。</p>
+        <div class="tags">
+          <span class="tag">听力/选词技巧</span>
+          <span class="tag">作文/翻译句式</span>
+          <span class="tag">考场须知</span>
+        </div>
+        <div class="enter"><span>进入技巧</span><span>→</span></div>
+      </a>
+    </div>
+
+    <div class="quick-bar">
+      <a class="q-link" href="index.html?book=sprint_cloze">🔥 选词 200 热词冲刺</a>
+      <a class="q-link" href="sprint.html#listening">🎧 听力速查</a>
+      <a class="q-link" href="sprint.html#cloze">🧩 选词缩池</a>
+      <a class="q-link" href="sprint.html#writing">✍️ 作文 6 句</a>
+      <a class="q-link" href="sprint.html#translation">🌏 翻译骨架</a>
+      <a class="q-link" href="sprint.html#rules">📋 考场时间表</a>
+    </div>
+
+    <footer>CET-6 备考工作台 · 所有进度自动保存在本地与云端</footer>
+  </div>
+</body>
+</html>
