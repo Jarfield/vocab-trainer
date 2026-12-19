@@ -1,0 +1,628 @@
+window.__CET6_EXAMS__ = window.__CET6_EXAMS__ || {};
+window.__CET6_EXAMS__["cet6_2023_06_2"] = {
+  "id": "cet6_2023_06_2",
+  "title": "2023年6月六级真题（第2套）",
+  "audioFile": "cet6-2023-06-set-02.mp3",
+  "audioUrl": "https://catteacher0515.github.io/cet6-download/audio/2023/06/cet6-2023-06-set-02.mp3",
+  "writing": {
+    "directions": "For this part, you are allowed 30 minutes to write an essay that begins with the sentence “When faced with differing opinions, we should try to reach agreement through friendly discussion and reasonable argument.” You can make comments, cite examples or use your personal experiences to develop your essay. You should write at least 150 words but no more than 200 words.",
+    "minWords": 150,
+    "maxWords": 200,
+    "sample": ""
+  },
+  "listening": {
+    "groups": [
+      {
+        "section": "A",
+        "label": "Section A · 长对话 1",
+        "range": "Q1–Q4",
+        "directions": "In this section, you will hear two long conversations. At the end of each conversation, you will hear four questions. Both the conversation and the questions will be spoken only once. After you hear a question, you must choose the best answer from the four choices marked A), B), C) and D). Then mark the corresponding letter on Answer Sheet 1 with a single line through the centre.",
+        "prompt": "Questions 1 to 4 are based on the conversation you have just heard.",
+        "questions": [
+          {
+            "num": 1,
+            "options": {
+              "A": "She is attracted to the beauty of modern buildings.",
+              "B": "She is preoccupied with her dream to be an architect.",
+              "C": "She is influenced by her father who teaches architecture.",
+              "D": "She is drawn to its integration of design and engineering."
+            }
+          },
+          {
+            "num": 2,
+            "options": {
+              "A": "Through hard work.",
+              "B": "With the professor’s help.",
+              "C": "By studying the subject online.",
+              "D": "By taking prerequisite courses."
+            }
+          },
+          {
+            "num": 3,
+            "options": {
+              "A": "It is groundbreaking.",
+              "B": "It is long-lasting.",
+              "C": "It is immaterial.",
+              "D": "It is immortal."
+            }
+          },
+          {
+            "num": 4,
+            "options": {
+              "A": "Economics.",
+              "B": "Philosophy.",
+              "C": "Computer science.",
+              "D": "Western art."
+            }
+          }
+        ]
+      },
+      {
+        "section": "A",
+        "label": "Section A · 长对话 2",
+        "range": "Q5–Q8",
+        "directions": "In this section, you will hear two long conversations. At the end of each conversation, you will hear four questions. Both the conversation and the questions will be spoken only once. After you hear a question, you must choose the best answer from the four choices marked A), B), C) and D). Then mark the corresponding letter on Answer Sheet 1 with a single line through the centre.",
+        "prompt": "Questions 5 to 8 are based on the conversation you have just heard.",
+        "questions": [
+          {
+            "num": 5,
+            "options": {
+              "A": "He has occasionally been harassed by his fans.",
+              "B": "He has been guarded by a discreet assistant.",
+              "C": "He is well known to the public.",
+              "D": "He is a famous football coach."
+            }
+          },
+          {
+            "num": 6,
+            "options": {
+              "A": "Serve as a personal assistant.",
+              "B": "Play a key role in Real Madrid.",
+              "C": "Run common daily chores for the woman.",
+              "D": "Help promote Mr. Sanchez’s public profile."
+            }
+          },
+          {
+            "num": 7,
+            "options": {
+              "A": "He is honest and always tells the truth.",
+              "B": "He once worked part-time in university.",
+              "C": "He cares little about his working hours.",
+              "D": "He has little previous work experience."
+            }
+          },
+          {
+            "num": 8,
+            "options": {
+              "A": "He has a strong ability to connect with people.",
+              "B": "He has a high proficiency in several languages.",
+              "C": "He has a sound knowledge of sports consultancy.",
+              "D": "He has a natural capacity to cooperate with others."
+            }
+          }
+        ]
+      },
+      {
+        "section": "B",
+        "label": "Section B · 短文 1",
+        "range": "Q9–Q11",
+        "directions": "In this section, you will hear two passages. At the end of each passage, you will hear three or four questions. Both the passage and the questions will be spoken only once. After you hear a question, you must choose the best answer from the four choices marked A), B), C) and D). Then mark the corresponding letter on Answer Sheet 1 with a single line through the centre.",
+        "prompt": "Questions 9 to 11 are based on the passage you have just heard.",
+        "questions": [
+          {
+            "num": 9,
+            "options": {
+              "A": "They bring more benefits to young people",
+              "B": "They require less supervision and training.",
+              "C": "They are more suitable to young people.",
+              "D": "They have fewer rules and pressures."
+            }
+          },
+          {
+            "num": 10,
+            "options": {
+              "A": "They prevent kids from enjoying adventure sports.",
+              "B": "They help kids guard against any possible injuries.",
+              "C": "They rob kids of the chance to cultivate their courage",
+              "D": "They deprive kids of the opportunity to develop team spirit."
+            }
+          },
+          {
+            "num": 11,
+            "options": {
+              "A": "Help them take up these sports when they are more mature.",
+              "B": "Let them participate in some less risky outdoor activities.",
+              "C": "Ask them to try some forms of indoor sports.",
+              "D": "Introduce them to these sports step by step."
+            }
+          }
+        ]
+      },
+      {
+        "section": "B",
+        "label": "Section B · 短文 2",
+        "range": "Q12–Q15",
+        "directions": "In this section, you will hear two passages. At the end of each passage, you will hear three or four questions. Both the passage and the questions will be spoken only once. After you hear a question, you must choose the best answer from the four choices marked A), B), C) and D). Then mark the corresponding letter on Answer Sheet 1 with a single line through the centre.",
+        "prompt": "Questions 12 to 15 are based on the passage you have just heard.",
+        "questions": [
+          {
+            "num": 12,
+            "options": {
+              "A": "Consumers often have a craving for the latest model.",
+              "B": "Such products tend to comprise parts that are irreplaceable.",
+              "C": "Tech firms intentionally design products to have short lifespans.",
+              "D": "Manufacturers use effective strategies to promote fancier products."
+            }
+          },
+          {
+            "num": 13,
+            "options": {
+              "A": "Indicate the competitiveness of their products.",
+              "B": "List a repairability score of their products.",
+              "C": "Specify the major parts of their products.",
+              "D": "Detail the life cycle of their products."
+            }
+          },
+          {
+            "num": 14,
+            "options": {
+              "A": "Take the initiative to reduce electronic waste.",
+              "B": "Take due caution in upgrading their products.",
+              "C": "Invest in constructing more recycling facilities.",
+              "D": "Substitute all toxic substances with non-toxic ones."
+            }
+          },
+          {
+            "num": 15,
+            "options": {
+              "A": "It can be solved.",
+              "B": "It is certain to worsen.",
+              "C": "It will be fixed by tech companies.",
+              "D": "It is unavoidable in the long run."
+            }
+          }
+        ]
+      },
+      {
+        "section": "C",
+        "label": "Section C · 讲座 1",
+        "range": "Q16–Q18",
+        "directions": "In this section, you will hear three recordings of lectures or talks followed by three or four questions. The recordings will be played only once. After you hear a question, you must choose the best answer from the four choices marked A), B), C) and D). Then mark the corresponding letter on Answer Sheet 1 with a single line through the centre.",
+        "prompt": "Questions 16 to 18 are based on the recording you have just heard.",
+        "questions": [
+          {
+            "num": 16,
+            "options": {
+              "A": "How internet monitoring can be implemented.",
+              "B": "How to encourage productive internet surfing.",
+              "C": "How cyberloafing affects overall productivity.",
+              "D": "How to prevent employees from cyberloafing."
+            }
+          },
+          {
+            "num": 17,
+            "options": {
+              "A": "Cyberloafing is a sign of workers’ laziness.",
+              "B": "Cyberloafing may relieve employees of stress.",
+              "C": "Employee engagement is closely related to job satisfaction.",
+              "D": "Overuse of social media may lead to decline in productivity."
+            }
+          },
+          {
+            "num": 18,
+            "options": {
+              "A": "Taking mini-breaks means better job performance.",
+              "B": "Cyberloafing generally does more harm than good.",
+              "C": "Worker turnover is linked to the time allowed for cyberloafing.",
+              "D": "Employees who indulge in internet surfing are most likely to quit."
+            }
+          }
+        ]
+      },
+      {
+        "section": "C",
+        "label": "Section C · 讲座 2",
+        "range": "Q19–Q21",
+        "directions": "In this section, you will hear three recordings of lectures or talks followed by three or four questions. The recordings will be played only once. After you hear a question, you must choose the best answer from the four choices marked A), B), C) and D). Then mark the corresponding letter on Answer Sheet 1 with a single line through the centre.",
+        "prompt": "Questions 19 to 21 are based on the recording you have just heard.",
+        "questions": [
+          {
+            "num": 19,
+            "options": {
+              "A": "There were no wooden buildings.",
+              "B": "There were environmental problems.",
+              "C": "There were no trees.",
+              "D": "There were few settlers."
+            }
+          },
+          {
+            "num": 20,
+            "options": {
+              "A": "He served as chairman of the Nebraska State Board of Agriculture.",
+              "B": "He urged the state to start the Nebraska State Gardening Society.",
+              "C": "He engaged himself in a large number of aesthetic projects.",
+              "D": "He founded a newspaper and used it to promote his ideas."
+            }
+          },
+          {
+            "num": 21,
+            "options": {
+              "A": "A special prize was awarded to Julius Morton.",
+              "B": "One million trees were planted throughout Nebraska.",
+              "C": "The state government declared it the official Arbor Day.",
+              "D": "Nebraska earned the nickname “the Tree Planters State”."
+            }
+          }
+        ]
+      },
+      {
+        "section": "C",
+        "label": "Section C · 讲座 3",
+        "range": "Q22–Q25",
+        "directions": "In this section, you will hear three recordings of lectures or talks followed by three or four questions. The recordings will be played only once. After you hear a question, you must choose the best answer from the four choices marked A), B), C) and D). Then mark the corresponding letter on Answer Sheet 1 with a single line through the centre.",
+        "prompt": "Questions 22 to 25 are based on the recording you have just heard.",
+        "questions": [
+          {
+            "num": 22,
+            "options": {
+              "A": "They spread across Europe and Asia in a few decades.",
+              "B": "They lived mostly in Africa for about 200,000 years.",
+              "C": "They preferred to live in Europe rather than in Asia.",
+              "D": "They moved out of Africa about 60,000 years ago."
+            }
+          },
+          {
+            "num": 23,
+            "options": {
+              "A": "The discovery of two modern human teeth in China.",
+              "B": "The traces of human migration out of Africa to Asia.",
+              "C": "The human fossils discovered most recently in Africa.",
+              "D": "The Luna cave in Guangxi Zhuang Autonomous Region."
+            }
+          },
+          {
+            "num": 24,
+            "options": {
+              "A": "There must have been some reason for human migration.",
+              "B": "There have been changes in animals’ living conditions.",
+              "C": "Humans adapted themselves to the environment there.",
+              "D": "Humans had access to abundant food sources there."
+            }
+          },
+          {
+            "num": 25,
+            "options": {
+              "A": "How humans settled down on the Arabian Peninsula.",
+              "B": "When modern humans started to disperse out of Africa.",
+              "C": "What path modern humans took to migrate out of Africa.",
+              "D": "Why fresh water is so important for human survival."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "reading": {
+    "sectionA": {
+      "directions": "In this section, there is a passage with ten blanks. You are required to select one word for each blank from a list of choices given in a word bank following the passage. Read the passage through carefully before making your choices. Each choice in the bank is identified by a letter. Please mark the corresponding letter for each item on Answer Sheet 2 with a single line through the centre. You may not use any of the words in the bank more than once.",
+      "paragraphs": [
+        "You might not know yourself as well as you think. According to a new study, people are ___26___",
+        "accurate judges of only some of their behaviors. While most previous studies on how well people know themselves have been done on long-term personality traits, this new study ___27___ how well people understand how they are acting from one moment to the next. Researchers asked participants to wear audio recorders that automatically ___28___ every 9.5 minutes between 7 a.m. and 2 a.m. to record ___30___ seconds of audio. These participants were then emailed surveys four times a day asking them to ___29___",
+        "how outgoing, agreeable, or conscientious they were during a particular hour of the day. The study used data from 248 participants, all of whom answered questions about their behavior for two 30 weeks and wore the audio device for one of those weeks. Six laboratory assistants rated each participant’s audio clips to see how their observations compared with people’s ___31___ of themselves. The six assistants were generally in agreement with one another about how the people they were observing acted. Further, participants’ ratings of their own behaviors agreed with observers’ for how outgoing and how conscientious they were being. But the agreement between participants and outside observers was much smaller for agreeableness. Some of this ___32___",
+        "could be because the observers used only audio clips, and thus could not read ___33___ like body language, but there are ___34___ other explanations, as people should be able to hear when a participant is being kind versus being rude. The weak agreement between how participants thought they were acting and what observers heard could be because people would rather ___35___ rude behavior."
+      ],
+      "wordBank": {
+        "A": "activated",
+        "B": "articulates",
+        "C": "assessment",
+        "D": "consecutive",
+        "E": "cues",
+        "F": "deny",
+        "G": "discrepancy",
+        "H": "probably",
+        "I": "probes",
+        "J": "random",
+        "K": "recall",
+        "L": "relatively",
+        "M": "saturated",
+        "N": "symptoms",
+        "O": "terminate"
+      }
+    },
+    "sectionB": {
+      "directions": "In this section, you are going to read a passage with ten statements attached to it. Each statement contains information given in one of the paragraphs. Identify the paragraph from which the information is derived. You may choose a paragraph more than once.",
+      "title": "Each paragraph is marked with a letter. Answer the questions by marking the corresponding letter on Answer Sheet 2. Why We Need Tiny Colleges",
+      "paragraphs": [
+        {
+          "label": "A",
+          "text": "We’re experiencing the rebirth of smallness. Farmers markets, tiny homes, and brew pubs all exemplify our love of smallness. So do charter schools, coffee shops, and local bookstores. Small is often (but not always) more affordable, healthier, and sustainable, but its finest characteristic, the one that turns charm into love, is that going small allows us to be more fully who we are."
+        },
+        {
+          "label": "B",
+          "text": "In higher education the trend is mostly in the opposite direction: Universities with 20,000 or 30,000 students are considered “mid-sized”. The nation’s largest university, Arizona State University, has 80,000 students on campus and aims to enroll another 100,000 students online. At the other end of the spectrum is a handful of colleges that have fewer than a hundred students on campus and no online courses: colleges such as Sterling College, Thomas More College of Liberal Arts, and Deep Springs College. These colleges are so small that they can only be called “tiny.”"
+        },
+        {
+          "label": "C",
+          "text": "Tiny colleges focus not just on a young person’s intellect, but on the young person as a whole. Equally important, tiny colleges ask, “How can education contribute to human flourishing and the well-being of the world?” And they shape a college experience to address that question. They replace concerns about institutional growth with attention to the growth of students as fully developed participants in their communities."
+        },
+        {
+          "label": "D",
+          "text": "I’ve had the privilege of teaching at three different institutions of higher learning during my career — a small liberal arts college and two mid-sized public universities. I’ve also been profoundly disappointed in each of these institutions, and in many of my colleagues, especially when it comes to helping students and preparing them for the many responsibilities of adulthood. Administrators focus on the business of running a university, and most faculty focus on their scholarship and teaching their discipline. Little deliberate attention is given to how students mature as individuals and social beings."
+        },
+        {
+          "label": "E",
+          "text": "Having just retired from teaching at a public university, I’m now returning to my hometown of Flagstaff, Arizona, to establish a tiny college — Flagstaff College. I’m convinced there’s a need for another type of education, one devoted to helping students come into their own and into this beautiful and troubled world. Young people need an education that will provide them with meaning, hope, courage, and passion, as well as information and skills. Large institutions, I believe, are particularly ill-suited to this type of education."
+        },
+        {
+          "label": "F",
+          "text": "There’s no “best of” list when it comes to tiny colleges, at least not yet. But around the country people are creating new colleges that provide an alternative to small liberal arts colleges, large public universities, and online education."
+        },
+        {
+          "label": "G",
+          "text": "With only 26 students, Deep Springs is the smallest college in the country and, quite likely, the most atypical (非典型的). Located on a working cattle ranch on the California-Nevada border, Deep Springs is a private, residential, two-year college for men, committed to educating students for “a life of service to humanity.” Founded by the electricity tycoon (大亨) L. L. Nunn in 1917, Deep Springs’ “curriculum” revolves around academics, labor, and self-governance. In addition to their courses, students are charged with running the 155-acre ranch and overseeing the functioning of the college. Students chair both the admissions and the curriculum committees."
+        },
+        {
+          "label": "H",
+          "text": "“Living in close community with one’s teachers and fellow students, and being forced to take on adult responsibilities, makes for one’s growth as a person,” says William Hunt, who graduated last year. “To exist for very long in a community like that, you have to get over the question of whether you’re sufficiently talented or principled and get started worrying about how you can stretch yourself and your peers, how much you can manage to learn with them.”"
+        },
+        {
+          "label": "I",
+          "text": "Sterling College, in Craftsbury Common, Vermont, is also very small — fewer than 100 students. Unlike Deep Springs, Sterling focuses its curriculum on environmental and social justice issues, but like Deep Springs it places a high value on personal responsibility and manual labor. According to its catalog, a college education at Sterling combines “rigorous academics, roll-up-your-sleeves challenges, and good old hard work.”"
+        },
+        {
+          "label": "J",
+          "text": "The average tuition at a small liberal-arts college is $30,000 to $40,000 a year, not including the cost of living on campus, as compared to $8,000 to $10,000 a year for tuition alone at a public university. Of the tiny colleges, only Deep Springs doesn’t charge tuition or room and board; students pay only for books and the cost of traveling to and from college. If tiny schools are to become a player on the higher education scene, they will need to find a way to be truly affordable."
+        },
+        {
+          "label": "K",
+          "text": "Doing so may not be that difficult so long as they do not pattern themselves too closely on existing norms. We’ve come to believe that a good college should have many academic programs and excellent facilities, posh (豪华的) dorms, an array of athletic programs, and a world-class student activity center. Imagine a good college without a climbing wall! We also have accepted the idea that college presidents, and their many vice-presidents, should be paid like their counterparts in the business world and that higher education requires an elaborate, up-to-date technology infrastructure. All of this drives up the cost of education."
+        },
+        {
+          "label": "L",
+          "text": "The “trick” to making tiny colleges affordable, if that’s the right word, is simplicity. At its core, education is a human-to-human interaction. Reflecting on his own college education, President Garfield once commented that an ideal college would consist of nothing more than the legendary teacher Mark Hopkins on one end of a log and a student on the other. The economics of a tiny college, in other words, might be similar to that of a tiny house. Because it is small, a tiny house costs less to build and less to furnish, insure, and maintain. But the economic benefits of a small house don’t end there. Tiny homes discourage homeowners from buying stuff that they really don’t need, because there’s no place to put it."
+        },
+        {
+          "label": "M",
+          "text": "I’m a late convert to the idea of tiny colleges, and I fully understand the need for many diverse types of educational institutions. Academic research and job training are important, but tiny colleges aren’t suited for either. The educational needs of a complex society are themselves complex, and no single model can meet all of these needs. But I’m now convinced there’s an educational need that’s now going almost completely unmet: namely, the need to help young people transition into adulthood. Tiny colleges can do this better than any other type of educational institution."
+        },
+        {
+          "label": "N",
+          "text": "The ultimate justification for a tiny college is the conviction that each of us comes into our full humanity by close interaction with those who know and care for us, and that one of the basic purposes of higher education is social. Although we give lip service to the idea that a college education will make us better people, when all’s said and done, we think of higher education primarily in economic terms. We’ve come to think of higher education as a means to make a living rather than make a life. We’ve also come to see higher education as a private good rather than a public one. Tiny colleges are not the answer to all of our educational requirements, but they’re an answer to one of our most basic educational necessities: the need to produce thoughtful, engaged, and compassionate human beings."
+        }
+      ],
+      "statements": [
+        {
+          "num": 36,
+          "text": "One tiny American college situated on a cattle farm is devoted to educating students to serve mankind throughout their lives."
+        },
+        {
+          "num": 37,
+          "text": "Much to the author’s disappointment, the three institutions of higher learning where she taught largely ignore students’ growth as social beings."
+        },
+        {
+          "num": 38,
+          "text": "Tiny colleges must be made affordable in order to play a role in higher education."
+        },
+        {
+          "num": 39,
+          "text": "According to a recent graduate from a tiny college, living together with faculty and fellow students is conducive to a student’s growth as a person."
+        },
+        {
+          "num": 40,
+          "text": "Rather than going small, most American universities are trying to go big."
+        },
+        {
+          "num": 41,
+          "text": "In a certain tiny college, rigorous academic work and traditional manual labor are integrated."
+        },
+        {
+          "num": 42,
+          "text": "Tiny colleges focus on educating students to become well-rounded citizens instead of seeking their own expansion."
+        },
+        {
+          "num": 43,
+          "text": "The essence of education lies in the interaction between people."
+        },
+        {
+          "num": 44,
+          "text": "After her retirement, the author has decided to set up a tiny college in her hometown."
+        },
+        {
+          "num": 45,
+          "text": "Tiny colleges are justified as it is believed that our growth into full humanity comes through interaction with people near and dear to us."
+        }
+      ]
+    },
+    "sectionC": {
+      "directions": "There are 2 passages in this section. Each passage is followed by some questions or unfinished statements. For each of them there are four choices marked A), B), C) and D). You should decide on the best choice and mark the corresponding letter on Answer Sheet 2 with a single line through the centre.",
+      "passages": [
+        {
+          "label": "Passage One",
+          "range": "Q46–Q50",
+          "paragraphs": [
+            "If you’re someone who has turned to snacking on junk food more in the pandemic (大流行病）， you’re not alone. Investigative reporter Michael Moss says processed food is engineered to hook you, not unlike alcohol, cigarettes, or other harmful substances. His 2013 book, Salt Sugar Fat, explored food companies’ aggressive marketing of those products and their impact on our health. In his new book, Hooked, Moss updates the food giants’ efforts to keep us eating what they serve, and how they’re responding to complaints from consumers and health advocates. Processed food is inexpensive, it’s legal, and it’s everywhere. Companies’ advertising is cueing us to",
+            "remember those products and we want those products constantly. So the food environment is one of those key things that makes food even more problematic for so many people. Memory, nostalgia (怀旧) in particular, plays a big role in the foods we crave. Soda companies discovered that if they put a soda in the hands of a child when they’re at a ball game with their parents, that soda will forever be associated with that joyous moment. Later in life, when that child wants to experience a joyous moment, they’re going to think of soda. Many people seek comfort in the snacks they remember from childhood. Moss examines the way companies capitalize on our memories, cravings and brain chemistry to keep us snacking. One of the reasons I came to think that some of these food products are even more powerful, more troublesome than drugs can be is memory. What we eat is all about memory.",
+            "And we begin forming memories for food at a really early age. And we keep those memories for a lifetime. Knowing this, the food industry spends lots of time trying to shape the memories that we have for their products. One of the features of addiction that scientists studying drug addiction discovered back in the 1990s was that the faster a substance hits the brain, the more apt we are as a result to act impulsively.",
+            "There’s nothing faster than food in its ability to hit the brain. For Moss, this puts the notion of “fast food” in an entirely new light as this isn’t limited to fast food chains — almost 90% of food products in grocery stores are processed foods. Everything in the industry is about speed, from manufacturing to packaging. Overall, Moss outlines the industry’s dependence on making their products inexpensive, super delicious, and incredibly convenient for consumers. Now that more and more people care about what they put in their bodies and are wanting to eat healthier, these companies are finding it really difficult to meet that new demand because of their own addiction to making these convenience foods."
+          ],
+          "questions": [
+            {
+              "num": 46,
+              "stem": "In what way does Michael Moss think processed food is comparable to alcohol and cigarettes?",
+              "options": {
+                "A": "They are all addictive.",
+                "B": "They are all necessary evils.",
+                "C": "They are all engineered to be enjoyed.",
+                "D": "They are all in increasingly great demand."
+              }
+            },
+            {
+              "num": 47,
+              "stem": "What does the author say plays a key role in the foods we crave?",
+              "options": {
+                "A": "The food environment.",
+                "B": "Aggressive marketing.",
+                "C": "Convenience",
+                "D": "Memory."
+              }
+            },
+            {
+              "num": 48,
+              "stem": "What do food companies do to capitalize on consumers’ association with their food products?",
+              "options": {
+                "A": "They strive to influence how consumers remember their products.",
+                "B": "They attempt to use consumers’ long-term memories to promote addiction.",
+                "C": "They try to exploit consumers’ memories for their products as early as possible.",
+                "D": "They endeavor to find what consumers remember about their products."
+              }
+            },
+            {
+              "num": 49,
+              "stem": "How does the food industry operate from manufacturing to packaging, according to Moss?",
+              "options": {
+                "A": "Placing the idea of fast food in an entirely new light.",
+                "B": "Setting no limit to the number of fast food chains.",
+                "C": "Focusing on how quickly the work is done.",
+                "D": "Prioritizing the quality of their products."
+              }
+            },
+            {
+              "num": 50,
+              "stem": "Why are companies finding it difficult to satisfy consumers’ demand for healthier food products?",
+              "options": {
+                "A": "They think speed of production outweighs consumers’ health.",
+                "B": "They believe their industry would perish without fast foods.",
+                "C": "They have to strike a balance between taste and nutrition.",
+                "D": "They are hooked on manufacturing convenience foods."
+              }
+            }
+          ]
+        },
+        {
+          "label": "Passage Two",
+          "range": "Q51–Q55",
+          "paragraphs": [
+            "Chimpanzees (黑猩猩), human beings’ closest animal relatives, share up to 98% of our genes. Yet humans and chimpanzees lead very different lives. Fewer than 300,000 wild chimpanzees live in a few forested corners of Africa today, while humans have colonized every corner of the globe. At more than 7 billion, human population dwarfs that of nearly all other mammals — despite our physical weaknesses. What could account for our species’ incredible evolutionary successes? One obvious answer is our big brains.",
+            "It could be that our raw intelligence gave us an unprecedented ability to think outside the box, innovating solutions to thorny problems as people migrated across the globe. But a growing number of cognitive scientists and anthropologists (人类学家) are rejecting that explanation. They think that, rather than making our living as innovators, we survive and thrive precisely because we don’t think for ourselves. Instead, people cope with challenging climates and ecological contexts by carefully copying others. In a famous study, psychologists Victoria Horner and Andrew Whiten showed two groups of test subjects — children and chimpanzees — a mechanical box with a treat inside. In one condition, the box was opaque, while in the other it was transparent. The experimenters demonstrated how to open the box to retrieve the treat, but they also included the irrelevant step of tapping on the box with a stick.",
+            "Oddly, the children carefully copied all the steps to open the box, even when they could see that the stick had no practical effect. That is, they copied irrationally: Instead of doing only what was necessary to get their reward, children slavishly imitated every action they’d witnessed. Of course, that study only included three- and four-year-olds. But additional research has shown that older children and adults are even more likely to mindlessly copy others’ actions, and infants are less likely to over-imitate — that is, to precisely copy even impractical actions. By contrast, chimpanzees in the study only over-imitated in the opaque condition. In the transparent condition — where they saw that the stick was mechanically useless — they ignored that step entirely.",
+            "Other research has since supported these findings. When it comes to copying, chimpanzees are more rational than human children or adults. Where does the seemingly irrational human preference for over-imitation come from? Anthropologist Joseph Henrich points out that people around the world rely on technologies that are often so complex that no one can learn them rationally. Instead, people must learn them step by step, trusting in the wisdom of more experienced elders and peers. So the next time you hear someone arguing passionately that everyone should embrace nonconformity and avoid imitating others, you might laugh a little bit. We’re not chimpanzees, after all."
+          ],
+          "questions": [
+            {
+              "num": 51,
+              "stem": "What might explain humans’ having the largest population of almost all mammals?",
+              "options": {
+                "A": "They are equipped with raw strength for solving the most challenging problems.",
+                "B": "They cope with the outside world more effectively than their animal relatives.",
+                "C": "They possess the most outstanding ability to think.",
+                "D": "They know how to survive everywhere on earth."
+              }
+            },
+            {
+              "num": 52,
+              "stem": "What accounts for humans’ evolutionary successes according to a growing number of cognitive scientists and anthropologists?",
+              "options": {
+                "A": "They are better at innovating solutions.",
+                "B": "They thrive through creative strategies.",
+                "C": "They are naturally adaptive to ecological contexts.",
+                "D": "They meet challenges by imitating others carefully."
+              }
+            },
+            {
+              "num": 53,
+              "stem": "What does the author think is odd about the findings of the study by Victoria Horner and Andrew Whiten?",
+              "options": {
+                "A": "Children irrationally imitated every action of the experimenters.",
+                "B": "Chimpanzees could tell the transparent box from the opaque one.",
+                "C": "Chimpanzees could retrieve the treat more quickly than children did.",
+                "D": "Children omitted the step of tapping on the box with a stick to open it."
+              }
+            },
+            {
+              "num": 54,
+              "stem": "What is anthropologist Joseph Henrich’s explanation for the human preference for copying?",
+              "options": {
+                "A": "It originates in the rationality of people around the world.",
+                "B": "It stems from the way people learn complex technologies.",
+                "C": "It results from people distrusting their own wisdom.",
+                "D": "It derives from the desire to acquire knowledge step by step."
+              }
+            },
+            {
+              "num": 55,
+              "stem": "What point does the author want to emphasize when he says “We’re not chimpanzees”?",
+              "options": {
+                "A": "It is arguable whether everyone should avoid imitation.",
+                "B": "It is characteristic of human beings to copy others.",
+                "C": "It is desirable to trust in more knowledgeable peers.",
+                "D": "It is naive to laugh at someone embracing nonconformity."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "translation": {
+    "directions": "For this part, you are allowed 30 minutes to translate a passage from Chinese into English. You should write your answer on Answer Sheet 2.",
+    "passage": "近年来，越来越多的中国文化产品走向全球市场，日益受到海外消费者的青睐。随着中国对外文化贸易的快速发展，中国文化产品出口额已持续多年位居世界前列，形成了一批具有国际影响力的文化企业、产品和品牌。数据显示，中国的出版物、影视作品、网络文学与动漫作品等在海外的销售量连年攀升。中国政府出台了一系列政策鼓励和支持更多具有中国元素的优秀文化产品走出国门，扩大海外市场份额，进一步提升中国文化的世界影响力。",
+    "sample": ""
+  },
+  "answers": {
+    "9": "D",
+    "27": "I",
+    "28": "A",
+    "29": "K",
+    "32": "G",
+    "33": "E",
+    "34": "H",
+    "35": "F",
+    "36": "G",
+    "37": "D",
+    "38": "J",
+    "39": "H",
+    "40": "B",
+    "41": "I",
+    "42": "C",
+    "43": "L",
+    "47": "D",
+    "49": "C",
+    "50": "D",
+    "52": "D",
+    "53": "A",
+    "55": "B",
+    "1": "D",
+    "2": "A",
+    "3": "B",
+    "6": "A",
+    "7": "D",
+    "8": "B",
+    "11": "B",
+    "13": "B",
+    "14": "A",
+    "16": "D",
+    "20": "D",
+    "21": "B",
+    "22": "D",
+    "24": "A",
+    "4": "C",
+    "5": "C",
+    "10": "C",
+    "12": "C",
+    "15": "A",
+    "17": "B",
+    "18": "A",
+    "19": "C",
+    "23": "A",
+    "25": "C",
+    "26": "L",
+    "30": "D",
+    "31": "C",
+    "44": "E",
+    "45": "N",
+    "46": "A",
+    "48": "A",
+    "51": "C",
+    "54": "B"
+  }
+};

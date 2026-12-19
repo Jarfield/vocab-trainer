@@ -10,15 +10,34 @@
   const BUILTIN_PAPERS = [
     { id: "cet6_2026_06_1", label: "2026年6月六级真题（第1套）" },
     { id: "cet6_2026_06_2", label: "2026年6月六级真题（第2套）" },
+    { id: "cet6_2026_06_3", label: "2026年6月六级真题（第3套）" },
     { id: "cet6_2025_12_1", label: "2025年12月六级真题（第1套）" },
     { id: "cet6_2025_12_2", label: "2025年12月六级真题（第2套）" },
+    { id: "cet6_2025_12_3", label: "2025年12月六级真题（第3套）" },
     { id: "cet6_2025_06_1", label: "2025年6月六级真题（第1套）" },
+    { id: "cet6_2025_06_2", label: "2025年6月六级真题（第2套）" },
+    { id: "cet6_2025_06_3", label: "2025年6月六级真题（第3套）" },
     { id: "cet6_2024_12_1", label: "2024年12月六级真题（第1套）" },
+    { id: "cet6_2024_12_2", label: "2024年12月六级真题（第2套）" },
+    { id: "cet6_2024_12_3", label: "2024年12月六级真题（第3套）" },
     { id: "cet6_2024_06_1", label: "2024年6月六级真题（第1套）" },
+    { id: "cet6_2024_06_2", label: "2024年6月六级真题（第2套）" },
+    { id: "cet6_2024_06_3", label: "2024年6月六级真题（第3套）" },
     { id: "cet6_2023_12_1", label: "2023年12月六级真题（第1套）" },
+    { id: "cet6_2023_12_2", label: "2023年12月六级真题（第2套）" },
+    { id: "cet6_2023_12_3", label: "2023年12月六级真题（第3套）" },
     { id: "cet6_2023_06_1", label: "2023年6月六级真题（第1套）" },
+    { id: "cet6_2023_06_2", label: "2023年6月六级真题（第2套）" },
+    { id: "cet6_2023_06_3", label: "2023年6月六级真题（第3套）" },
     { id: "cet6_2022_12_1", label: "2022年12月六级真题（第1套）" },
-    { id: "cet6_2022_06_1", label: "2022年6月六级真题（第1套）" }
+    { id: "cet6_2022_12_2", label: "2022年12月六级真题（第2套）" },
+    { id: "cet6_2022_12_3", label: "2022年12月六级真题（第3套）" },
+    { id: "cet6_2022_06_1", label: "2022年6月六级真题（第1套）" },
+    { id: "cet6_2022_06_2", label: "2022年6月六级真题（第2套）" },
+    { id: "cet6_2022_06_3", label: "2022年6月六级真题（第3套）" },
+    { id: "cet6_2021_12_1", label: "2021年12月六级真题（第1套）" },
+    { id: "cet6_2021_12_2", label: "2021年12月六级真题（第2套）" },
+    { id: "cet6_2021_12_3", label: "2021年12月六级真题（第3套）" }
   ];
 
   const SECTIONS = [
@@ -1542,6 +1561,7 @@
     const growthCnt = attempts.filter(a => a.submitted).length;
     const revTabs = session.submitted ? [
       { id: "overview", label: "📊 总览体检", dot: false },
+      { id: "deepDiag", label: "🧠 深度认知诊断", dot: Boolean(reps.deepDiag) },
       { id: "writing", label: "✍️ 写作精批", dot: Boolean(reps.writing) },
       { id: "translation", label: "🌏 翻译精批", dot: Boolean(reps.translation) },
       { id: "readingC", label: "📖 精读报告", dot: Boolean(reps.readingC) },
@@ -2065,7 +2085,8 @@
 
   function renderReport() {
     if (reportSubTab === "growth") {
-      return global.ExamAnalytics.renderCrossPaperDashboard(attempts, getAllPapersMeta());
+      return global.ExamAnalytics.renderCrossPaperDashboard(attempts, getAllPapersMeta())
+        + (global.ExamAnalytics.renderCrossPaperLesionCard ? global.ExamAnalytics.renderCrossPaperLesionCard(attempts) : "");
     }
     if (!session.submitted) {
       return `
@@ -2080,6 +2101,9 @@
     }
     if (reportSubTab !== "overview" && global.ExamReview) {
       const err = aiErrorByMod[reportSubTab] || "";
+      if (reportSubTab === "deepDiag" && global.ExamReview.renderDeepDiagnosisReport) {
+        return global.ExamReview.renderDeepDiagnosisReport(session, currentPaper, aiLoadingKey, err, deepDiagStatusMsg);
+      }
       if (reportSubTab === "writing" || reportSubTab === "translation") {
         return global.ExamReview.renderEssayModuleReport(reportSubTab, session, currentPaper, aiLoadingKey, err);
       }
@@ -2247,6 +2271,8 @@
         </div>
       </div>
 
+      ${(global.ExamReview && global.ExamReview.renderDeepOverviewBanner) ? global.ExamReview.renderDeepOverviewBanner(session, currentPaper, vocabAudit, Boolean(session.aiReports && session.aiReports.deepDiag), aiLoadingKey === "deepDiag") : ""}
+
       ${falseKnownHtml}
 
       <div class="card">
@@ -2386,6 +2412,65 @@
     } catch (e) {}
   }
 
+  let deepDiagStatusMsg = "";
+
+  async function generateDeepDiagnosis() {
+    if (!global.ExamReview || !global.ExamReview.runBrowserDiagnosticHarness || !currentPaper) return;
+    if (!session.aiReports || typeof session.aiReports !== "object") session.aiReports = {};
+    aiLoadingKey = "deepDiag";
+    aiErrorByMod.deepDiag = "";
+    deepDiagStatusMsg = "正在运行 Stage-1 对照降噪...";
+    reportSubTab = "deepDiag";
+    renderMainPreserveScroll();
+    try {
+      if (!sharedAiConfig.proxyUrl) await loadCloudAiConfig();
+      const cfg = getEffectiveCfg();
+      const isLocal = location.hostname === "localhost" || location.hostname === "127.0.0.1";
+      if (!isLocal && !cfg.syncId) throw new Error("请先点击右上角「登录/同步」登录账号后再使用深度诊断");
+      const result = await global.ExamReview.runBrowserDiagnosticHarness(
+        session,
+        currentPaper,
+        sharedAiConfig,
+        cfg.displayName || "local_user",
+        getVocabAuditMap(),
+        (msg) => {
+          deepDiagStatusMsg = msg;
+          renderMainPreserveScroll();
+        }
+      );
+      session.aiReports.deepDiag = result;
+      saveDraft();
+      persistCurrentIntoAttempts();
+      pushCloudAttempts(true);
+      showToast("🧠 已完成深层认知诊断（多轮反证收敛）");
+    } catch (e) {
+      aiErrorByMod.deepDiag = e.message;
+      showToast(`深度诊断失败：${e.message}`);
+    } finally {
+      aiLoadingKey = "";
+      deepDiagStatusMsg = "";
+      renderMainPreserveScroll();
+    }
+  }
+
+  async function syncDeepDiagTargetsToTrainer() {
+    if (!currentPaper || !global.ExamAnalytics || !global.ExamAnalytics.extractSurgicalTargets) return;
+    const rep = session.aiReports && session.aiReports.deepDiag;
+    const targets = global.ExamAnalytics.extractSurgicalTargets(session, currentPaper, rep);
+    if (!targets.length) return showToast("暂无高危词/搭配靶点可回流");
+    session.vocab = Array.isArray(session.vocab) ? session.vocab : [];
+    let added = 0;
+    targets.forEach(t => {
+      if (!session.vocab.some(v => (v.word || "").toLowerCase() === t.word.toLowerCase())) {
+        session.vocab.push({ word: t.word, source: t.source, ts: Date.now() });
+        added++;
+      }
+    });
+    saveDraft();
+    showToast(`🎯 已将 ${added} 个精准错因靶词写入错词池，正在打回重练...`);
+    await syncVocabToTrainer(true);
+  }
+
   async function generateModuleReview(modKey) {
     if (!global.ExamReview || !currentPaper) return;
     if (!session.aiReports || typeof session.aiReports !== "object") session.aiReports = {};
@@ -2480,7 +2565,8 @@
     if (!root) return;
     if (workspaceMode === "review") {
       if (reportSubTab === "growth") {
-        root.innerHTML = global.ExamAnalytics.renderCrossPaperDashboard(attempts, getAllPapersMeta());
+        root.innerHTML = global.ExamAnalytics.renderCrossPaperDashboard(attempts, getAllPapersMeta())
+          + (global.ExamAnalytics.renderCrossPaperLesionCard ? global.ExamAnalytics.renderCrossPaperLesionCard(attempts) : "");
         return;
       }
       if (!currentPaper) { root.innerHTML = `<div class="card">正在加载真题…</div>`; return; }
@@ -3021,6 +3107,7 @@
     openAuthModal, loginCloud, logoutCloud, pushCloudAttempts, pullCloudAttempts, closeModal,
     setReportSubTab, setReviewModuleFocus, focusUpgradePair, focusClozeClue,
     quickAddVocabWord, generateModuleReview, generateAllModuleReviews,
+    generateDeepDiagnosis, syncDeepDiagTargetsToTrainer,
     __examTestApi: {
       makeFreshSession,
       normalizePaperDirections,

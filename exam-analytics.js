@@ -462,9 +462,488 @@
     return lines.join("\n");
   }
 
+  // --- Stage-1 Deterministic Contrastive Pre-Digestion (0 Token, Zero Static Labels) ---
+  const DIAG_STOPWORDS = new Set([
+    "about", "above", "after", "again", "against", "almost", "alone", "along", "already",
+    "also", "although", "always", "among", "another", "answer", "because", "become", "been",
+    "before", "being", "below", "between", "both", "could", "despite", "different", "does",
+    "doing", "during", "each", "either", "enough", "even", "every", "first", "following",
+    "found", "from", "further", "have", "having", "here", "herself", "himself", "however",
+    "into", "itself", "just", "large", "last", "later", "least", "less", "like", "likely",
+    "little", "made", "make", "many", "might", "more", "most", "much", "must", "neither",
+    "never", "next", "none", "nothing", "often", "only", "other", "others", "ought", "over",
+    "own", "passage", "people", "perhaps", "possible", "rather", "really", "same", "several",
+    "should", "since", "some", "someone", "something", "sometimes", "still", "such", "than",
+    "that", "their", "them", "themselves", "then", "there", "these", "they", "thing", "think",
+    "this", "those", "though", "through", "thus", "today", "together", "toward", "under",
+    "until", "upon", "usually", "very", "want", "well", "were", "what", "when", "where",
+    "whether", "which", "while", "whom", "whose", "will", "with", "within", "without", "would",
+    "your", "author", "according", "learn", "speaker", "woman", "suggest", "imply", "indicate",
+    "explain", "statement", "mentioned", "paragraph"
+  ]);
+
+  const CONCESSIVE_MARKERS = [
+    "although", "though", "even though", "despite", "in spite of", "whereas",
+    "while", "rather than", "instead of", "far from", "yet", "however",
+    "nonetheless", "nevertheless", "notwithstanding", "contrary", "opposite"
+  ];
+  const ATTRIBUTION_MARKERS = [
+    "argue", "argues", "argued", "claim", "claims", "claimed", "contend",
+    "critics", "opponents", "supporters", "proponents", "researchers", "studies",
+    "some believe", "used to", "conventional", "view", "assume", "insist"
+  ];
+  const EXTREME_SCOPE_MARKERS = [
+    "always", "never", "inevitably", "only", "completely", "all",
+    "none", "every", "must", "solely", "exclusively", "impossible", "certain"
+  ];
+  const HEDGED_SCOPE_MARKERS = [
+    "may", "might", "could", "tend to", "likely", "some", "partly",
+    "often", "relatively", "rarely", "seldom", "hardly", "scarcely", "unlikely", "fail to"
+  ];
+
+  function contentTokens(text) {
+    const toks = String(text || "").toLowerCase().match(/[a-z]{4,}/g) || [];
+    const out = new Set();
+    for (const t of toks) {
+      if (!DIAG_STOPWORDS.has(t)) out.add(t);
+    }
+    return out;
+  }
+
+  function tokenOverlapCount(a, bSet) {
+    const aSet = contentTokens(a);
+    let cnt = 0;
+    aSet.forEach(t => { if (bSet.has(t)) cnt++; });
+    return cnt;
+  }
+
+  function extractLingFeatures(text) {
+    const s = String(text || "").trim();
+    if (!s) return {};
+    const low = s.toLowerCase();
+    const sents = s.split(/(?<=[\.\?\!])\s+/).map(x => x.trim()).filter(x => x.length > 10);
+    const maxWords = sents.reduce((mx, cur) => Math.max(mx, cur.split(/\s+/).length), s.split(/\s+/).length);
+    const hitList = (arr) => arr.filter(w => new RegExp(`\\b${w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(low)).slice(0, 5);
+    return {
+      max_sent_words: maxWords,
+      concessives: hitList(CONCESSIVE_MARKERS),
+      attributions: hitList(ATTRIBUTION_MARKERS),
+      extreme_scope: hitList(EXTREME_SCOPE_MARKERS),
+      hedged_scope: hitList(HEDGED_SCOPE_MARKERS)
+    };
+  }
+
+  function findQuestionObj(paper, qNum) {
+    if (!paper) return null;
+    if (qNum <= 25) {
+      for (const g of ((paper.listening && paper.listening.groups) || [])) {
+        for (const q of (g.questions || [])) {
+          if (Number(q.num) === qNum) return { section: "listening", group: g.label || g.range, q };
+        }
+      }
+    } else if (qNum <= 35) {
+      return { section: "readingA", wordBank: (paper.reading && paper.reading.sectionA && paper.reading.sectionA.wordBank) || {} };
+    } else if (qNum <= 45) {
+      for (const st of ((paper.reading && paper.reading.sectionB && paper.reading.sectionB.statements) || [])) {
+        if (Number(st.num) === qNum) return { section: "readingB", q: st };
+      }
+    } else {
+      for (const p of ((paper.reading && paper.reading.sectionC && paper.reading.sectionC.passages) || [])) {
+        for (const q of (p.questions || [])) {
+          if (Number(q.num) === qNum) return { section: "readingC", passage: p.label, q, passageObj: p };
+        }
+      }
+    }
+    return null;
+  }
+
+  function findMatchingSentence(passageParas, keyText, stem) {
+    const targetToks = contentTokens(`${keyText || ""} ${stem || ""}`);
+    if (!targetToks.size || !Array.isArray(passageParas)) return "";
+    let bestOv = 0;
+    let bestSent = "";
+    passageParas.forEach((p, idx) => {
+      String(p || "").split(/(?<=[\.\?\!])\s+/).forEach(sent => {
+        const ov = tokenOverlapCount(sent, targetToks);
+        if (ov > bestOv) {
+          bestOv = ov;
+          bestSent = `[P${idx + 1}] ${sent.trim()}`;
+        }
+      });
+    });
+    return bestSent.slice(0, 380);
+  }
+
+  function getClozeWindow(paper, qNum) {
+    const marker = `___${qNum}___`;
+    const paras = (paper && paper.reading && paper.reading.sectionA && paper.reading.sectionA.paragraphs) || [];
+    for (let i = 0; i < paras.length; i++) {
+      const idx = paras[i].indexOf(marker);
+      if (idx >= 0) {
+        const left = paras[i].slice(Math.max(0, idx - 140), idx);
+        const right = paras[i].slice(idx, Math.min(paras[i].length, idx + 150));
+        return `[ReadingA P${i + 1}] ...${left}${right}...`;
+      }
+    }
+    return "";
+  }
+
+  function buildContrastiveDigest(session, paper, vocabAudit) {
+    const keys = (paper && paper.answers) || {};
+    const ans = (session && session.answers) || {};
+    const conf = (session && session.confidence) || {};
+    const hist = (session && session.history) || {};
+    const elim = (session && session.eliminated) || {};
+    const dwell = (session && session.dwellMs) || {};
+    const secSec = (session && session.sectionSec) || {};
+    const vMap = vocabAudit || {};
+
+    const details = [];
+    const quadCounts = { solid: 0, blind: 0, lucky: 0, gap: 0 };
+    const ruinFlips = [];
+    const fixFlips = [];
+    const elimKeyCases = [];
+    const secAcc = {
+      "listening_A(1-8)": [0, 8],
+      "listening_B(9-15)": [0, 7],
+      "listening_C(16-25)": [0, 10],
+      "readingA(26-35)": [0, 10],
+      "readingB(36-45)": [0, 10],
+      "readingC_P1(46-50)": [0, 5],
+      "readingC_P2(51-55)": [0, 5]
+    };
+
+    for (let n = 1; n <= 55; n++) {
+      const k = String(n);
+      const u = ans[k] || "";
+      const c = keys[k] || "";
+      const ok = Boolean(u && u === c);
+      const cf = conf[k] || "sure";
+      const el = elim[k] || [];
+      const h = (hist[k] || []).filter(x => x && x.ans);
+      const dw = Math.round((dwell[k] || dwell[n] || 0) / 1000);
+
+      let bucket = "readingC_P2(51-55)";
+      if (n <= 8) bucket = "listening_A(1-8)";
+      else if (n <= 15) bucket = "listening_B(9-15)";
+      else if (n <= 25) bucket = "listening_C(16-25)";
+      else if (n <= 35) bucket = "readingA(26-35)";
+      else if (n <= 45) bucket = "readingB(36-45)";
+      else if (n <= 50) bucket = "readingC_P1(46-50)";
+      if (ok) secAcc[bucket][0]++;
+
+      const quad = ok ? (cf === "sure" ? "solid" : "lucky") : (cf === "sure" ? "blind" : "gap");
+      quadCounts[quad]++;
+
+      let flipInfo = null;
+      if (h.length >= 2) {
+        const firstA = h[0].ans;
+        const finalA = u || h[h.length - 1].ans;
+        if (firstA !== finalA) {
+          const chain = h.map(x => x.ans).join("->");
+          if (firstA === c && finalA !== c) {
+            flipInfo = `${chain}(ruin,key=${c})`;
+            ruinFlips.push({ q: n, chain, key: c, dwell_s: dw });
+          } else if (firstA !== c && finalA === c) {
+            flipInfo = `${chain}(fix)`;
+            fixFlips.push({ q: n, chain, key: c });
+          } else {
+            flipInfo = `${chain}(still_wrong,key=${c})`;
+          }
+        }
+      }
+      if (!ok && el.includes(c)) elimKeyCases.push({ q: n, chosen: u || "-", key: c, conf: cf });
+      details.push({ q: n, bucket, chosen: u || "-", key: c, ok, conf: cf, quad, elim: el, flip: flipInfo, dwell_s: dw });
+    }
+
+    const contrastGroups = [];
+    ((paper && paper.listening && paper.listening.groups) || []).forEach(g => {
+      const qnums = (g.questions || []).map(q => Number(q.num));
+      const solids = details.filter(d => qnums.includes(d.q) && d.quad === "solid").map(d => d.q);
+      const anoms = details.filter(d => qnums.includes(d.q) && (!d.ok || d.quad === "lucky"));
+      if (anoms.length) {
+        contrastGroups.push({
+          unit: g.label || g.range,
+          solid_qs: solids,
+          anomaly_qs: anoms.map(a => ({ q: a.q, u: a.chosen, k: a.key, quad: a.quad, elim: a.elim, flip: a.flip, dw: a.dwell_s }))
+        });
+      }
+    });
+
+    const wb = (paper && paper.reading && paper.reading.sectionA && paper.reading.sectionA.wordBank) || {};
+    const raSolids = details.filter(d => d.q >= 26 && d.q <= 35 && d.quad === "solid").map(d => d.q);
+    const raAnom = details.filter(d => d.q >= 26 && d.q <= 35 && (!d.ok || d.quad === "lucky"));
+    if (raAnom.length) {
+      contrastGroups.push({
+        unit: "ReadingA_Cloze",
+        solid_qs: raSolids,
+        anomaly_qs: raAnom.map(a => ({
+          q: a.q,
+          u: `${a.chosen}(${wb[a.chosen] || ""})`,
+          k: `${a.key}(${wb[a.key] || ""})`,
+          quad: a.quad,
+          flip: a.flip,
+          dw: a.dwell_s
+        }))
+      });
+    }
+
+    const rbSolids = details.filter(d => d.q >= 36 && d.q <= 45 && d.quad === "solid").map(d => d.q);
+    const rbAnom = details.filter(d => d.q >= 36 && d.q <= 45 && (!d.ok || d.quad === "lucky"));
+    if (rbAnom.length) {
+      const swaps = [];
+      for (const a of rbAnom) {
+        if (a.ok || a.chosen === "-") continue;
+        for (const b of rbAnom) {
+          if (b.q > a.q && !b.ok && b.chosen === a.key && b.key === a.chosen) swaps.push(`Q${a.q}<->Q${b.q}`);
+        }
+      }
+      const pmap = {};
+      ((paper && paper.reading && paper.reading.sectionB && paper.reading.sectionB.paragraphs) || []).forEach(p => { pmap[p.label] = p.text; });
+      contrastGroups.push({
+        unit: "ReadingB_Matching",
+        solid_qs: rbSolids,
+        swapped_pairs: swaps,
+        anomaly_qs: rbAnom.map(a => {
+          const stObj = (findQuestionObj(paper, a.q) || {}).q || {};
+          const stToks = contentTokens(stObj.text || "");
+          const ovU = tokenOverlapCount(pmap[a.chosen] || "", stToks);
+          const ovK = tokenOverlapCount(pmap[a.key] || "", stToks);
+          return { q: a.q, u: a.chosen, k: a.key, quad: a.quad, dw: a.dwell_s, lit_overlap_u_vs_k: `${ovU}/${ovK}` };
+        })
+      });
+    }
+
+    ((paper && paper.reading && paper.reading.sectionC && paper.reading.sectionC.passages) || []).forEach(p => {
+      const qnums = (p.questions || []).map(q => Number(q.num));
+      const solids = details.filter(d => qnums.includes(d.q) && d.quad === "solid").map(d => d.q);
+      const anoms = details.filter(d => qnums.includes(d.q) && (!d.ok || d.quad === "lucky"));
+      if (anoms.length) {
+        const pToks = contentTokens((p.paragraphs || []).join(" "));
+        contrastGroups.push({
+          unit: `ReadingC_${p.label}`,
+          solid_qs: solids,
+          anomaly_qs: anoms.map(a => {
+            const qobj = (findQuestionObj(paper, a.q) || {}).q || {};
+            const opts = qobj.options || {};
+            const ovU = tokenOverlapCount(opts[a.chosen] || "", pToks);
+            const ovK = tokenOverlapCount(opts[a.key] || "", pToks);
+            const srcSent = findMatchingSentence(p.paragraphs || [], opts[a.key] || "", qobj.stem || "");
+            const lingU = extractLingFeatures(opts[a.chosen] || "");
+            const lingS = extractLingFeatures(srcSent);
+            return {
+              q: a.q, u: a.chosen, k: a.key, quad: a.quad,
+              elim: a.elim, flip: a.flip, dw: a.dwell_s,
+              opt_passage_echo_u_vs_k: `${ovU}/${ovK}`,
+              src_words: lingS.max_sent_words || 0,
+              src_concessives: lingS.concessives || [],
+              src_attrs: lingS.attributions || [],
+              chosen_extreme_scope: lingU.extreme_scope || []
+            };
+          })
+        });
+      }
+    });
+
+    const falseKnown = [];
+    ((session && session.vocab) || []).forEach(v => {
+      const lw = String(v.word || "").toLowerCase().trim();
+      if (vMap[lw] === "known") falseKnown.push({ w: v.word, src: v.source || "" });
+    });
+    raAnom.forEach(a => {
+      if (!a.ok) {
+        const kw = String(wb[a.key] || "").toLowerCase();
+        const uw = String(wb[a.chosen] || "").toLowerCase();
+        if (kw && vMap[kw] === "known") falseKnown.push({ w: kw, src: `ReadingA Q${a.q} key(marked_known)` });
+        if (uw && vMap[uw] === "known") falseKnown.push({ w: uw, src: `ReadingA Q${a.q} distractor(marked_known)` });
+      }
+    });
+
+    const avgDw = (lo, hi) => {
+      const xs = details.filter(d => d.q >= lo && d.q <= hi && d.dwell_s > 0).map(d => d.dwell_s);
+      return xs.length ? Math.round((xs.reduce((s, x) => s + x, 0) / xs.length) * 10) / 10 : 0;
+    };
+
+    const paraRevisitsTop = Object.entries((session && session.paraTelemetry) || {})
+      .map(([k, v]) => ({ label: (v && v.label) || k, visits: (v && v.visits) || 0, dwell_s: Math.round(((v && v.dwellMs) || 0) / 1000) }))
+      .sort((a, b) => b.visits - a.visits || b.dwell_s - a.dwell_s)
+      .slice(0, 5);
+
+    const secAccFmt = {};
+    Object.entries(secAcc).forEach(([k, v]) => { secAccFmt[k] = `${v[0]}/${v[1]}`; });
+
+    return {
+      paper_id: paper && paper.id,
+      score_summary: {
+        total_right: details.filter(d => d.ok).length,
+        sec_acc: secAccFmt,
+        quad_counts: quadCounts,
+        section_time_sec: secSec,
+        avg_dwell_s: {
+          readingC_P1: avgDw(46, 50),
+          readingC_P2: avgDw(51, 55),
+          readingA: avgDw(26, 35)
+        }
+      },
+      behavioral_smoking_guns: {
+        ruin_flips: ruinFlips,
+        fix_flips: fixFlips,
+        eliminated_the_correct_key: elimKeyCases,
+        audio_replays_count: ((session && session.audioReplays) || []).length,
+        audio_replay_timestamps: ((session && session.audioReplays) || []).slice(0, 8),
+        false_known_vocab_hits: falseKnown.slice(0, 12),
+        para_revisits_top: paraRevisitsTop
+      },
+      contrast_groups: contrastGroups
+    };
+  }
+
+  function runCrossPaperContrastiveSummary(attempts) {
+    const valid = (attempts || []).filter(a => a && a.submitted);
+    let totalRuin = 0, totalFix = 0, totalElimKey = 0, totalBlind = 0, lateCollapseCnt = 0;
+    const recurringLesions = {};
+    const recurringWords = {};
+
+    valid.forEach(sess => {
+      const rep = sess.aiReports && sess.aiReports.deepDiag;
+      if (rep && Array.isArray(rep.compound_lesions)) {
+        rep.compound_lesions.forEach(les => {
+          const dim = les.cognitive_dimension || les.lesion_name || "未分类";
+          recurringLesions[dim] = (recurringLesions[dim] || 0) + 1;
+        });
+      }
+      const d = sess._analyticsDigest || null;
+      const flips = sess.history || {};
+      const ans = sess.answers || {};
+      const elim = sess.eliminated || {};
+      const conf = sess.confidence || {};
+      Object.keys(flips).forEach(k => {
+        const h = (flips[k] || []).filter(x => x && x.ans);
+        if (h.length >= 2 && h[0].ans !== (ans[k] || h[h.length - 1].ans)) {
+          if (sess._correctMap && sess._correctMap[k]) {
+            if (h[0].ans === sess._correctMap[k]) totalRuin++;
+            else if ((ans[k] || "") === sess._correctMap[k]) totalFix++;
+          }
+        }
+      });
+      if (d && d.behavioral_smoking_guns) {
+        totalRuin += (d.behavioral_smoking_guns.ruin_flips || []).length;
+        totalFix += (d.behavioral_smoking_guns.fix_flips || []).length;
+        totalElimKey += (d.behavioral_smoking_guns.eliminated_the_correct_key || []).length;
+        totalBlind += (d.score_summary && d.score_summary.quad_counts && d.score_summary.quad_counts.blind) || 0;
+        const dw = (d.score_summary && d.score_summary.avg_dwell_s) || {};
+        if (dw.readingC_P1 > 0 && dw.readingC_P2 > 0 && dw.readingC_P2 < dw.readingC_P1 * 0.55) lateCollapseCnt++;
+      } else {
+        Object.keys(conf).forEach(k => {
+          if (conf[k] === "sure" && Array.isArray(elim[k]) && elim[k].length >= 2) totalBlind++;
+        });
+      }
+      (sess.vocab || []).forEach(v => {
+        const w = String(v.word || "").toLowerCase().trim();
+        if (w) recurringWords[w] = (recurringWords[w] || 0) + 1;
+      });
+    });
+
+    const topLesions = Object.entries(recurringLesions).sort((a, b) => b[1] - a[1]).slice(0, 5);
+    const repeatWords = Object.entries(recurringWords).filter(x => x[1] >= 2).sort((a, b) => b[1] - a[1]);
+    return {
+      paperCount: valid.length,
+      totalRuin,
+      totalFix,
+      totalElimKey,
+      lateCollapseCnt,
+      topLesions,
+      repeatWords
+    };
+  }
+
+  function renderCrossPaperLesionCard(attempts) {
+    const s = runCrossPaperContrastiveSummary(attempts);
+    if (!s.paperCount) return "";
+    return `
+      <div class="card" style="border-color:rgba(124,58,237,0.35);">
+        <div class="card-head">
+          <div class="card-title">🧬 跨卷深度认知病灶追踪（基于 ${s.paperCount} 套作答与诊断证据链）</div>
+          <span class="tag-chip purple">反废话行为遥测</span>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label">回看改选净损益 (对→错 / 错→对)</div>
+            <div class="kpi-val" style="color:${s.totalRuin > s.totalFix ? "var(--red-text)" : "var(--green-text)"};">${s.totalRuin} / ${s.totalFix}</div>
+            <div class="kpi-sub">${s.totalRuin > s.totalFix ? "⚠️ 存在『回看改错手』倾向" : "复核策略整体正向"}</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">亲手排除正解次数</div>
+            <div class="kpi-val" style="color:${s.totalElimKey > 0 ? "var(--amber-text)" : "var(--green-text)"};">${s.totalElimKey}</div>
+            <div class="kpi-sub">跨卷累计把正解划入淘汰区</div>
+          </div>
+          <div class="kpi-box">
+            <div class="kpi-label">终端篇耗时塌缩次数</div>
+            <div class="kpi-val">${s.lateCollapseCnt}</div>
+            <div class="kpi-sub">Reading C P2 每题停留 &lt; P1 55%</div>
+          </div>
+        </div>
+        ${s.topLesions.length ? `
+          <div style="margin-top:8px;font-size:0.83rem;">
+            <b>跨卷高频深层认知维度：</b>
+            ${s.topLesions.map(([dim, cnt]) => `<span class="tag-chip purple" style="margin-right:6px;">${escapeHtml(dim)} ×${cnt}</span>`).join("")}
+          </div>
+        ` : `<p style="font-size:0.8rem;color:var(--muted);margin-top:6px;">在单卷复盘页点击「🧠 深度认知诊断」生成结构化报告后，此处将自动追踪你的跨卷认知病灶迁移轨迹。</p>`}
+        ${s.repeatWords.length ? `
+          <div style="margin-top:8px;font-size:0.82rem;color:var(--amber-text);">
+            <b>⚠️ 跨卷重复划生词（≥2 套真题复现）：</b>
+            ${s.repeatWords.map(([w, c]) => `<code>${escapeHtml(w)}</code>(${c}次)`).join(" · ")}
+          </div>
+        ` : ""}
+      </div>
+    `;
+  }
+
+  function extractSurgicalTargets(session, paper, diagReport) {
+    const targets = [];
+    const seen = new Set();
+    const pushTarget = (word, source) => {
+      const w = String(word || "").trim().replace(/[^A-Za-z\-\s']/g, " ").trim();
+      if (!w || w.length < 3) return;
+      // Extract clean English headwords / collocation lemmas
+      const tokens = w.split(/\s+/).filter(t => /^[A-Za-z\-']{3,}$/.test(t));
+      const clean = tokens.slice(0, 2).join(" ");
+      if (!clean) return;
+      const key = clean.toLowerCase();
+      if (seen.has(key)) return;
+      seen.add(key);
+      targets.push({ word: clean, source });
+    };
+
+    if (diagReport && Array.isArray(diagReport.surgical_targets)) {
+      diagReport.surgical_targets.forEach(t => {
+        const ref = t.q_ref ? `Q${t.q_ref}` : "诊断靶点";
+        const locus = t.failure_locus || "";
+        pushTarget(t.item, `${ref}${locus ? "·" + locus : ""}`);
+      });
+    }
+
+    // Also harvest Section A wrong key/distractor words automatically
+    const wb = (paper && paper.reading && paper.reading.sectionA && paper.reading.sectionA.wordBank) || {};
+    const keys = (paper && paper.answers) || {};
+    const ans = (session && session.answers) || {};
+    for (let n = 26; n <= 35; n++) {
+      const k = String(n);
+      if (ans[k] !== keys[k]) {
+        if (keys[k] && wb[keys[k]]) pushTarget(wb[keys[k]], `Q${n}选词正解词`);
+        if (ans[k] && wb[ans[k]]) pushTarget(wb[ans[k]], `Q${n}选词误选干扰词`);
+      }
+    }
+    return targets;
+  }
+
   global.ExamAnalytics = {
     analyzeSession,
     renderCrossPaperDashboard,
-    buildAiMarkdownReport
+    buildAiMarkdownReport,
+    buildContrastiveDigest,
+    runCrossPaperContrastiveSummary,
+    renderCrossPaperLesionCard,
+    extractSurgicalTargets
   };
 })(window);
