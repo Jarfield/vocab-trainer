@@ -23,6 +23,16 @@ with sync_playwright() as p:
         assert text("#rcAnswer")
         assert page.evaluate("recall.scrollWidth <= recall.clientWidth")
         if book == "cet6":
+            page.evaluate("""() => {
+              const words = [...new Set(ALL_CARDS.map(c=>c.w))];
+              const cues = words.map(w => recallCue(w));
+              if(words.length!==2308 || new Set(cues).size!==words.length) throw Error("cue coverage");
+              for(const w of words) {
+                const cue=recallCue(w);
+                if(!cue || cue.length<10 || !/[一-龥]/.test(cue) || cue.includes("�") ||
+                   cue===recallPhrases[w]) throw Error("invalid mnemonic: "+w);
+              }
+            }""")
             assert "弊端" in text("#rcAnswer") and "ease" in text("#rcCue")
             assert text("#rcPair") == "prevent disease"
             page.fill("#rcTwin", "disaster")
@@ -63,6 +73,9 @@ with sync_playwright() as p:
             click("#recallStart")
             assert page.input_value("#rcPace") == "0.5"
             assert page.input_value("#rcStyle") == "initial"
+            click("#rcPrefs summary")
+            page.select_option("#rcStyle","cue")
+            click("#rcPrefs summary")
             assert page.evaluate("""() => {
               const r=JSON.parse(localStorage.getItem(getActiveStorageKey()+"_recall_v1"));
               return r.all.retry.capable.level==="help" && r.all.retry.capable.due===6;
@@ -84,8 +97,16 @@ with sync_playwright() as p:
                 words.get(c.w).push(c.zh);
               }
               for (const w of [...words.keys()].slice(8)) {
+                const previous = Date.now();
+                Date.now = () => previous + 3000;
                 if (rcWord.textContent !== w || rcAnswer.textContent) throw Error(w);
+                if (w==="alarm") {
+                  rcHint.click();
+                  if (rcCue.textContent!==recallCue(w) || rcAnswer.textContent) throw Error("hint leak");
+                }
                 rcNext.click();
+                if (w === [...words.keys()][45] && !rcStats.textContent.includes("实测速度")) throw Error("clock");
+                if(!rcCue.textContent || rcCue.textContent.includes("挑一个没想起")) throw Error(w);
                 if (!words.get(w).every(zh=>rcAnswer.textContent.includes(zh))) throw Error(w);
                 if (!rcPair.textContent.split(/[^a-z]+/i).includes(w)) throw Error(w);
                 rcNext.click();
@@ -115,6 +136,8 @@ with sync_playwright() as p:
               startLearnFromCards(ALL_CARDS.slice(0,1), "test");
             }""")
             assert page.is_visible("#learnCue")
+            page.evaluate("""() => startLearnFromCards([ALL_CARDS.find(c=>c.w==="alarm")],"test")""")
+            assert text("#learnCue") == page.evaluate('recallCue("alarm")')
             press("Space")
             assert not page.is_visible("#learnCue")
             press("Space")

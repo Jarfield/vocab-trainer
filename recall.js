@@ -1,5 +1,15 @@
+// Shared by the practice dialog and the offline timing simulation.
+function nextReview(level, previous, trials, now, pace) {
+  const fast = level === "fast";
+  if (fast && (!previous || previous.once)) return null;
+  const gap = {miss:3, help:8, slow:20, fast:20}[level];
+  const ms = {miss:10000, help:15000, slow:30000, fast:30000}[level];
+  return { once:fast, level, due:trials + Math.ceil(gap * pace), after:now + ms * pace };
+}
+
 // One prompt per spelling. Recall progress is separate from the per-sense cloud records.
-(() => {
+if (typeof module !== "undefined") module.exports = nextReview;
+else (() => {
   const el = id => document.getElementById(id);
   const dialog = el("recall");
   const entries = new Map();
@@ -161,6 +171,10 @@
     el("rcBar").max = round.total;
     el("rcBar").value = seen;
     el("rcStats").textContent = "已测 " + seen + " / " + round.total + " 词　待巩固 " + retries.length;
+    if (mode === "all" && run.sweep && round.todo.length && round.clock?.n >= 30) {
+      const left = Math.ceil(round.clock.ms / round.clock.n * round.todo.length / 60000);
+      el("rcStats").textContent += " · 按实测速度扫完首轮约剩 " + left + " 分钟（不含复测）";
+    }
     el("rcAnswer").textContent = el("rcCue").textContent = "";
     el("rcMiss").hidden = true;
     el("rcNext").disabled = false;
@@ -211,13 +225,19 @@
     delete run.hints[word];
     const round = run[mode];
     round.trials++;
+    // Include time spent reading the answer. Ignore long interruptions and synthetic double clicks.
+    const elapsed = Date.now() - started;
+    if (!pending && elapsed >= 500 && elapsed <= 60000) {
+      round.clock ||= {n:0,ms:0};
+      round.clock.n++;
+      round.clock.ms += elapsed;
+    }
     round.lastRetry = Boolean(pending);
     if (!pending) round.todo.shift();
-    if (!ok || (pending && !round.retry[word].once)) {
+    const review = nextReview(level, round.retry[word], round.trials, Date.now(), run.pace);
+    if (review) {
       if (!run.missed.includes(word)) run.missed.push(word);
-      const gap = {miss:3, help:8, slow:20, fast:20}[level];
-      round.retry[word] = { once: ok, level, due: round.trials + Math.ceil(gap * run.pace),
-        after: Date.now() + run.pace * ({miss:10000,help:15000,slow:30000,fast:30000}[level]) };
+      round.retry[word] = review;
     } else {
       delete round.retry[word];
     }
