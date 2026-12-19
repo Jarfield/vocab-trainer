@@ -33,7 +33,9 @@ with sync_playwright() as p:
                    cue===recallPhrases[w]) throw Error("invalid mnemonic: "+w);
               }
             }""")
-            assert "弊端" in text("#rcAnswer") and "ease" in text("#rcCue")
+            assert "弊端" in text("#rcAnswer") and not page.is_visible("#rcLong")
+            click("#rcMore summary")
+            assert "ease" in text("#rcLong")
             assert text("#rcPair") == "prevent disease"
             page.fill("#rcTwin", "disaster")
             assert "disaster" in text("#rcCompare")
@@ -106,7 +108,7 @@ with sync_playwright() as p:
                 }
                 rcNext.click();
                 if (w === [...words.keys()][45] && !rcStats.textContent.includes("实测速度")) throw Error("clock");
-                if(!rcCue.textContent || rcCue.textContent.includes("挑一个没想起")) throw Error(w);
+                if(rcCue.textContent || !rcLong.textContent || rcMore.open) throw Error(w);
                 if (!words.get(w).every(zh=>rcAnswer.textContent.includes(zh))) throw Error(w);
                 if (!rcPair.textContent.split(/[^a-z]+/i).includes(w)) throw Error(w);
                 rcNext.click();
@@ -135,13 +137,59 @@ with sync_playwright() as p:
               chkBlind.checked = false;
               startLearnFromCards(ALL_CARDS.slice(0,1), "test");
             }""")
+            assert not page.is_visible("#learnCue")
+            assert text("#meaningHint strong") == "disease"
+            assert not page.is_visible("#meaningZh")
+            press("Enter")
+            assert not page.is_visible("#meaningHint strong")
+            press("Enter")
+            assert text("#meaningHint strong") == "disease"
+            press("Space")
+            assert text("#meaningZh") == "病"
+            click("#learnMore summary")
             assert page.is_visible("#learnCue")
-            page.evaluate("""() => startLearnFromCards([ALL_CARDS.find(c=>c.w==="alarm")],"test")""")
-            assert text("#learnCue") == page.evaluate('recallCue("alarm")')
+            press("Space")
+            assert not page.is_visible("#learnMore")
+            assert not page.is_visible("#meaningHint strong")
+            press("Enter")
+            assert text("#meaningHint strong") == "disease"
+            assert not page.is_visible("#meaningZh")
+            press("Space")
+            assert page.evaluate("learnQueue.length===2 && learnTotalPassed===0")
             press("Space")
             assert not page.is_visible("#learnCue")
+            assert not page.is_visible("#meaningHint strong")
             press("Space")
-            assert page.is_visible("#learnCue")
+            press("Space")
+            page.wait_for_function("learnStage==='done'")
+            page.evaluate("""() => {
+              const seen = new Set();
+              for (const card of ALL_CARDS) {
+                const line = learnLink(card);
+                if (!line || line.split("@").length!==2 || seen.has(line) ||
+                  (line.match(/[一-龥]/g)||[]).length>12) throw Error(card.w+card.id);
+                seen.add(line);
+                renderMixedLine(meaningHint,card.w,line);
+                if (meaningHint.textContent!==line.replace("@",card.w)) throw Error(card.w);
+              }
+              if (seen.size!==4195) throw Error("coverage");
+              startLearnFromCards(ALL_CARDS.filter(c=>c.w==="charge"),"test");
+            }""")
+            for fragment in ["补个胎","检方","没电"]:
+                assert fragment in text("#meaningHint")
+                assert text("#meaningHint strong") == "charge"
+                assert not page.is_visible("#meaningZh")
+                click("#btnLearnSpace")
+                assert page.is_visible("#meaningZh")
+                click("#btnLearnSpace")
+            assert not page.is_visible("#meaningHint strong")
+            click("#recallStart")
+            click("#rcPrefs summary")
+            page.select_option("#rcStyle","mix")
+            click("#rcPrefs summary")
+            click("#rcHint")
+            assert text("#rcCue strong") == text("#rcWord")
+            assert not text("#rcAnswer")
         print(book, "OK")
     assert not errors, errors
     browser.close()

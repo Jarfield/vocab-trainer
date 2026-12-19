@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>原子刷词器（小学 · 初中 · 高中 · 四级 · 六级）</title>
-<link rel="stylesheet" href="recall.css">
+<link rel="stylesheet" href="recall.css?v=12">
 <style>
   :root {
     --bg: #0f172a;
@@ -510,7 +510,7 @@
     <label id="rcPlan"><input type="checkbox" id="rcSweep"> 先扫完全书，再复测错词</label>
     <details id="rcPrefs">
       <summary>我的记忆偏好</summary>
-      <label>首选线索 <select id="rcStyle"><option value="auto">随遗忘次数轮换</option><option value="pair">英文搭配</option><option value="cue">词根与联想</option><option value="note">我的笔记</option><option value="initial">中文首字</option></select></label>
+      <label>首选线索 <select id="rcStyle"><option value="auto">随遗忘次数轮换</option><option value="mix">口语短句</option><option value="pair">英文搭配</option><option value="cue">词根与联想</option><option value="note">我的笔记</option><option value="initial">中文首字</option></select></label>
       <label>复测节奏 <select id="rcPace"><option value="1">标准</option><option value="0.5">紧凑</option><option value="2">拉长间隔</option></select></label>
       <p>标准模式下，忘记、提示、迟疑分别间隔 3、8、20 词。先扫全书时统一延后，队尾按时间等待。设置和笔记仅存当前浏览器及档案。</p>
     </details>
@@ -521,12 +521,16 @@
       <div id="rcMeta"></div>
       <div id="rcAnswer"></div>
       <div id="rcCue"></div>
-      <div id="rcPair"></div>
-      <div id="rcCompare"></div>
       <button id="rcHint">给我线索</button>
       <button id="rcSpeak" aria-label="播放英文发音">听发音</button>
-      <input hidden id="rcNote" class="modal-input" maxlength="120" aria-label="我的助记" placeholder="写下自己的助记或搭配（自动保存）">
-      <input hidden id="rcTwin" class="modal-input" maxlength="64" aria-label="我的易混词" placeholder="输入本书易混词，自动对比两词" autocomplete="off">
+      <details id="rcMore" hidden>
+        <summary>搭配、助记与笔记</summary>
+        <div id="rcPair"></div>
+        <div id="rcLong"></div>
+        <div id="rcCompare"></div>
+        <input hidden id="rcNote" class="modal-input" maxlength="120" aria-label="我的助记" placeholder="写下自己的助记或搭配（自动保存）">
+        <input hidden id="rcTwin" class="modal-input" maxlength="64" aria-label="我的易混词" placeholder="输入本书易混词，自动对比两词" autocomplete="off">
+      </details>
     </div>
     <div class="rcRow" id="rcGrades">
       <button id="rcMiss">忘记 ↵</button>
@@ -634,7 +638,11 @@
       <div class="meaning-box" id="meaningBox">
         <div class="meaning-hidden" id="meaningHint">认识立刻按 <kbd>Space</kbd> ｜ 不认识放手等 3 秒自动标不熟</div>
         <div class="meaning-zh" id="meaningZh" style="display:none;"></div>
-        <div id="learnCue" class="meaning-sub info" hidden></div>
+        <details id="learnMore" hidden>
+          <summary>展开释义与联想</summary>
+          <div id="learnFull"></div>
+          <div id="learnCue"></div>
+        </details>
         <div class="meaning-sub" id="meaningSub" style="display:none;"></div>
       </div>
     </div>
@@ -693,7 +701,7 @@
       </div>
       <div class="guide-item">
         <b>2. 📖 无压闭环（Learn）</b>
-        <span>每攒满 <b>10 个不熟词</b> 自动进入学习：先看音义初识 → 乱序翻卡抽测全过 → 3 秒验收升级为「已熟」。</span>
+        <span>六级先把口语短句里的英文换成中文，空格核对。再只看单词，想不起按回车借句，稍后独立再答。</span>
       </div>
       <div class="guide-item">
         <b>3. ⌨️ 全程双键零鼠标</b>
@@ -793,7 +801,8 @@
 <div class="toast" id="toastBar"></div>
 <script src="recall-cues.js?v=2308"></script>
 <script src="recall-phrases.js"></script>
-<script src="recall.js?v=11"></script>
+<script src="learn-links.js"></script>
+<script src="recall.js?v=12"></script>
 
 <script>
 window.VOCAB_BOOKS = window.VOCAB_BOOKS || {};
@@ -1682,7 +1691,7 @@ function updateModeChrome() {
   if (isEval) {
     kbd.innerHTML = 'Evaluate 双键：<kbd>Space</kbd> 标<b>熟</b>过关 ｜ <kbd>Enter</kbd> 上一词想错了改标<b>不熟</b>（不打断当前3秒） ｜ 超时 <b>3.0秒</b>自动入待学池';
   } else {
-    kbd.innerHTML = 'Learn 双键：初识期 <kbd>Space</kbd> 下一个 / <kbd>Enter</kbd> 重听发音 ｜ 抽测期 <kbd>Space</kbd> 翻面并标<b>想对</b> / <kbd>Enter</kbd> 标<b>忘了重背</b>';
+    kbd.innerHTML = '先推词义，后独立回想 · <kbd>Space</kbd> 核对或继续 · <kbd>Enter</kbd> 按右侧按钮操作';
   }
 }
 
@@ -2081,7 +2090,7 @@ function markPrevAsHard() {
 }
 
 function renderEvalUI() {
-  document.getElementById("learnCue").hidden = true;
+  document.getElementById("learnMore").hidden = true;
   updateCounts();
   const cardStage = document.getElementById("cardStage");
   const doneStage = document.getElementById("doneStage");
@@ -2482,7 +2491,7 @@ function startLearnFromCards(cards, sourceLabel) {
   learnQueue = learnBatch.map(c => ({ card: c, retry: false }));
   learnPos = 0;
   learnStage = learnBatch.length === 0 ? "done" : "preview";
-  learnRevealed = true;
+  learnRevealed = false;
   learnMissedThisRound = false;
   learnTotalPassed = 0;
 
@@ -2503,6 +2512,10 @@ function enterLearnQuizStage() {
   learnMissedThisRound = false;
   learnTotalPassed = 0;
   renderLearnUI(true);
+}
+
+function learnLink(c) {
+  return activeBook === "cet6" ? window.learnLinks?.[c.id] : null;
 }
 
 function renderLearnUI(shouldSpeak) {
@@ -2597,41 +2610,34 @@ function renderLearnUI(shouldSpeak) {
   const isBlind = document.getElementById("chkBlind").checked;
 
   if (learnStage === "preview") {
-    // Stage 1: Show Word + Phonetic + Chinese clearly, NO stress
     banner.className = "learn-banner";
-    bLeft.textContent = `📖 第 1 步 / 共 2 步：初识认词（无倒计时 · 听音看义）`;
+    bLeft.textContent = learnLink(c) ? "1 / 2　把英文换成中文" : "1 / 2　初识";
     bRight.textContent = `${learnPos + 1} / ${learnQueue.length}`;
     document.getElementById("statGroupProg").textContent = `初识 ${learnPos + 1}/${learnQueue.length}`;
     document.getElementById("progressFill").style.width = `${Math.round(((learnPos) / (learnQueue.length * 2)) * 100)}%`;
 
     wordEl.textContent = c.w;
     phEl.textContent = c.ph ? `/${c.ph}/` : "";
-    document.getElementById("meaningHint").style.display = "none";
-    document.getElementById("meaningZh").style.display = "block";
-    document.getElementById("meaningZh").textContent = c.zh;
-    const subEl = document.getElementById("meaningSub");
-    subEl.style.display = "block";
-    subEl.className = "meaning-sub info";
-    subEl.textContent = "读准发音并记住这 1 个核心含义，按 Space 看下一词（看完后立刻乱序抽测）";
-
+    document.getElementById("meaningSub").style.display = "none";
     btnSp.className = "btn-act btn-learn-next";
-    btnSp.innerHTML = (learnPos + 1 === learnQueue.length)
-      ? '开始第 2 步：乱序抽测 → <kbd>Space</kbd>'
-      : '记一下 · 下一个 <kbd>Space</kbd>';
+    btnSp.innerHTML = learnLink(c) && !learnRevealed ? '核对 <kbd>Space</kbd>' :
+      (learnPos + 1 === learnQueue.length ? '开始抽测 <kbd>Space</kbd>' : '下一词 <kbd>Space</kbd>');
     btnEn.className = "btn-act btn-pause";
-    btnEn.innerHTML = '🔊 再听一遍发音 <kbd>Enter</kbd>';
+    btnEn.innerHTML = learnLink(c) && !learnRevealed
+      ? (item.hideLink ? '看短句' : '只看单词') + ' <kbd>Enter</kbd>'
+      : '重听 <kbd>Enter</kbd>';
   } else {
     // Stage 2: Quiz (active recall)
     const remainingCount = learnQueue.length - learnPos;
     banner.className = "learn-banner quiz-stage";
-    bLeft.textContent = `🎯 第 2 步 / 共 2 步：乱序抽测通关（想对全过才结束）`;
+    bLeft.textContent = "2 / 2　独立回想";
     bRight.textContent = `已过 ${learnTotalPassed}/${learnBatch.length} · 剩余 ${remainingCount}`;
     document.getElementById("statGroupProg").textContent = `过关 ${learnTotalPassed}/${learnBatch.length}`;
     document.getElementById("progressFill").style.width = `${Math.round(50 + (learnTotalPassed / learnBatch.length) * 50)}%`;
 
     if (isBlind && !learnRevealed) {
       wordEl.innerHTML = `<span class="word-hidden">🎧 盲听抽测… 听音想义</span>`;
-      phEl.textContent = "按 Space 翻开核对，按 Enter 直接看答案重背";
+      phEl.textContent = "";
     } else {
       wordEl.textContent = c.w;
       phEl.textContent = c.ph ? `/${c.ph}/` : "";
@@ -2640,14 +2646,14 @@ function renderLearnUI(shouldSpeak) {
     const subEl = document.getElementById("meaningSub");
     if (!learnRevealed) {
       document.getElementById("meaningHint").style.display = "block";
-      document.getElementById("meaningHint").innerHTML = '脑中回想中文意思 → 按 <kbd>Space</kbd> 翻开核对 ｜ 完全忘了按 <kbd>Enter</kbd>';
+      document.getElementById("meaningHint").textContent = "想起中文了吗？";
       document.getElementById("meaningZh").style.display = "none";
       subEl.style.display = "none";
 
       btnSp.className = "btn-act btn-learn-next";
-      btnSp.innerHTML = '👀 翻开核对中文 <kbd>Space</kbd>';
+      btnSp.innerHTML = '核对 <kbd>Space</kbd>';
       btnEn.className = "btn-act btn-hard-act";
-      btnEn.innerHTML = '❌ 完全忘了 · 看中文重背 <kbd>Enter</kbd>';
+      btnEn.innerHTML = learnLink(c) && !item.helped ? '看短句 · 再考 <kbd>Enter</kbd>' : '忘了 · 再考 <kbd>Enter</kbd>';
     } else if (learnMissedThisRound) {
       cardEl.classList.add("state-timeout");
       document.getElementById("meaningHint").style.display = "none";
@@ -2655,7 +2661,7 @@ function renderLearnUI(shouldSpeak) {
       document.getElementById("meaningZh").textContent = c.zh;
       subEl.style.display = "block";
       subEl.className = "meaning-sub";
-      subEl.textContent = "❌ 已打回队尾稍后重考！看一眼记住，按 Space 继续下一词";
+      subEl.textContent = "稍后再试";
 
       btnSp.className = "btn-act btn-learn-next";
       btnSp.innerHTML = '记住了 · 下一词 <kbd>Space</kbd>';
@@ -2665,23 +2671,42 @@ function renderLearnUI(shouldSpeak) {
       document.getElementById("meaningHint").style.display = "none";
       document.getElementById("meaningZh").style.display = "block";
       document.getElementById("meaningZh").textContent = c.zh;
-      subEl.style.display = "block";
-      subEl.className = "meaning-sub ok";
-      subEl.textContent = "核对一下：刚才想对了吗？想对按 Space 过关，想错按 Enter 打回重考";
+      subEl.style.display = "none";
 
       btnSp.className = "btn-act btn-easy";
-      btnSp.innerHTML = '✅ 确实想对了 · 过关 <kbd>Space</kbd>';
+      btnSp.innerHTML = '想对了 <kbd>Space</kbd>';
       btnEn.className = "btn-act btn-hard-act";
-      btnEn.innerHTML = '❌ 想错了 · 打回重背 <kbd>Enter</kbd>';
+      btnEn.innerHTML = '再考一次 <kbd>Enter</kbd>';
     }
   }
 
-  const cue = document.getElementById("learnCue");
-  cue.textContent = (learnStage === "preview" || learnRevealed) ? (window.recallCue?.(c.w) || "") : "";
-  cue.hidden = !cue.textContent;
+  renderLearnMeaning(c, item);
   if (shouldSpeak && (document.getElementById("chkAutoSpeak").checked || isBlind)) {
     speakText(c.w);
   }
+}
+
+function renderLearnMeaning(c, item) {
+  const hint = document.getElementById("meaningHint");
+  const answer = document.getElementById("meaningZh");
+  const more = document.getElementById("learnMore");
+  const link = learnLink(c);
+  const preview = learnStage === "preview";
+  const visible = learnRevealed || (preview && !link);
+  const showLink = link && (preview ? !item.hideLink : item.helped || learnMissedThisRound);
+  hint.replaceChildren();
+  hint.style.display = !showLink && visible ? "none" : "block";
+  if (showLink) {
+    renderMixedLine(hint, c.w, link);
+  } else if (!visible) hint.textContent = "想起中文了吗？";
+  const core = link ? c.zh.split(/[，,；;](?![^（(]*[）)])/)[0].trim() || c.zh : c.zh;
+  answer.style.display = visible ? "block" : "none";
+  answer.textContent = visible ? core : "";
+  more.open = false;
+  const cue = visible ? window.recallCue?.(c.w) : "";
+  document.getElementById("learnFull").textContent = visible && core !== c.zh ? c.zh : "";
+  document.getElementById("learnCue").textContent = cue || "";
+  more.hidden = !visible || (!cue && core === c.zh);
 }
 
 function handleLearnSpace() {
@@ -2690,6 +2715,12 @@ function handleLearnSpace() {
     return;
   }
   if (learnStage === "preview") {
+    if (!learnRevealed && learnLink(learnQueue[learnPos].card)) {
+      learnRevealed = true;
+      renderLearnUI(false);
+      return;
+    }
+    learnRevealed = false;
     learnPos++;
     if (learnPos >= learnQueue.length) {
       enterLearnQuizStage();
@@ -2700,6 +2731,7 @@ function handleLearnSpace() {
   }
   // learnStage === "quiz"
   if (!learnRevealed) {
+    if (learnQueue[learnPos].helped) return handleLearnEnter();
     learnRevealed = true;
     learnMissedThisRound = false;
     renderLearnUI(false);
@@ -2733,11 +2765,18 @@ function handleLearnSpace() {
 }
 
 function handleLearnEnter() {
+  if (timeoutTimerId) return;
   if (learnStage === "done") {
     if (doneEnterAction) doneEnterAction();
     return;
   }
   if (learnStage === "preview") {
+    const item = learnQueue[learnPos];
+    if (learnLink(item.card) && !learnRevealed) {
+      item.hideLink = !item.hideLink;
+      renderLearnUI(false);
+      return;
+    }
     speakCurrent();
     return;
   }
@@ -2748,6 +2787,11 @@ function handleLearnEnter() {
   }
   // Whether unrevealed ("完全忘了") or revealed ("想错了") -> mark missed & requeue to back
   const item = learnQueue[learnPos];
+  if (!learnRevealed && !item.helped && learnLink(item.card)) {
+    item.helped = true;
+    renderLearnUI(false);
+    return;
+  }
   recordPostLearnMiss(item.card);
   saveState();
   learnQueue.push({ card: item.card, retry: true });
@@ -2909,12 +2953,13 @@ function restartCurrentGroup() {
 
 function shuffleCurrentGroup() {
   if (appMode === "learn") {
-    const rest = learnQueue.slice(learnPos);
+    const start = learnPos + (learnRevealed || learnQueue[learnPos]?.helped ? 1 : 0);
+    const rest = learnQueue.slice(start);
     for (let i = rest.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [rest[i], rest[j]] = [rest[j], rest[i]];
     }
-    learnQueue = learnQueue.slice(0, learnPos).concat(rest);
+    learnQueue = learnQueue.slice(0, start).concat(rest);
     renderLearnUI(false);
     return;
   }
@@ -2975,6 +3020,7 @@ document.addEventListener("keydown", (e) => {
     if (e.code === "Escape") closeSyncModal();
     return;
   }
+  if (e.target.closest("#learnMore summary") && e.key === "Enter") return;
   if (e.code === "Space") {
     if (e.repeat) { e.preventDefault(); return; }
     if (document.activeElement && (document.activeElement.tagName === "SELECT" || document.activeElement.tagName === "INPUT" || document.activeElement.tagName === "BUTTON")) {

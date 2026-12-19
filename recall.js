@@ -92,13 +92,15 @@ else (() => {
   }
   let clues, started;
   function buildClues(cards) {
+    const sense = cards[(run.misses[word] || 0) % cards.length];
     const options = {
+      mix: activeBook === "cet6" && window.learnLinks?.[sense.id],
       pair: window.recallPhrases?.[word],
       cue: bridges[word] || window.recallCue?.(word),
       note: run.notes[word],
       initial: cards.some(c => firstHint(c.zh)) && hintText(cards)
     };
-    const ids = ["pair","cue","note","initial"].filter(id => options[id]);
+    const ids = ["mix","pair","cue","note","initial"].filter(id => options[id]);
     const first = run.style === "auto" ? (run.misses[word] || 0) % ids.length : ids.indexOf(run.style);
     if (first > 0) ids.push(...ids.splice(0, first));
     return ids.map(id => ({ id, text: options[id] }));
@@ -148,6 +150,9 @@ else (() => {
     revealed = false;
     started = Date.now();
     el("rcPair").textContent = el("rcCompare").textContent = "";
+    el("rcMore").hidden = true;
+    el("rcMore").open = false;
+    el("rcLong").textContent = "";
     for (const id of ["rcSpeak","rcSlow","rcHelp"]) el(id).hidden = true;
     el("rcHint").hidden = true;
     el("rcSweep").disabled = false;
@@ -210,10 +215,12 @@ else (() => {
   }
 
   function showHint() {
-    const labels = {pair:"英文搭配", note:"我的笔记", cue:"联想助记", initial:"中文首字"};
+    const labels = {mix:"口语短句", pair:"英文搭配", note:"我的笔记", cue:"联想助记", initial:"中文首字"};
     el("rcHint").hidden = !clues[hinted];
     if (clues[hinted]) el("rcHint").textContent = "提示 · " + labels[clues[hinted].id] + " H";
-    el("rcCue").textContent = hinted ? clues.slice(0,hinted).map(c=>c.text).join("\n") : "先说出中文，多义词尽量说全。";
+    const clue = clues[hinted-1];
+    if (clue?.id === "mix") renderMixedLine(el("rcCue"), word, clue.text);
+    else el("rcCue").textContent = clue?.text || "先说中文，再翻卡";
     if (hinted) el("rcFoot").textContent = "已用提示 · 本次将加入复测";
   }
 
@@ -267,7 +274,9 @@ else (() => {
       ].filter(Boolean).join(" ")).join("\n");
       const seconds = ((Date.now() - started) / 1000).toFixed(1);
       el("rcMeta").textContent = (pronunciation[word] || (cards[0].ph ? "/" + cards[0].ph + "/" : "")) + " · " + seconds + " 秒翻卡 · 曾需巩固 " + (run.misses[word] || 0) + " 次";
-      el("rcCue").textContent = bridges[word] || window.recallCue?.(word) || "";
+      el("rcCue").textContent = "";
+      el("rcMore").hidden = false;
+      el("rcLong").textContent = bridges[word] || window.recallCue?.(word) || "";
       el("rcPair").textContent = window.recallPhrases?.[word] || "";
       el("rcTwin").hidden = false;
       el("rcTwin").value = run.twins[word] || "";
@@ -343,6 +352,7 @@ else (() => {
       return;
     }
     if (e.target.closest("#rcPrefs") || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.target.tagName === "SUMMARY" && e.key === "Enter") return;
     if (["1","2","3","4","h","H"].includes(e.key)) {
       e.preventDefault();
       if (!e.repeat) {
