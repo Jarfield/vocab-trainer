@@ -85,7 +85,7 @@ window.learnLinks = Object.freeze({
   83: "这道题有更快的@吗？", // solution
   84: "一辆@停在仓库门口", // van
   85: "水壶烧着烧着突然@了", // bust
-  86: "这事得@一下学校", // appeal
+  86: "遇到困难可以向学校@", // appeal
   87: "合同最后一@写明了付款日期", // item
   88: "先@你是老板", // assume
   89: "总吃泡面，@跟不上", // nutrition
@@ -104,17 +104,17 @@ window.learnLinks = Object.freeze({
   102: "宿舍楼维修@还差一笔", // fund
   103: "主管催了半天，他还是不肯@", // submit
   104: "这是一种@材料", // multiple
-  105: "食堂今天有@好几种套餐", // various
+  105: "食堂今天有@套餐", // various
   106: "同一件事他又讲了另一种@", // version
   107: "伤口别用@消毒", // alcohol
-  108: "这款手机的@评分挺高", // rating
+  108: "这家店的@只有两星", // rating
   109: "这个牌子的@一眼就认得出", // trademark
   110: "记者正在现场进行@", // coverage
-  111: "我完全@他会准时到", // confidence
-  112: "保安冲上去@拦住小偷", // attack
+  111: "我对他有充分的@", // confidence
+  112: "狼群开始@落单的羊", // attack
   113: "先寄两个@给实验室检测", // sample
   114: "门一刷卡就@开", // automatic
-  115: "酒店订了个@套房", // suite
+  115: "订个带客厅的@吧", // suite
   116: "客户是他的@，合同得改好", // client
   117: "对普通家庭来说，买游艇太@", // luxury
   118: "这家店的面真@，下次还来", // fantastic
@@ -159,14 +159,14 @@ window.learnLinks = Object.freeze({
   157: "这是他@的决定", // initial
   158: "公司发了份公开@", // statement
   159: "商家@一周内送到", // guarantee
-  160: "睡前少刷手机，对@心理状态好", // mental
+  160: "熬夜有损@健康", // mental
   161: "课程调整要先交给@讨论通过", // committee
   162: "我买了这本小说的@版本", // paperback
   163: "今晚名单里@了三个人", // figure
   164: "你平安就好，真是种@", // relief
   165: "救援@马上出发", // squad
   166: "宿舍新装了@门锁", // electronic
-  167: "@要是下雨，球赛就取消", // provided
+  167: "@下雨，球赛就取消", // provided
   168: "这条@大家都得遵守", // regulation
   169: "先把文件@到新电脑", // transfer
   170: "沙漠里有@高温", // extreme
@@ -175,7 +175,7 @@ window.learnLinks = Object.freeze({
   173: "周末大家去公园参加@", // recreation
   174: "投稿可以留空姓名，保持@", // anonymous
   175: "大火几乎把仓库@", // ruin
-  176: "钥匙丢了你得@负责", // responsible
+  176: "钥匙丢了，谁来@", // responsible
   177: "这颗青梅吃起来很@", // acid
   178: "群里都说不去，我@了", // negative
   179: "这事得走@程序才行", // legal
@@ -187,7 +187,7 @@ window.learnLinks = Object.freeze({
   185: "他半夜穿西装去食堂，打扮真@", // weird
   186: "出了事故谁担@？", // liability
   187: "这幅画走的是@路线", // abstract
-  188: "我对花粉特别@敏感", // sensitive
+  188: "我对花粉特别@", // sensitive
   189: "这篇论文偏@，读起来费劲", // academic
   190: "网页每个功能都是独立@", // module
   191: "请检查网线是否@牢固", // connection
@@ -209,7 +209,7 @@ window.learnLinks = Object.freeze({
   207: "今年@预算又砍了", // finance
   208: "那位@提出了新议案", // senator
   209: "老熬夜成了他的坏@", // vice
-  210: "这片地@邻着学校", // border
+  210: "操场北边@一条小河", // border
   211: "他一脚@上门", // bang
   212: "证据确凿，他仍@事实", // deny
   213: "他假装@混进了对方", // spy
@@ -238,7 +238,7 @@ window.learnLinks = Object.freeze({
   236: "这题先用竖式做@", // addition
   237: "这家店离宿舍近是最大@", // advantage
   238: "这款手套@水，适合雨天穿", // proof
-  239: "他看我的眼神有点@不对劲", // suspicious
+  239: "他看谁都一脸@", // suspicious
   240: "大家回到@座位继续上课", // respective
   241: "她相信相遇是命中@", // destiny
   242: "床底下有只@", // bug
@@ -246,13 +246,13 @@ window.learnLinks = Object.freeze({
   244: "这就是@案例", // classic
   245: "这家店靠好口碑赢得了@", // reputation
   246: "这几个字该怎么@才准确", // define
-  247: "今晚吃面还是吃饭，@二选一", // alternative
+  247: "没票了，有@方案吗", // alternative
   248: "在食堂碰见她，我差点没@", // recognize
   249: "这家店的@营业额涨了", // revenue
   250: "插座冒火花，快切断@电源", // electrical
   251: "请保持@音量，不要太响", // minimum
   252: "这个插件和旧版系统@吗？", // compatible
-  253: "我们用房子@借款", // mortgage
+  253: "他把房子@给了银行", // mortgage
   254: "爸爸在汽车@里上班", // workshop
   255: "半夜防盗@响了", // alarm
   256: "订单正在工厂进行@", // processing
@@ -260,17 +260,17 @@ window.learnLinks = Object.freeze({
   258: "安全永远是第一@", // priority
   259: "他终于@自己犯错", // admit
   260: "客人来了要有礼貌地@", // behave
-  261: "新生今天去@报到", // register
+  261: "新生先去教务处@", // register
   262: "这份工作是@的，不会轻易变动", // permanent
   263: "每个人都应享有选择生活的@", // privacy
   264: "我最近在找暑期@", // employment
-  265: "这只小猫也太@可爱了", // cute
+  265: "小猫歪头也太@了", // cute
   266: "这些书都是我的@", // property
   267: "公司@状况不太好", // financial
   268: "这理由听着太@了", // incredible
   269: "发我一份@版，路上看完", // brief
   270: "今年工厂@增长明显", // output
-  271: "人们常把乌鸦@不祥的预兆", // associate
+  271: "一看到乌鸦，我就@到厄运", // associate
   272: "我找了家@帮忙办签证", // agent
   273: "他终于@自己选错了课", // acceptance
   274: "随手关灯能@省电", // conservation
@@ -317,7 +317,7 @@ window.learnLinks = Object.freeze({
   315: "他做事糊涂得像个@", // idiot
   316: "这身衣服去面试挺@的", // appropriate
   317: "他刚走到门口，警察就@上来了", // approach
-  318: "按@规定时间交作业", // given
+  318: "请在@时间内答完", // given
   319: "这蛋糕有三@", // layer
   320: "这饭做得还算@，能吃", // decent
   321: "这个@很有名，大家一眼就认得", // brand
@@ -327,10 +327,10 @@ window.learnLinks = Object.freeze({
   325: "你有权自己做@", // option
   326: "山上那座@城墙保存得真好", // ancient
   327: "这汤少了关键@吧", // element
-  328: "出门记得@避开晚高峰", // avoid
+  328: "早点走，@晚高峰", // avoid
   329: "新电脑我已经@好开发环境了", // install
   330: "这场比赛我们@拿了几分", // score
-  331: "追剧我更爱看@连续剧", // serial
+  331: "这起@盗窃案又有新线索", // serial
   332: "宿舍突然停电，赶紧报@情况", // emergency
   333: "那位@正在调查案件", // detective
   334: "那是个@皆知的名字", // household
@@ -354,7 +354,7 @@ window.learnLinks = Object.freeze({
   352: "这份通知盖了@公章", // authority
   353: "把两份作业放一起@一下", // compare
   354: "现场聚集了@观众", // significant
-  355: "这片是@住宅区", // residential
+  355: "这片是@区，晚上别鸣笛", // residential
   356: "这个@坏了，赶紧换一个", // device
   357: "医生给我开了张止咳@", // prescription
   358: "打印材料还要交@费用", // additional
@@ -385,7 +385,7 @@ window.learnLinks = Object.freeze({
   383: "这房租我可@不起", // afford
   384: "这个游戏的@变化挺明显", // dynamic
   385: "她符合条件，有资格@", // eligible
-  386: "这家@公司刚搬进园区", // corporate
+  386: "出差刷@卡，别用私卡", // corporate
   387: "宿舍还得留点@药品", // stock
   388: "他把纸团@进了垃圾桶", // cast
   389: "她很有语言@", // faculty
@@ -396,7 +396,7 @@ window.learnLinks = Object.freeze({
   394: "这周轮到我@宿舍卫生", // administration
   395: "健身完记得补点@", // protein
   396: "法官签了张@搜查令", // warrant
-  397: "学校@奖给他一笔助学金", // grant
+  397: "这笔科研@够用一年", // grant
   398: "我帮你搬家，不用拿东西@", // reward
   399: "学校出台新@，考试不能带手机", // legislation
   400: "他住得太@，快递都不送", // remote
@@ -409,7 +409,7 @@ window.learnLinks = Object.freeze({
   407: "文件格式@好了吗？", // conversion
   408: "别总@身边人的提醒", // ignore
   409: "这套@离学校很近", // apartment
-  410: "这软件在旧机上@跑得动", // function
+  410: "这软件在旧手机上能@吗", // function
   411: "房东决定@拖欠房租的租客", // sue
   412: "没盖章的合同就是@的", // void
   413: "舞台上的灯光@夺目", // gorgeous
@@ -425,7 +425,7 @@ window.learnLinks = Object.freeze({
   423: "这辆@汽车跑起来很安静", // electric
   424: "他这人@挺直爽的", // character
   425: "她担任@主管工作", // executive
-  426: "车子猛地@抖了一下", // jerk
+  426: "车子突然@了一下", // jerk
   427: "走夜路要保持@", // alert
   428: "自习室还有空位@吗", // available
   429: "孩子还不懂这个@", // concept
@@ -435,7 +435,7 @@ window.learnLinks = Object.freeze({
   433: "请查看@版本的使用说明", // current
   434: "他为救队友@了自己", // sacrifice
   435: "周末篮球@报名快截止了", // competition
-  436: "这家店的服务太@差劲了", // pathetic
+  436: "等了两小时，服务真@", // pathetic
   437: "期末周也得@规律作息", // maintain
   438: "先看下校车@几点发车", // schedule
   439: "今晚那支@要登台演出", // band
@@ -475,19 +475,19 @@ window.learnLinks = Object.freeze({
   473: "有图有真相，拿@来", // evidence
   474: "现场找到的指纹成了关键@", // witness
   475: "他@自己已经交过作业", // claim
-  476: "他把案发过程讲得很@生动", // graphic
+  476: "他讲得很@，像亲眼见过", // graphic
   477: "他身上@带了些零钱", // barely
   478: "这句口头@放在这里不太顺", // expression
   479: "孩子们沿着林间@散步", // lane
-  480: "这篇论文被@进核心期刊了", // rank
+  480: "他在班里能@前十", // rank
   481: "把杯子放到秤上，称下@重量", // target
   482: "给电脑@后速度更快", // upgrade
   483: "我举手@这个安排", // approval
-  484: "把冰箱里的冻肉@切碎", // crush
+  484: "先把冰块@成冰沙", // crush
   485: "骑车记得戴好@", // mask
   486: "我们随机@一位观众", // random
   487: "医生说他得了@，需要治疗", // cancer
-  488: "这活儿他做得挺@熟练", // expert
+  488: "看这刀工，手法真@", // expert
   489: "轮胎里的@有点低", // pressure
   490: "最后一球起了@作用", // critical
   491: "敢不敢来场一对一@？", // challenge
@@ -520,7 +520,7 @@ window.learnLinks = Object.freeze({
   518: "请按意见@这份计划", // modify
   519: "医生给眼镜换了新@", // lens
   520: "这批货还在@途中", // transit
-  521: "图书馆有本世界@地图册", // atlas
+  521: "查查世界@，冰岛在哪", // atlas
   522: "底盘@很好，车开着很稳", // stability
   523: "快把快递盒@到墙边", // stack
   524: "我这周忙得@，饭都顾不上吃", // deadly
@@ -557,7 +557,7 @@ window.learnLinks = Object.freeze({
   555: "这笔@将用于救助灾民", // donation
   556: "沿着湖边画个半圆@", // arc
   557: "眼前铺开一片@草原", // vast
-  558: "我@觉得他不会来了", // reckon
+  558: "我@他今晚不会来了", // reckon
   559: "这次@要挨家登记", // census
   560: "这位@正在做手术", // surgeon
   561: "听到噩耗，她满心@", // grief
@@ -576,7 +576,7 @@ window.learnLinks = Object.freeze({
   574: "他下手太@，把队友都打伤了", // brutal
   575: "别在背后@别人", // gossip
   576: "病毒主要靠飞沫@开", // transmission
-  577: "换季后皮肤开始@掉皮", // shed
+  577: "蛇每年要@几次皮", // shed
   578: "我们请了位法律@帮忙", // consultant
   579: "老师反复@这条公式", // emphasis
   580: "就擦破一点，伤得很@", // slight
@@ -591,10 +591,10 @@ window.learnLinks = Object.freeze({
   589: "法庭上她提供了关键@", // testimony
   590: "把地上的灰都@起来", // vacuum
   591: "针尖@了我一下", // stab
-  592: "这门课重视师生@互动", // interaction
+  592: "这门课重视师生@", // interaction
   593: "退租前记得看清@", // lease
   594: "我一眼就@出他了", // recognition
-  595: "他讲段子特别@滑稽", // comic
+  595: "他走路自带@效果", // comic
   596: "床边那个@里塞满了零食", // cabinet
   597: "他因病@了今天的会议", // absence
   598: "这部电影讲述了一个@故事", // tragic
@@ -622,12 +622,12 @@ window.learnLinks = Object.freeze({
   620: "球落地后又高高@起来", // bounce
   621: "今晚是我们@隔壁班", // versus
   622: "他是本地的@居民", // resident
-  623: "别把我@你们的纠纷里", // involve
+  623: "别把我@到你们的纠纷里", // involve
   624: "毕业后终于经济@了", // independence
   625: "他家条件不好，从小过得很@", // poverty
   626: "我@从今天开始早起", // resolve
   627: "销量预计会在年底@", // peak
-  628: "实验里生成了@复合物", // compound
+  628: "这词由两个词拼成，是@词", // compound
   629: "这话伤了他的@", // ego
   630: "为这点小事吵架太@", // petty
   631: "这场@事故夺走了生命", // fatal
@@ -654,7 +654,7 @@ window.learnLinks = Object.freeze({
   652: "这场会谈是@的", // triple
   653: "两条线一直@延伸", // parallel
   654: "擅自改约就是@协议", // breach
-  655: "空调外机一直在@响", // buzz
+  655: "耳边一直有蚊子在@", // buzz
   656: "村里忽然爆发了@", // plague
   657: "这旧书别@，还能卖", // abandon
   658: "请不要@别人的私人事务", // interfere
@@ -687,7 +687,7 @@ window.learnLinks = Object.freeze({
   685: "桌上散落着木头@", // chip
   686: "这片土地是@的", // sacred
   687: "把图片@成黑白风格", // convert
-  688: "他戴口罩@装成外卖员进门", // disguise
+  688: "他戴上假发，@成老人", // disguise
   689: "下单前先看清电脑的@", // specification
   690: "高山上的@格外清新", // atmosphere
   691: "冬天穿件@内衣更暖", // thermal
@@ -738,14 +738,14 @@ window.learnLinks = Object.freeze({
   736: "我先@一遍这份报告", // scan
   737: "把柠檬@进茶里", // squeeze
   738: "警方在河边发现一具@", // corpse
-  739: "我只看了@一部分内容", // partial
+  739: "我只看了@内容", // partial
   740: "这座@城墙还留着", // antique
   741: "这项工程仍在@进行", // ongoing
   742: "周末吃饭记得先@座", // reservation
-  743: "把重复的文件@删掉就行", // eliminate
+  743: "先@两个错误选项", // eliminate
   744: "开了隐身就@了", // invisible
   745: "阳台堆的旧箱子都是@", // junk
-  746: "画画先把@画布固定好", // canvas
+  746: "画画先把@固定好", // canvas
   747: "这孩子既勤奋又@", // intelligent
   748: "进站请出示@", // identification
   749: "这药得放@的地方保存", // stable
@@ -755,7 +755,7 @@ window.learnLinks = Object.freeze({
   753: "他扣动@，发出一声枪响", // trigger
   754: "大家@关注安全", // primarily
   755: "他用数据@自己的观点", // demonstrate
-  756: "这顿饭大概@花了五十", // estimate
+  756: "我@这顿饭得花五十", // estimate
   757: "这件外套的面料是棉质@", // fabric
   758: "这方案不错，大家都@", // approve
   759: "台风天骑车上路太@", // hazardous
@@ -775,7 +775,7 @@ window.learnLinks = Object.freeze({
   773: "体检报告说我的@指标偏高", // kidney
   774: "刚刷到条校园@说食堂停电了", // bulletin
   775: "做人要有自己的@", // principle
-  776: "盘点前先核对@清单", // inventory
+  776: "盘点前先核对@", // inventory
   777: "他个性@怎么劝也不听", // stubborn
   778: "这页内容太绕，我得慢慢@", // digest
   779: "他趁老师不在@出去了", // sneak
@@ -783,7 +783,7 @@ window.learnLinks = Object.freeze({
   781: "他的帮忙对破案很@", // instrumental
   782: "他们世代生活在@", // tribe
   783: "球赛输了，门口一群@围住裁判", // mob
-  784: "照片@拍出了他没睡醒的样子", // expose
+  784: "这张照片@了他的行踪", // expose
   785: "婚礼上两人交换@", // oath
   786: "每个@终将离去", // mortal
   787: "这份实习经历对找工作很有@", // worthy
@@ -800,12 +800,12 @@ window.learnLinks = Object.freeze({
   798: "我们四处@失踪的小猫", // quest
   799: "这个函数的@得先调好", // parameter
   800: "修这类机器得有专业@技术", // expertise
-  801: "我更@喜欢住靠窗那张床", // preference
+  801: "选床位时我对靠窗的有@", // preference
   802: "博物馆里摆着@皇冠", // imperial
   803: "老师@了我的进步", // compliment
   804: "点咖啡别忘了用这张@", // coupon
   805: "行李箱放暖气边都@了", // bulk
-  806: "这张成绩单@看出差距", // reflect
+  806: "成绩单能@学习情况", // reflect
   807: "他点头表示@", // consent
   808: "这食堂的菜难吃得真@", // dreadful
   809: "手指划破了，一直在@", // bleed
@@ -852,8 +852,8 @@ window.learnLinks = Object.freeze({
   850: "那支军队越过边境发动@进攻", // aggressive
   851: "酒窝是@的吗？", // genetic
   852: "这台空调@耗电太多了", // consumption
-  853: "目击者愿意出庭@经过", // testify
-  854: "按这个步骤做才@合乎逻辑", // logical
+  853: "目击者愿意出庭@", // testify
+  854: "这推理前后矛盾，不太@", // logical
   855: "她待人@周到，大家都喜欢她", // courtesy
   856: "有事咱俩直接@吧", // communicate
   857: "教书是她热爱的@", // profession
@@ -863,12 +863,12 @@ window.learnLinks = Object.freeze({
   861: "旧酒都存放在@里", // cellar
   862: "车开到半路突然@了", // stall
   863: "每个人口味都不一样会@", // vary
-  864: "警方在他包里查获了@毒品", // cocaine
+  864: "警方在他包里查获了@", // cocaine
   865: "把数值代入@计算", // formula
   866: "电脑坏了最好问问维修@", // specialist
-  867: "外卖迟到我就@打电话投诉", // complain
+  867: "外卖又迟到，难怪他要@", // complain
   868: "开学第一天要走入学@", // ritual
-  869: "请大家@现场秩序", // comply
+  869: "进厂必须@安全规定", // comply
   870: "孩子的@陪他参加家长会", // guardian
   871: "骑车别松手，先@住车把", // grip
   872: "新项目要@两名助理", // engage
@@ -876,7 +876,7 @@ window.learnLinks = Object.freeze({
   874: "请剪下这一@备用", // segment
   875: "我一站起来就觉得@", // dizzy
   876: "这笔收入能@部分损失", // offset
-  877: "别这么@幼稚地赌气", // naive
+  877: "别这么@，还玩冷战", // naive
   878: "再不交作业，老师就要@扣分了", // threaten
   879: "她努力@了损失", // recover
   880: "快递都堆在后面的@", // warehouse
@@ -910,7 +910,7 @@ window.learnLinks = Object.freeze({
   908: "地震后他们@活了下来", // survival
   909: "我可不想被这事@进去", // involvement
   910: "这台相机轻便@，适合旅行", // compact
-  911: "她看到成绩单就@笑了", // beam
+  911: "听到自己夺冠，她立马@", // beam
   912: "那帮人打架特别@，还骂路人", // savage
   913: "这位@率军赢得胜利", // marshal
   914: "地板刚拖完，走路小心会@倒", // slide
@@ -952,14 +952,14 @@ window.learnLinks = Object.freeze({
   950: "他们采取@值班的方式", // alternate
   951: "上自习得保持@，别吵", // concentration
   952: "她对家人满怀@", // affection
-  953: "分组功能让找队友@方便多了", // facilitate
+  953: "开侧门能@学生出入", // facilitate
   954: "学校@统计一次食堂满意度", // quarterly
   955: "新设备让生产更@", // efficient
   956: "班里那个@总爱欺负同学", // bully
   957: "这伙@专印盗版书", // pirate
-  958: "他脚受伤了，走路有点@跛", // lame
+  958: "他脚受伤了，走路有点@", // lame
   959: "这段程序跑得快，@确实不错", // efficiency
-  960: "别拿生活费去@赌钱", // gamble
+  960: "别拿生活费去@", // gamble
   961: "坏掉的电池得尽快@", // disposal
   962: "考试临近，她心里满是@", // anxiety
   963: "把字体调大能@可读性", // enhance
@@ -997,7 +997,7 @@ window.learnLinks = Object.freeze({
   995: "那个@根本不存在", // myth
   996: "今天是结婚十@", // anniversary
   997: "我们在高速路旁找了家@", // motel
-  998: "每天早晨散步是她的@习惯", // routine
+  998: "每天早晨散步是她的@", // routine
   999: "他患有@咳嗽多年", // chronic
   1000: "得和合同规定保持@", // accordance
   1001: "姐姐陪我@去医院检查", // accompany
@@ -1013,8 +1013,8 @@ window.learnLinks = Object.freeze({
   1011: "他谈判时显得格外@", // sophisticated
   1012: "地球是@共同的家", // humanity
   1013: "去问问柜台的@", // clerk
-  1014: "猫蹲窗边@捕老鼠", // prey
-  1015: "她穿得真@优雅", // elegant
+  1014: "猫头鹰夜里@田鼠", // prey
+  1015: "她穿礼服的样子真@", // elegant
   1016: "她正在读一本文学@", // literary
   1017: "写代码时我得关通知才能@", // concentrate
   1018: "我刚@一眼群消息，没看到作业", // glance
@@ -1023,15 +1023,15 @@ window.learnLinks = Object.freeze({
   1021: "今晚赶上末班车的@不大", // probability
   1022: "人群后面有人用力@他", // shove
   1023: "今晚最后一次@", // rehearsal
-  1024: "答应的事就得@做到", // fulfill
+  1024: "答应了就得@承诺", // fulfill
   1025: "最近总提不起劲，可能有点@", // depression
   1026: "电脑重启后@正常了", // restore
-  1027: "@送件的人刚放下快递", // messenger
+  1027: "国王派@送来密信", // messenger
   1028: "他穿中山装站得很有@", // dignity
   1029: "水管工换了一个@", // valve
-  1030: "蚊子咬了就@挠两下", // scratch
+  1030: "背上好痒，帮我@一下", // scratch
   1031: "猫从门缝底下@了过去", // crawl
-  1032: "她发现丈夫有了@情人", // mistress
+  1032: "她发现丈夫有了@", // mistress
   1033: "手一碰就缩回来是人的@", // instinct
   1034: "她一直很@自己的队友", // loyal
   1035: "这张桌子长宽@都量一下", // dimension
@@ -1047,7 +1047,7 @@ window.learnLinks = Object.freeze({
   1045: "她最近总犯困，检查后发现是@", // pregnancy
   1046: "我们站在@边远眺", // cliff
   1047: "论文的@是今晚十二点", // deadline
-  1048: "晚饭吃啥，咱俩@决定", // toss
+  1048: "谁先发球？拿硬币@吧", // toss
   1049: "这地图覆盖的@范围挺大", // extent
   1050: "衣服按颜色@好再放回去", // arrangement
   1051: "冰箱门上贴着个@吸盘", // magnetic
@@ -1081,7 +1081,7 @@ window.learnLinks = Object.freeze({
   1079: "他一直在@更好的机会", // pursuit
   1080: "她毕业后创业当了@老板", // entrepreneur
   1081: "这幅画几乎达到了@", // perfection
-  1082: "遇到争议时，我们要保持@判断", // rational
+  1082: "先冷静，保持@", // rational
   1083: "我们中午去学校@", // cafeteria
   1084: "过期卡已经@不能用了", // invalid
   1085: "工位之间有道@", // partition
@@ -1089,9 +1089,9 @@ window.learnLinks = Object.freeze({
   1087: "事故后他成了需要帮助的@", // cripple
   1088: "古书里记载了那位@", // prophet
   1089: "老师把错题都@出来了", // highlight
-  1090: "仓库还有@多出来的课桌", // surplus
+  1090: "仓库还有@的课桌", // surplus
   1091: "那只猫在雨夜@了", // stray
-  1092: "别凭@猜测就说他抄袭", // assumption
+  1092: "别凭@就说他抄袭", // assumption
   1093: "她这次答辩表现得特别@", // exceptional
   1094: "生日蛋糕外面裹了一层@", // wax
   1095: "洗洁精一倒进去就开始@", // foam
@@ -1130,10 +1130,10 @@ window.learnLinks = Object.freeze({
   1128: "请在纸张@处注明页码", // margin
   1129: "这是几种观点的@", // synthesis
   1130: "厨房刚烤好一@饼干，快来尝尝", // batch
-  1131: "我们中午在食堂@吃饭", // dine
+  1131: "今晚一起去餐厅@吧", // dine
   1132: "新主管暂时担任@负责人", // interim
   1133: "我室友最近在读@专业", // sociology
-  1134: "这张卡的余额@有限", // finite
+  1134: "预算@，得省着花", // finite
   1135: "饭后我们一起吃@", // pudding
   1136: "这段代码逻辑太@，我看晕了", // elaborate
   1137: "他靠着一张@的嘴说服了大家", // slick
@@ -1160,7 +1160,7 @@ window.learnLinks = Object.freeze({
   1158: "社团年会订了桌丰盛的@", // banquet
   1159: "医生发现他的@有些狭窄", // artery
   1160: "别@我，我在写代码", // distract
-  1161: "这两队下场还有一场@比赛", // rival
+  1161: "两家@公司都在抢这个客户", // rival
   1162: "两组@成一组吧", // merge
   1163: "老师每周给我两小时@", // tuition
   1164: "下雨天还晒被子，这也太@", // irony
@@ -1171,11 +1171,11 @@ window.learnLinks = Object.freeze({
   1169: "我求了半天，室友才答应帮忙@", // plead
   1170: "冰箱门上贴着一块@", // magnet
   1171: "摔了一跤，@疼得厉害", // spine
-  1172: "这条路@很陡", // slope
+  1172: "这条路向河边@", // slope
   1173: "下周能看到日@，别错过了", // eclipse
   1174: "这段@刚好够放一首歌", // span
   1175: "这种@在冬天常见", // phenomenon
-  1176: "爱迟到是他的@作风", // characteristic
+  1176: "爱迟到是他的@", // characteristic
   1177: "这道菜加点@味道更香", // spice
   1178: "报告中请@相关研究作为依据", // cite
   1179: "信任是合作中@的一环", // integral
@@ -1189,7 +1189,7 @@ window.learnLinks = Object.freeze({
   1187: "剪辑流畅，保证了故事的@", // continuity
   1188: "睡眠会影响@能力", // cognitive
   1189: "撒一把@，麻雀就都飞过来了", // grain
-  1190: "把数据整理成@数字表格", // numerical
+  1190: "请按@大小排序", // numerical
   1191: "他听完消息，顿时@大作", // fury
   1192: "裸露的电线是个@", // hazard
   1193: "这次调整不会@原定计划", // alter
@@ -1202,7 +1202,7 @@ window.learnLinks = Object.freeze({
   1200: "同学们不该@口音", // mock
   1201: "士兵清点枪支和@", // ammunition
   1202: "这面墙得好好@一下", // preserve
-  1203: "别拿迟到来@找借口", // justify
+  1203: "赶时间就能@闯红灯吗", // justify
   1204: "帮我把箱子@上来", // haul
   1205: "新鞋磨得我@生疼", // heel
   1206: "这把刀已经很@", // blunt
@@ -1210,7 +1210,7 @@ window.learnLinks = Object.freeze({
   1208: "新娘进门时戴着@", // veil
   1209: "买房前要有@的预算", // realistic
   1210: "学生上街抗议，爆发了@", // rebellion
-  1211: "这两份作业答案@一模一样", // identical
+  1211: "两份作业连错字都@", // identical
   1212: "这片山坡长满了@", // vegetation
   1213: "孩子们在@彩蛋上涂颜色", // Easter
   1214: "他连时间@都没有", // notion
@@ -1223,7 +1223,7 @@ window.learnLinks = Object.freeze({
   1221: "外卖小哥骑车@过路口", // streak
   1222: "我们坐在@上躲雨聊天", // porch
   1223: "他戴着@色手环", // metallic
-  1224: "锅底沾满了@油", // grease
+  1224: "锅底沾满了@", // grease
   1225: "学校临时@两辆车去接新生", // dispatch
   1226: "他们准备去西藏@两周", // expedition
   1227: "这个@得先用实验验证", // hypothesis
@@ -1241,10 +1241,10 @@ window.learnLinks = Object.freeze({
   1239: "涉及隐私时要@处理", // discreet
   1240: "这蘑菇看着就@", // poisonous
   1241: "晒伤后肩膀开始@了", // peel
-  1242: "她挺@有冲劲，准备考研", // ambitious
+  1242: "她挺@，准备考研", // ambitious
   1243: "钥匙忘教室了，赶紧回去@", // retrieve
   1244: "他伤到手，暂时@了", // disable
-  1245: "体温升高是感染的@迹象", // indication
+  1245: "体温升高是感染的@", // indication
   1246: "村里的@每天开放祈祷", // chapel
   1247: "他这项目挺@，投资人都看好", // promising
   1248: "他那副@瞧不起人的样子真烦", // contempt
@@ -1266,7 +1266,7 @@ window.learnLinks = Object.freeze({
   1264: "这件事的@其实是信任", // essence
   1265: "这枚硬币含有少量@", // nickel
   1266: "他总@挑选座位", // arbitrary
-  1267: "两种材料加热后会@融成一块", // fuse
+  1267: "两块金属高温下会@", // fuse
   1268: "双方签署了和平@", // treaty
   1269: "士兵向国旗@", // salute
   1270: "幸好这批货物仍然@", // intact
@@ -1287,21 +1287,21 @@ window.learnLinks = Object.freeze({
   1285: "他对批评总是很@", // passive
   1286: "央行调整了@政策", // monetary
   1287: "快@一下，电影要开场了", // hustle
-  1288: "听完解释我总算@安心了", // relieve
+  1288: "你的平安短信@了我的焦虑", // relieve
   1289: "她最近@头痛发作", // periodic
-  1290: "他穿那身衣服真@怪", // bizarre
-  1291: "闻到烟味，他@吸了吸鼻子", // sniff
+  1290: "他穿那身衣服真@", // bizarre
+  1291: "鼻子一酸，他@了两下", // sniff
   1292: "这套@视频适合新生入门", // instructional
   1293: "外套挂进@里了", // wardrobe
   1294: "这条规定有明确的@", // limitation
   1295: "隔壁宿舍打游戏吵得像个@", // racket
   1296: "今年的教育@增加了", // expenditure
-  1297: "没问过我就别@答应", // presume
+  1297: "没我同意，别@替我签字", // presume
   1298: "他喜欢一个人待着，过得很@", // solitary
   1299: "两条路在@交汇", // junction
   1300: "这个套餐@三菜一汤", // consist
   1301: "骑车别这么@，路口慢点", // reckless
-  1302: "他听说手机丢了，急得@大哭", // hysterical
+  1302: "他听说手机丢了，急得@", // hysterical
   1303: "屋里@太高，衣服难干", // humidity
   1304: "我打算把奖学金@进设备", // invest
   1305: "她喜欢穿裙子，打扮得很@", // feminine
@@ -1316,15 +1316,15 @@ window.learnLinks = Object.freeze({
   1314: "吃完把桌布@好收起来", // fold
   1315: "她穿着一件@的礼服", // exquisite
   1316: "这个大厅能@两百人", // accommodate
-  1317: "羽毛轻轻碰到手臂，痒得@", // tickle
+  1317: "毛衣扎得脖子有点@", // tickle
   1318: "他一直@同事的成功", // resent
   1319: "裤脚开线了，帮我@两针", // stitch
   1320: "这种清洁剂@，千万别入口", // toxic
   1321: "先把这个报错@掉再说", // tackle
-  1322: "早餐我常吃@麦片", // cereal
+  1322: "早餐我爱用牛奶泡@", // cereal
   1323: "楼上半夜装修真是个@", // nuisance
   1324: "工厂每天@数千件家具", // manufacture
-  1325: "这家店的装修风格真@奇怪", // queer
+  1325: "这味道真@，像牙膏", // queer
   1326: "公司春招正在@实习生", // recruit
   1327: "血液@不畅，手脚总发凉", // circulation
   1328: "他终于@了自己的错误", // acknowledge
@@ -1346,7 +1346,7 @@ window.learnLinks = Object.freeze({
   1344: "这方案最大的@是省时间", // merit
   1345: "他坚决@自己参与此事", // denial
   1346: "姐姐大学主修@", // geology
-  1347: "周末约着去山里@徒步", // hike
+  1347: "周末背上包去山里@", // hike
   1348: "对方态度很@，别硬聊", // hostile
   1349: "这轮改革得从制度上彻底改@", // radical
   1350: "这两种说法意思完全@", // equality
@@ -1362,7 +1362,7 @@ window.learnLinks = Object.freeze({
   1360: "拖把的@松了，得换根新的", // shaft
   1361: "她讲了个有趣的@", // narrative
   1362: "当众念错名字真@人", // embarrass
-  1363: "我没带伞，就拿外套@挡一下", // substitute
+  1363: "没黄油，拿什么当@", // substitute
   1364: "她边做饭边@小曲", // hum
   1365: "这件裙子的@边很精致", // lace
   1366: "散步对健康很@", // beneficial
@@ -1392,17 +1392,17 @@ window.learnLinks = Object.freeze({
   1390: "实习生每月有交通@", // allowance
   1391: "请沿着@走到座位旁", // aisle
   1392: "佛罗伦萨是欧洲@的重要中心", // renaissance
-  1393: "室友脾气很@温和，从不发火", // mild
+  1393: "室友脾气很@，从不发火", // mild
   1394: "这幅画真是@之作", // masterpiece
   1395: "这座体育馆有个大@", // dome
   1396: "截止时间写得太@了", // vague
-  1397: "这月水电费涨得有点@太多", // excessive
+  1397: "这月水电费涨得有点@", // excessive
   1398: "开会时手机记得调成@", // mute
   1399: "问卷最后要填@数据", // quantitative
-  1400: "听到获奖消息，她激动得@", // thrill
+  1400: "听说自己夺冠，他@得睡不着", // thrill
   1401: "别一出事就@室友偷吃", // accuse
   1402: "晚宴得穿件长@", // gown
-  1403: "别在群里发@低俗段子", // vulgar
+  1403: "别在群里发@段子", // vulgar
   1404: "别因为一次挂科就@自己", // despise
   1405: "他喝醉后@着走回家", // reel
   1406: "警方正在调查这起政要@案", // assassination
@@ -1415,7 +1415,7 @@ window.learnLinks = Object.freeze({
   1413: "工匠把铁块@成刀", // forge
   1414: "公司今年出现了资金@", // deficit
   1415: "这首歌的@我一听就会哼", // melody
-  1416: "这两款手机差别很@明显", // distinct
+  1416: "这两款手机差别很@", // distinct
   1417: "这段通勤太长，我快@不住了", // endure
   1418: "这个国家的@最近发生了变化", // regime
   1419: "毕业后留在本地工作的@挺大", // prospect
@@ -1441,11 +1441,11 @@ window.learnLinks = Object.freeze({
   1439: "这道菜由多种食材@而成", // composite
   1440: "跑完八百米真@人", // exhaust
   1441: "请交一份@文件备查", // duplicate
-  1442: "学校准备@盖一栋新宿舍", // construct
+  1442: "学校准备@一栋新宿舍", // construct
   1443: "失去嗅觉后他的@减弱了", // sensation
   1444: "地图上标清目的地的@", // latitude
   1445: "墙上的钟一直在@", // tick
-  1446: "这番话让我@感触很深", // profound
+  1446: "这次教训太@了", // profound
   1447: "这座城市还留有@时期的建筑", // colonial
   1448: "孩子讲了一个@朋友的故事", // imaginary
   1449: "货物明天安排@", // shipment
@@ -1460,11 +1460,11 @@ window.learnLinks = Object.freeze({
   1458: "最近订单少，店里有点@", // slack
   1459: "一开门就闻到花瓶里飘来的@", // fragrance
   1460: "他身体底子好，恢复得很@", // robust
-  1461: "下雨了先去保安亭@躲一躲", // refuge
+  1461: "下雨了先去保安亭@", // refuge
   1462: "食堂门口摆着个大@", // pumpkin
-  1463: "当地@行政官来学校视察", // magistrate
+  1463: "当地@来学校视察", // magistrate
   1464: "只有一小@的人知道真相", // fraction
-  1465: "这种鸟在本地@分布", // widespread
+  1465: "这种鸟在全国都很@", // widespread
   1466: "她语气里的@不满很难察觉", // subtle
   1467: "他拿了奖也挺@", // modest
   1468: "专家将在@上交流", // symposium
@@ -1492,7 +1492,7 @@ window.learnLinks = Object.freeze({
   1490: "几个同学一起@了读书会", // initiate
   1491: "蛋糕切完后，@留给了孩子们", // remainder
   1492: "遇到争执时别急着@", // intervene
-  1493: "红绳在这里是祝福的@标记", // symbolic
+  1493: "地图上这些是@标记", // symbolic
   1494: "他抄起球棒朝铁门猛@", // batter
   1495: "下课铃响了，人群从楼上走@", // descend
   1496: "这位@统治者掌管整个国家", // sovereign
@@ -1508,10 +1508,10 @@ window.learnLinks = Object.freeze({
   1506: "深夜的噪声造成很大@", // disturbance
   1507: "学会这项技能很@，以后用得上", // worthwhile
   1508: "花园里开着@的鲜花", // vivid
-  1509: "他脚扭了，走路一瘸一拐地@", // limp
+  1509: "他扭了脚，一步步@回家", // limp
   1510: "老师把同学们@到操场", // assemble
   1511: "@问句，你带伞没？", // incidentally
-  1512: "医生提醒他要控制@肥胖问题", // obesity
+  1512: "长期暴饮暴食容易导致@", // obesity
   1513: "设计师先做了一个@来试用", // prototype
   1514: "婴儿安静地躺在@里", // cradle
   1515: "进口商品要缴纳@", // tariff
@@ -1521,7 +1521,7 @@ window.learnLinks = Object.freeze({
   1519: "结论得有@数据支持", // empirical
   1520: "前面堵车咱走@吧", // bypass
   1521: "岩层里发现了一块@", // fossil
-  1522: "这猫从小被养得很@听话", // tame
+  1522: "这猫从小被养得很@", // tame
   1523: "这把钥匙是铜镍@", // alloy
   1524: "桌上有一@快递", // heap
   1525: "撬棍就是最简单的@", // lever
@@ -1537,11 +1537,11 @@ window.learnLinks = Object.freeze({
   1535: "听说他获救，全家都@", // rejoice
   1536: "医生说这是常见的@变化", // adolescent
   1537: "砌墙要先把@拌匀", // plaster
-  1538: "实验室添了新@设备", // apparatus
+  1538: "实验室添了新@", // apparatus
   1539: "这里的@崎岖难行", // terrain
-  1540: "别拿这话@他生气", // provoke
+  1540: "别拿这话@他", // provoke
   1541: "晚八点晚自习正式@", // commence
-  1542: "我对这事的@看法跟你一样", // sentiment
+  1542: "我对这事的@跟你一样", // sentiment
   1543: "这部剧一直在讨论@问题", // morality
   1544: "医生建议把病人@观察", // isolate
   1545: "大家举行了@的仪式", // solemn
@@ -1550,9 +1550,9 @@ window.learnLinks = Object.freeze({
   1548: "想把这个好习惯@下去", // sustain
   1549: "明早语文课要@古诗", // recite
   1550: "城里的粮快吃光了，还在@中", // siege
-  1551: "我每天早上绕操场@跑步", // jog
+  1551: "我每天绕操场@三圈", // jog
   1552: "他是@把群聊截图发出去的", // deliberate
-  1553: "市里决定向高排放车辆@新规", // levy
+  1553: "政府要对豪车@重税", // levy
   1554: "还帮我留了座，真@", // considerate
   1555: "海绵很快就@了水", // absorb
   1556: "敌军很快就@了那座城", // occupy
@@ -1586,7 +1586,7 @@ window.learnLinks = Object.freeze({
   1584: "周末他常@社区联赛", // referee
   1585: "资金不足成了最大@", // obstacle
   1586: "别把迟到说成堵车，别太@", // exaggerate
-  1587: "今晚能看到@月球表面", // lunar
+  1587: "宇航员带回了@岩石", // lunar
   1588: "她会剪视频还会修电脑，真@", // versatile
   1589: "自习室还有个@座位，快去占", // vacant
   1590: "这次改版最@的是登录流程", // notable
@@ -1608,7 +1608,7 @@ window.learnLinks = Object.freeze({
   1606: "这辆车停着没动，是@状态", // stationary
   1607: "被大家夸奖后，她一下子@", // blush
   1608: "新规定下周开始正式@", // enforce
-  1609: "全场跟着节奏@喊口号", // chant
+  1609: "全场齐声@球队口号", // chant
   1610: "请别在公园里@", // litter
   1611: "海风让铁栏杆慢慢@生锈", // erosion
   1612: "排队时站@点，别靠着墙", // upright
@@ -1629,7 +1629,7 @@ window.learnLinks = Object.freeze({
   1627: "这款新耳机算是个@新玩意", // novelty
   1628: "他脸上的疲惫很@", // manifest
   1629: "这话题太@，课堂上吵起来了", // controversial
-  1630: "他在直播间@讲个没完", // preach
+  1630: "别总对我@，我懂道理", // preach
   1631: "双方决定@这份合同", // terminate
   1632: "坐高铁继续往@走就到省城了", // inland
   1633: "最近流感@传播得很广", // prevalence
@@ -1640,7 +1640,7 @@ window.learnLinks = Object.freeze({
   1638: "把话题@到作业上", // diversion
   1639: "我凭@选了这条路", // intuition
   1640: "外面很冷，他@坚持出门", // nonetheless
-  1641: "蓝牙能@传文件到电脑", // transmit
+  1641: "用蓝牙@文件给电脑", // transmit
   1642: "大家@地鼓起掌来", // spontaneous
   1643: "比分是三比@", // nil
   1644: "对手实力强大，令人@", // formidable
@@ -1686,7 +1686,7 @@ window.learnLinks = Object.freeze({
   1684: "这条记录和原始数据@得上", // accord
   1685: "他把公款@进自己账户", // appropriation
   1686: "小镇正@被洪水淹没", // verge
-  1687: "报告后面附了@补充材料", // supplementary
+  1687: "证据不够，请交@材料", // supplementary
   1688: "他没回消息，可能@不想来了", // imply
   1689: "大雨带来了@的麻烦", // attendant
   1690: "父子俩眉眼间很有@", // resemblance
@@ -1711,15 +1711,15 @@ window.learnLinks = Object.freeze({
   1709: "这种鸟在本地已经@很多年了", // extinct
   1710: "刚出炉的薯片很@", // crisp
   1711: "院里种着几丛@", // bamboo
-  1712: "亲友离世后，他悲痛@了很久", // grieve
+  1712: "爱犬去世，他@了很久", // grieve
   1713: "这则消息十分轰动，堪称@新闻", // sensational
   1714: "这职位只是挂名，属于@头衔", // nominal
   1715: "两场演出会@开始", // simultaneous
   1716: "车轮蹭上了@路沿", // curb
   1717: "两国持续@多年，边境一直不安", // warfare
-  1718: "听见下课铃，他冲出教室@", // dart
+  1718: "下课铃一响，他就@出教室", // dart
   1719: "雨后空气闻着有@", // ozone
-  1720: "别担心，这次结果应该@挺乐观", // optimistic
+  1720: "别灰心，医生说情况很@", // optimistic
   1721: "换了大房间，宿舍宽敞又@", // spacious
   1722: "这片地太@，种什么都长不好", // barren
   1723: "光线太暗，很难@这两种颜色", // distinguish
@@ -1728,7 +1728,7 @@ window.learnLinks = Object.freeze({
   1726: "这事网上吵得很凶，成了场@", // controversy
   1727: "别把自己的想法@给别人", // impose
   1728: "检方决定对嫌疑人提起@", // prosecute
-  1729: "最后一球对胜负@起决定作用", // decisive
+  1729: "最后一球很@，赢了就晋级", // decisive
   1730: "他在群里骂人，真没点@啊", // decency
   1731: "他把论文@交给导师看", // manuscript
   1732: "宿舍椅子下面有个@开关", // rotary
@@ -1746,7 +1746,7 @@ window.learnLinks = Object.freeze({
   1744: "他对输赢显得很@", // indifferent
   1745: "她始终对未来抱有@", // optimism
   1746: "饼干拿在手里就@", // crumble
-  1747: "前面修路，公交车@改道了", // divert
+  1747: "前面修路，公交得@", // divert
   1748: "她的英语@能力很强", // comprehension
   1749: "奖学金之外还有一笔@补助", // fringe
   1750: "他常健身，练得很@", // muscular
@@ -1758,30 +1758,30 @@ window.learnLinks = Object.freeze({
   1756: "我报个平安，@一下爸妈", // reassure
   1757: "阳台上晾的床单被风吹得直@", // flap
   1758: "两种香味@在一起", // mingle
-  1759: "这词@源自古希腊语", // derive
+  1759: "这词是从拉丁语@来的", // derive
   1760: "他开始@一套全新的课程", // conceive
-  1761: "夜空中，远处的灯火@闪烁", // glitter
+  1761: "她耳环在灯下@", // glitter
   1762: "这消息真让人@", // stun
-  1763: "运动会影响身体@代谢", // metabolic
+  1763: "运动能提高@速率", // metabolic
   1764: "他穿过走廊@进教室", // stalk
-  1765: "他纵身@水中救人", // plunge
+  1765: "他@水中救人", // plunge
   1766: "他特别@室友的看法", // susceptible
   1767: "小猫总爱@主人伸懒腰", // imitate
   1768: "快@住栏杆，楼梯很滑", // cling
   1769: "老师几句话就@了我", // enlighten
   1770: "这张木桌结实又@", // sturdy
   1771: "请把经费@给各部门", // allocate
-  1772: "这点米够吃就@", // suffice
-  1773: "他@连续三天都熬夜赶作业", // successive
+  1772: "两人吃，这点米就@了", // suffice
+  1773: "他@三晚都没合眼", // successive
   1774: "下课后人群很快@开了", // disperse
   1775: "我们这儿过年回家是@做法", // customary
   1776: "观众起立为演员@", // applaud
   1777: "他下台阶时不小心@", // stumble
   1778: "牙医说我有颗牙出现了@", // cavity
   1779: "他只做了@检查，问题没查出", // superficial
-  1780: "这里@在室内吸烟", // prohibit
+  1780: "这里@室内吸烟", // prohibit
   1781: "这节会开得真@没完没了", // tedious
-  1782: "证件没带齐，海关把他@扣下了", // detain
+  1782: "海关把他@了两小时", // detain
   1783: "长期熬夜会让身体慢慢@", // degenerate
   1784: "谣言会慢慢@大家的信任", // undermine
   1785: "他当场@这段视频是合成的", // assert
@@ -1837,7 +1837,7 @@ window.learnLinks = Object.freeze({
   1835: "辅导员出面@了宿舍冲突", // suppress
   1836: "他总拿挂科来@室友交作业", // intimidate
   1837: "这件@摸起来很柔软", // garment
-  1838: "水槽堵了，水@满出来了", // overflow
+  1838: "快关水，浴缸要@了", // overflow
   1839: "她大学时@神经科学", // specialize
   1840: "这狗特别@，喊它就过来", // obedient
   1841: "她把周末时间@给社区服务", // devote
@@ -1847,7 +1847,7 @@ window.learnLinks = Object.freeze({
   1845: "这活儿全是@劳动", // repetitive
   1846: "你俩有种@的默契", // implicit
   1847: "这两种方案的@在哪儿？", // differentiation
-  1848: "拍照别@摆这种姿势", // posture
+  1848: "镜头一来他就开始@", // posture
   1849: "这个城市如今十分@", // prosperous
   1850: "学生们联名要求@校方", // overthrow
   1851: "地图看反了，先把手机@朝北", // orient
@@ -1860,9 +1860,9 @@ window.learnLinks = Object.freeze({
   1858: "他踩着雪@回宿舍，鞋都湿了", // stump
   1859: "别@这个小细节", // overlook
   1860: "先把问卷结果整理好再@", // analyse
-  1861: "杯子掉地上@摔碎了", // shatter
+  1861: "杯子一落地就@了", // shatter
   1862: "野外采摘前要确认果子是否@", // edible
-  1863: "押金什么时候能@回来？", // reclaim
+  1863: "拿着收据去@押金", // reclaim
   1864: "自由平等的@深入人心", // conception
   1865: "秋天到了，农户开始@稻谷", // reap
   1866: "教练耐心地@新队员动作要领", // instruct
@@ -1871,7 +1871,7 @@ window.learnLinks = Object.freeze({
   1869: "老师的一番话给了我很大@", // enlightenment
   1870: "宿舍里堆满了@餐具", // disposable
   1871: "练习能@薄弱环节", // consolidate
-  1872: "快到站了，@赶紧加快脚步", // accelerate
+  1872: "踩油门，赶紧@", // accelerate
   1873: "考试前我把重点都@好了", // memorize
   1874: "提交前备份很@", // imperative
   1875: "这个符号@危险", // denote
@@ -1884,16 +1884,16 @@ window.learnLinks = Object.freeze({
   1882: "候鸟每年都会@南方", // migrate
   1883: "亲子鉴定确认了他的@", // paternity
   1884: "老师当众@了她", // commend
-  1885: "这老板挺@精明，账算得很快", // shrewd
-  1886: "乱停车可能@招来罚单", // incur
+  1885: "老板真@，从不做亏本买卖", // shrewd
+  1886: "乱停车会@罚款", // incur
   1887: "门往@开，别堵住走廊", // outward
   1888: "这药片放水里很快就@", // soluble
   1889: "紧张情绪会@正常发挥", // inhibit
   1890: "冬天不少家庭靠@度日", // dole
-  1891: "检查结果@确实显示没问题", // conclusive
+  1891: "证据还不够@，别急着定案", // conclusive
   1892: "新车外形经过@处理", // streamline
   1893: "旧衣服穿不着就捐了，别随手@", // discard
-  1894: "先试试这个@临时方案", // tentative
+  1894: "先试试这个@方案", // tentative
   1895: "两辆自行车差点@", // collide
   1896: "热情好客@了这座小城", // characterize
   1897: "他发烧后浑身无力，声音也很@", // feeble
@@ -1903,7 +1903,7 @@ window.learnLinks = Object.freeze({
   1901: "闭上眼睛@未来的生活", // visualize
   1902: "校长负责@日常工作", // supervise
   1903: "他对新人很@", // tolerant
-  1904: "他@着冲进教室抢座", // stride
+  1904: "他昂首挺胸地@进会场", // stride
   1905: "我猜他是睡过头了，纯属@", // speculate
   1906: "周末我们约了去郊外@", // excursion
   1907: "陀螺在桌面上不停@", // whirl
@@ -1923,8 +1923,8 @@ window.learnLinks = Object.freeze({
   1921: "把地图@来看一看", // unfold
   1922: "他试图@瞒过所有人", // intrigue
   1923: "听说迟到她顿时@起来", // frantic
-  1924: "门突然响了一下，把我吓@", // startle
-  1925: "把上课和打工时间@协调好", // reconcile
+  1924: "突然一声雷，真把我@了", // startle
+  1925: "上课和打工时间得@好", // reconcile
   1926: "他说法前后有@，得问清楚", // contradiction
   1927: "学校会为活动@场地", // furnish
   1928: "出门前把行李@在车顶", // lash
@@ -1936,7 +1936,7 @@ window.learnLinks = Object.freeze({
   1934: "总统决定@这项法案", // veto
   1935: "机票价格这周又@了", // soar
   1936: "墙上钉张照片用个@", // tack
-  1937: "这天气坐窗边真@舒服", // agreeable
+  1937: "这天气坐窗边真@", // agreeable
   1938: "衬衫洗后@了，得熨一下", // wrinkle
   1939: "老板非要@我加班", // compel
   1940: "政府不该把负担@给百姓", // inflict
@@ -1948,7 +1948,7 @@ window.learnLinks = Object.freeze({
   1946: "出门记得涂防晒，能挡@线", // ultraviolet
   1947: "夜深了，她仍在门口@", // linger
   1948: "教授把实验步骤@得很清楚", // exposition
-  1949: "大家冷得@挤在门口等车", // huddle
+  1949: "大家冷得@在一起取暖", // huddle
   1950: "出门前记得@好账号", // safeguard
   1951: "经济@让不少企业缩减开支", // recession
   1952: "这家店的烤串我能慢慢@", // relish
@@ -1956,8 +1956,8 @@ window.learnLinks = Object.freeze({
   1954: "运动完感觉整个人都恢复了@", // vitality
   1955: "这队由五个人@", // compose
   1956: "考砸了别总@自己，准备补考吧", // reproach
-  1957: "我对这条中奖消息@不太相信", // skeptical
-  1958: "磨砂玻璃@透不过光", // opaque
+  1957: "中奖还要交钱？我很@", // skeptical
+  1958: "这扇窗是@的，看不见里面", // opaque
   1959: "再加两个人手能@团队", // reinforce
   1960: "他省了半年钱，才买了这块@", // extravagant
   1961: "这些瓶子可以分类后@", // recycle
@@ -1988,7 +1988,7 @@ window.learnLinks = Object.freeze({
   1986: "这点误差很小，几乎可以算作@", // negligible
   1987: "别老秀你的@感", // superiority
   1988: "骑手轻轻拉住马的@", // rein
-  1989: "这批零件材质@都一样", // homogeneous
+  1989: "这批样品材质很@", // homogeneous
   1990: "学校每学期都会出一本@", // periodical
   1991: "民众公开@这项暴行", // denounce
   1992: "食堂油烟在走廊里慢慢@", // diffuse
@@ -2005,10 +2005,10 @@ window.learnLinks = Object.freeze({
   2003: "米饭是食堂的@主食", // staple
   2004: "这份报告里有个@结论", // erroneous
   2005: "他违反校规，被@出学生会了", // eject
-  2006: "牛羊在坡上@吃得正欢", // graze
-  2007: "窗边的小鸟扑着翅膀@出去", // flutter
+  2006: "牛羊低着头在草地上@", // graze
+  2007: "小鸟从窗台@起来", // flutter
   2008: "她说话清楚又很@", // articulate
-  2009: "我@坚持说这题答案没错", // affirm
+  2009: "他再次@自己没说谎", // affirm
   2010: "他慌慌张张冲出门，差点@下楼", // blunder
   2011: "他用@的口气训人", // lofty
   2012: "桌上快递盒越堆越多，已经@", // accumulate
@@ -2018,10 +2018,10 @@ window.learnLinks = Object.freeze({
   2016: "想找个理由@自己早起", // motivate
   2017: "宿舍楼外@一直有人施工", // continual
   2018: "先看订单记录，@谁拿错了外卖", // ascertain
-  2019: "她每天@认真复习到很晚", // diligent
+  2019: "她每天@复习到很晚", // diligent
   2020: "这条小路坑坑洼洼，很@", // uneven
   2021: "孩子能@不同形状的叶子", // discriminate
-  2022: "成败全@天气", // hinge
+  2022: "能否出海全@于天气", // hinge
   2023: "水对人体健康@", // indispensable
   2024: "早八下课还能去跑步，真挺@", // vigorous
   2025: "他主张@改革，态度十分强硬", // militant
@@ -2044,7 +2044,7 @@ window.learnLinks = Object.freeze({
   2042: "长期的情绪@很累", // repression
   2043: "别一个人闷着头@这事", // brood
   2044: "公司决定暂时@这笔奖金", // withhold
-  2045: "社区门口有人@发宣传单", // leaflet
+  2045: "校门口有人在@招新", // leaflet
   2046: "这张图案@精细，细节很多", // intricate
   2047: "她温和的@很讨喜", // temperament
   2048: "他正@如何筹集资金", // contemplate
@@ -2054,18 +2054,18 @@ window.learnLinks = Object.freeze({
   2052: "别这么@，结果还没出来", // pessimistic
   2053: "雨势渐渐@了", // diminish
   2054: "我@这次还是线上开会", // deem
-  2055: "喝口水先@一下口渴", // quench
+  2055: "这杯冰水真@渴", // quench
   2056: "今年销量有望@去年", // surpass
   2057: "耳机线缠成一团，真@", // tangle
-  2058: "表现好就能@升主管", // elevate
+  2058: "老板把她@为主管", // elevate
   2059: "她演讲时思路清晰，十分@", // eloquent
   2060: "这味道太冲，闻着就让人@", // repel
   2061: "新法案决定@旧制度", // abolish
-  2062: "新来的辅导员待人@热情亲切", // cordial
+  2062: "新同事待人很@，常请客", // cordial
   2063: "人们每年@这场胜利", // commemorate
   2064: "小说细腻地@了乡村生活", // portray
   2065: "夜空中有颗@的星星", // luminous
-  2066: "缺少零件@耽误了维修进度", // hamper
+  2066: "缺零件会@维修进度", // hamper
   2067: "这只股票上午突然@了", // slump
   2068: "快把灶台上的火@，锅都烧干了", // extinguish
   2069: "路灯@了昏暗的小巷", // illuminate
@@ -2096,14 +2096,14 @@ window.learnLinks = Object.freeze({
   2094: "付款成功后@马上收到短信", // instantaneous
   2095: "孩子看到礼物，高兴地@起来", // exclaim
   2096: "看脚印就能@出是谁", // deduce
-  2097: "先把键盘键帽@拆下来", // detach
+  2097: "先把键帽@下来", // detach
   2098: "飞机以@速度突破音障", // supersonic
   2099: "污水排放会@河道", // contaminate
-  2100: "这幅漫画@画出了宿舍日常", // depict
+  2100: "漫画里@了宿舍日常", // depict
   2101: "这种套路太常见了，真@", // commonplace
   2102: "违法居留者可能会被@", // deport
   2103: "植树让荒地重新@", // regenerate
-  2104: "风扇叶片一直@转个不停", // revolve
+  2104: "风扇叶片开始@了", // revolve
   2105: "这组证据足以@他的说法", // refute
   2106: "总分里把迟到扣分@掉", // subtract
   2107: "各部门下午两点@，讨论预算", // convene
@@ -2112,7 +2112,7 @@ window.learnLinks = Object.freeze({
   2110: "阅读能@你的见识", // enrich
   2111: "寒风里树枝不停@", // quiver
   2112: "这判决激起了大家的@", // indignation
-  2113: "灯坏了，他在桌下@找插头", // grope
+  2113: "停电了，我在墙上@开关", // grope
   2114: "夜里远处的窗户还在微微@", // gleam
   2115: "总拿自己和别人比，会产生@感", // inferiority
   2116: "学长偷偷@了个面试消息", // impart
@@ -2152,7 +2152,7 @@ window.learnLinks = Object.freeze({
   2150: "他对这种不公感到十分@", // indignant
   2151: "今天由我来@会议", // preside
   2152: "这场表演深深@了观众", // fascinate
-  2153: "这事已经公开@处理", // overt
+  2153: "他开始@反对这个计划", // overt
   2154: "暖炉向四周@热量", // radiate
   2155: "这药可能引发@反应", // visceral
   2156: "老楼墙面已经开始@了", // disintegration
@@ -2187,9 +2187,9 @@ window.learnLinks = Object.freeze({
   2185: "山里的气温一天之内不断@", // fluctuate
   2186: "盐水冷却后会慢慢@", // crystallize
   2187: "门轴吱呀响，滴点油@一下就好", // lubricate
-  2188: "这家咖啡馆装修很@有审美", // esthetic
+  2188: "这家咖啡馆装修很@", // esthetic
   2189: "这道题把大家都@了", // perplex
-  2190: "停电后，@随之而来的是断网", // consequent
+  2190: "暴雨和@的洪水淹了农田", // consequent
   2191: "沙滩上有@颗细小的石子", // innumerable
   2192: "给窗户@一下更安静", // insulate
   2193: "她似乎早就@到这场变故", // prescient
@@ -2197,13 +2197,13 @@ window.learnLinks = Object.freeze({
   2195: "这张票@你优先入场", // entitle
   2196: "他就是敬业的@", // exemplify
   2197: "闪电总是@雷声", // precede
-  2198: "学校下周@启动新学期选课", // inaugurate
-  2199: "牙疼折腾一夜，真@难受死了", // afflict
+  2198: "学校下周@交换生项目", // inaugurate
+  2199: "偏头痛@了我整整一年", // afflict
   2200: "下雨天打车成了@的选择", // necessitate
   2201: "先加水把果汁@一些", // dilute
   2202: "不知不觉，几个小时就@了", // elapse
   2203: "移民逐渐适应当地文化@", // assimilation
-  2204: "你讲慢点我才@听得明白", // intelligible
+  2204: "字写工整点才更@", // intelligible
   2205: "校规@了手机使用时间", // constrain
   2206: "雨停后雾气渐渐@了", // dissipate
   2207: "噪音会@人的听力", // impair
@@ -2245,7 +2245,7 @@ window.learnLinks = Object.freeze({
   2243: "球滚到桌子@了", // border
   2244: "他下周要做肾脏@", // transplant
   2245: "别光看形式，抓住问题的@", // substance
-  2246: "这事得@考虑，别急着回", // deliberate
+  2246: "他做这个决定很@，想了三天", // deliberate
   2247: "已知@速度，算下路程", // given
   2248: "不得因年龄而@求职者", // discriminate
   2249: "弹窗一直@我写代码，烦死了", // intervene
@@ -2253,7 +2253,7 @@ window.learnLinks = Object.freeze({
   2251: "这次断网几乎@了整栋楼", // cripple
   2252: "这次作业是咱俩@", // mutual
   2253: "这段缘分仿佛早已是@", // destiny
-  2254: "照着优秀代码@学习写法", // imitate
+  2254: "新手可以先@高手的写法", // imitate
   2255: "这台旧机器有个明显的@", // defect
   2256: "整片天空都在@", // blaze
   2257: "上课时别总@", // stray
@@ -2267,7 +2267,7 @@ window.learnLinks = Object.freeze({
   2265: "一堆截止日期压得我很@", // oppress
   2266: "她反应真快，脑子特别@灵", // cute
   2267: "一味@只会让他更大胆", // appease
-  2268: "小狗在草地上滚来滚去@", // tumble
+  2268: "小狗在草地上来回@", // tumble
   2269: "这次胜利@了他在队中的地位", // establish
   2270: "谁来@这个角色？", // portray
   2271: "日期@写清楚", // specific
@@ -2289,7 +2289,7 @@ window.learnLinks = Object.freeze({
   2287: "这月的水电@发到群里了", // statement
   2288: "白鸽是和平的@标志", // symbolic
   2289: "下午没课，过得挺@", // leisure
-  2290: "加热能把水@蒸汽", // transform
+  2290: "加热能把水@成蒸汽", // transform
   2291: "盐放热水里很快就@开了", // melt
   2292: "这句话用在这里很@", // apt
   2293: "盒里有一套维修@", // kit
@@ -2346,7 +2346,7 @@ window.learnLinks = Object.freeze({
   2344: "这俩问题还挺@的", // parallel
   2345: "他从小学琴，最会吹管弦@", // instrument
   2346: "合同的@期限快到了", // performance
-  2347: "别把新键盘@坏了", // spoil
+  2347: "别用剧透@我的观影体验", // spoil
   2348: "她对古典音乐有@", // passion
   2349: "值日生做事挺@", // dutiful
   2350: "赶末班车时，他一路@跑到站台", // hasty
@@ -2357,7 +2357,7 @@ window.learnLinks = Object.freeze({
   2355: "他的沉默@了内心的不满", // proclaim
   2356: "别再@他了，他已经很累", // burden
   2357: "晚会最后她来了一段小提琴@", // solo
-  2358: "学校给通过考核的同学@书", // certify
+  2358: "培训合格后由协会统一@", // certify
   2359: "学校打算在南门@一个自习室", // institute
   2360: "这招对我室友也挺@的", // apply
   2361: "这单跑完能拿多少@", // reward
@@ -2377,7 +2377,7 @@ window.learnLinks = Object.freeze({
   2375: "大家齐声@这位英雄", // salute
   2376: "警犬闻着小偷留下的@", // scent
   2377: "贪婪会带来许多@", // evil
-  2378: "双方今天把@签了", // contract
+  2378: "两家公司今天正式@", // contract
   2379: "上菜前先来点@垫垫肚子", // cocktail
   2380: "风筝乘着风慢慢@", // soar
   2381: "这堆报修单我下午@一下", // dispose
@@ -2431,7 +2431,7 @@ window.learnLinks = Object.freeze({
   2429: "他下学期要@去上海", // transfer
   2430: "把多余的空格@掉再提交", // subtract
   2431: "那场事故给她留下@", // scar
-  2432: "保险丝一烧，机器就@停工了", // fuse
+  2432: "电流太大，整栋楼都@了", // fuse
   2433: "他退伍时是上校@，挺高的", // rank
   2434: "这美景简直@描述", // defy
   2435: "这台机器遇热会怎么@？", // behave
@@ -2442,7 +2442,7 @@ window.learnLinks = Object.freeze({
   2440: "他@想赶上末班车", // intent
   2441: "遇到难题就请教@", // expert
   2442: "熬夜会一点点@身体的底子", // undermine
-  2443: "预约错了，赶紧@取消", // avoid
+  2443: "法院判决@这份合同", // avoid
   2444: "这窝里最大的那只@", // bull
   2445: "这项研究进入了@阶段", // crisis
   2446: "这家店最近@缺货", // frequency
@@ -2464,7 +2464,7 @@ window.learnLinks = Object.freeze({
   2462: "报名费只收@金额，意思一下", // nominal
   2463: "这份工作正是他想得到的@", // ambition
   2464: "你这样做有@吗", // warrant
-  2465: "这案子交给@治安法官处理", // magistrate
+  2465: "镇上的@今天开庭审案", // magistrate
   2466: "我们已经@了靠窗的桌子", // reserve
   2467: "我不想再@这种待遇了", // submit
   2468: "火星溅起，瞬间@了窗帘", // ignite
@@ -2474,7 +2474,7 @@ window.learnLinks = Object.freeze({
   2472: "最后一道题可把全班都@了", // bewilder
   2473: "这幅画给了我创作@", // inspire
   2474: "他跑完八百米，刚进门就@了", // slump
-  2475: "他的说法和记录@对不上", // contradict
+  2475: "他的证词和录像互相@", // contradict
   2476: "这个支架是专为平板@的", // specialize
   2477: "乘客请勿在船上@吸烟", // cabin
   2478: "敌军最终被我们@", // overwhelm
@@ -2492,7 +2492,7 @@ window.learnLinks = Object.freeze({
   2490: "车企连夜@这批问题车", // recall
   2491: "学校今年@了不少新生", // enroll
   2492: "这道题答案要写成@，别写小数", // fraction
-  2493: "聊到半夜，计划才@变清楚", // crystallize
+  2493: "聊到半夜，计划才渐渐@", // crystallize
   2494: "这是我职业生涯的@", // threshold
   2495: "他做出@举动，把全家吓坏了", // insane
   2496: "这地方我待着很@", // alien
@@ -2511,8 +2511,8 @@ window.learnLinks = Object.freeze({
   2509: "这张老照片已经有点@", // dim
   2510: "他盯着成绩单一脸@", // blank
   2511: "这事让我@到风险", // alert
-  2512: "网络卡顿@影响了上课", // impair
-  2513: "这招对背单词真@管用", // function
+  2512: "熬夜会@记忆力", // impair
+  2513: "断网后这功能还能@吗", // function
   2514: "坏掉的椅子赶紧@掉", // junk
   2515: "她负责@会议纪要", // compile
   2516: "她今年夏天从大学@", // graduate
@@ -2532,12 +2532,12 @@ window.learnLinks = Object.freeze({
   2530: "把薄荷糖先@了再吃", // crumble
   2531: "提交前再@一遍收件地址", // confirm
   2532: "志愿者负责向灾民@物资", // dole
-  2533: "她还@天真地等他回信", // naive
+  2533: "小时候真@，以为月亮跟着我", // naive
   2534: "你有啥@说是我干的？", // proof
   2535: "小时候我最爱看海上@的故事", // pirate
   2536: "暑假要去上海看汽车@", // exposition
-  2537: "这借口听着很@不靠谱", // lame
-  2538: "他一把@拽开了门", // jerk
+  2537: "这借口听着很@", // lame
+  2538: "他猛地@开车门", // jerk
   2539: "他这周@迟到了好几次", // continual
   2540: "桌面没放平，杯底跟边缘不@", // flush
   2541: "这个装置设计得很@", // primitive
@@ -2551,7 +2551,7 @@ window.learnLinks = Object.freeze({
   2549: "报名表里要@截止日期", // specification
   2550: "别怕答辩，得@自己的短板", // confront
   2551: "下午这时段客流很@", // slack
-  2552: "准备半年的演出@彻底砸了", // disaster
+  2552: "忘词又跑调，简直是场@", // disaster
   2553: "上课多跟老师@几句", // exchange
   2554: "插头一碰火花就@了", // arc
   2555: "看看手机的@历程", // evolution
@@ -2572,18 +2572,18 @@ window.learnLinks = Object.freeze({
   2570: "开会时别这么@", // mechanical
   2571: "她是我的@，负责带新人", // inferior
   2572: "校长今天要在礼堂@新生", // address
-  2573: "薄荷是常见的@植物", // herb
-  2574: "屋里闷得我快@不住了", // overcome
+  2573: "薄荷是常见的@", // herb
+  2574: "一阵困意@了我", // overcome
   2575: "忘带门卡这事儿太@", // nuisance
   2576: "室友一直@我去报名比赛", // propel
   2577: "优惠券是拉新用户的好@", // lever
   2578: "工人们要在河边@一座新桥", // fabricate
   2579: "别把我的话@了", // distort
-  2580: "这位@人物主张强硬应对", // hawk
+  2580: "这位@主张强硬应对", // hawk
   2581: "电视没信号，看看@松没松", // aerial
   2582: "检方@他偷了车", // charge
   2583: "我们沿着台阶慢慢@", // descend
-  2584: "奶奶提着一只@大竹篮", // hamper
+  2584: "她提着一只装满衣服的@", // hamper
   2585: "这双鞋打折，真是个@啊", // bargain
   2586: "别在群里@老师", // hurl
   2587: "这幅画把老街@得很生动", // represent
@@ -2645,8 +2645,8 @@ window.learnLinks = Object.freeze({
   2643: "学校@他当学生会主席", // invest
   2644: "他用假链接@同学的钱", // racket
   2645: "温控器能自动@室内温度", // regulation
-  2646: "桌面被钥匙@刮出一道印", // scratch
-  2647: "他不小心@受了点伤", // incur
+  2646: "钥匙把桌面@出一道印", // scratch
+  2647: "这笔投资让他@了损失", // incur
   2648: "尊重他人是最@的道理", // cardinal
   2649: "两国签署了和平@", // convention
   2650: "受洗后他完成了宗教@", // conversion
@@ -2655,17 +2655,17 @@ window.learnLinks = Object.freeze({
   2653: "别当@，先看清楚再答", // idiot
   2654: "她始终抱有坚定的@", // persuasion
   2655: "这发型一剪整个人都@了", // convert
-  2656: "下周我们就@落实这个方案", // execute
+  2656: "下周开始@这个方案", // execute
   2657: "记者整天@着明星问话", // hound
   2658: "她从小就有自己的@", // faith
   2659: "现在下结论还太@了", // premature
-  2660: "下课铃一响大家就@赶公交", // buzz
+  2660: "快迟到了，他一路@到车站", // buzz
   2661: "山顶那片@真开阔", // perspective
   2662: "请把需要的材料逐项@清楚", // recite
   2663: "这座古桥是历史的@", // testimony
   2664: "港口那艘@明天出海", // submarine
   2665: "她的舞台表演令人@", // glitter
-  2666: "记者@抢先报出停课消息", // scoop
+  2666: "独家消息，别让同行@了", // scoop
   2667: "钢琴师会为这首歌@", // accompany
   2668: "请代我向大家致以@", // compliment
   2669: "这款手机的@看起来很简洁", // appearance
@@ -2678,7 +2678,7 @@ window.learnLinks = Object.freeze({
   2676: "一次争吵让他们彻底@", // rupture
   2677: "牧民每天把牛群赶去@", // pasture
   2678: "摔了一跤，他还算@，能自己说话", // conscious
-  2679: "今晚我来@请大家吃饭", // dine
+  2679: "今晚我做东，@全组同事", // dine
   2680: "他从小被家暴@了", // abuse
   2681: "空气中似乎正@着一场风暴", // brew
   2682: "你这@真能扛活", // capacity
@@ -2689,7 +2689,7 @@ window.learnLinks = Object.freeze({
   2687: "这道难题相当@让人头疼", // stubborn
   2688: "小狗凑过来@我的鞋", // sniff
   2689: "磁铁的两@相互吸引", // pole
-  2690: "班长下了@命令", // imperative
+  2690: "别用@的口气跟我说话", // imperative
   2691: "公司暂停@新人", // employment
   2692: "我家猫特别@，一碰就躲", // scary
   2693: "这道菜的@是先焯水再炒", // process
@@ -2770,7 +2770,7 @@ window.learnLinks = Object.freeze({
   2768: "衣服上少了一@", // stitch
   2769: "这双鞋耐用度到@", // utmost
   2770: "他病得厉害，成了@卧床病人", // invalid
-  2771: "粗心会让人@漏看题目条件", // ignore
+  2771: "别@题干里的小字", // ignore
   2772: "交接期间经历了一段短暂@", // interim
   2773: "正午的阳光从窗外@进来", // glare
   2774: "校方@她奖学金", // accord
@@ -2780,10 +2780,10 @@ window.learnLinks = Object.freeze({
   2778: "这弹窗太@人，写作业老被打断", // engage
   2779: "乐团演奏了一段优美的@", // variation
   2780: "手机一震，群里马上有了@", // response
-  2781: "这段代码写得很@简洁", // elegant
+  2781: "三行就搞定，代码真@", // elegant
   2782: "他脸上的笑容@出内心的喜悦", // eloquent
   2783: "别再@骗小孩了", // delusion
-  2784: "聊得太晚，把室友@耽误了", // detain
+  2784: "赶车要紧，我就不@你了", // detain
   2785: "这块木头表面开始@", // bleed
   2786: "出门前把雨伞@好", // provision
   2787: "我有个新@想和你聊", // concept
@@ -2813,7 +2813,7 @@ window.learnLinks = Object.freeze({
   2811: "这段代码交给我来@", // management
   2812: "经理要@手里的预算", // exert
   2813: "轻轻@这个红色按钮", // depress
-  2814: "他@信奉传统教义", // profess
+  2814: "他公开@自己是基督徒", // profess
   2815: "别拿成绩@孩子，越催越焦虑", // pressure
   2816: "图书馆里那本文学@被借走了", // classic
   2817: "长期缺水会造成土壤@", // erosion
@@ -2840,15 +2840,15 @@ window.learnLinks = Object.freeze({
   2838: "检查结果@出潜在的问题", // manifest
   2839: "她的@最近有些模糊", // vision
   2840: "这方案太@，根本落不了地", // academic
-  2841: "这篇稿子我想投校报@", // contribute
+  2841: "我想给校报@", // contribute
   2842: "他们在农场@了许多新品种", // breed
   2843: "细心是她工作中的一项@", // asset
   2844: "奶奶今年整整@岁", // score
-  2845: "暴雨天父母不让孩子@", // confine
+  2845: "暴雨把我们@在家里", // confine
   2846: "用台钳把零件夹进@", // vice
   2847: "申请交上去又被@", // denial
   2848: "她是数学界的@", // phenomenon
-  2849: "他一脚把旧箱子@踹碎了", // shatter
+  2849: "一锤就把玻璃@了", // shatter
   2850: "他不小心把花瓶@了", // smash
   2851: "教练几句话就把大家@起来了", // motivate
   2852: "他从人群里@出来了", // wrench
@@ -2882,8 +2882,8 @@ window.learnLinks = Object.freeze({
   2880: "经理把车辆@给项目组", // allocate
   2881: "这份数据暂时@不用", // reservation
   2882: "食堂有@饭，来晚了也能吃", // stock
-  2883: "别把感冒@传给室友", // transmit
-  2884: "天空发黑，看来暴雨@要来了", // threaten
+  2883: "别把感冒@给室友", // transmit
+  2884: "这片乌云@着一场暴雨", // threaten
   2885: "问题的关键@于沟通", // reside
   2886: "朋友@我别冲动", // counsel
   2887: "伤者送到医院时已经@了", // expire
@@ -2933,7 +2933,7 @@ window.learnLinks = Object.freeze({
   2931: "房租涨了，水电费也跟着@了", // triple
   2932: "山顶的@让人心旷神怡", // prospect
   2933: "他朝门口投来@，就转身走了", // glance
-  2934: "熬过这周，@打起精神来", // brace
+  2934: "都@起来，最后一局了", // brace
   2935: "数据对不上，我要@这份报告", // contest
   2936: "别老刷负面消息，会@焦虑情绪", // nourish
   2937: "用忙碌作@躲开聊天", // veil
@@ -2954,17 +2954,17 @@ window.learnLinks = Object.freeze({
   2952: "窗外的风@着吹过", // howl
   2953: "别光刷题，也得@睡眠", // emphasis
   2954: "下周她要正式@学生会主席", // install
-  2955: "山里突然刮起@猛烈大风", // violent
+  2955: "爆炸引发了@震动", // violent
   2956: "大家@他上台发言", // drag
   2957: "有他在旁边做@，我显得更靠谱", // foil
   2958: "这悬疑剧一开场就@住我了", // grip
   2959: "地球绕太阳运行，形成一个@", // cycle
-  2960: "这段说明写得太@难懂", // opaque
+  2960: "这段说明写得太@了", // opaque
   2961: "休息几天就能@了", // recover
   2962: "太阳内部发生着@反应", // fusion
   2963: "房租网费一起谈成@了", // package
   2964: "修好屋顶@先找到漏水处", // entail
-  2965: "实验室研究如何@繁殖细胞", // generate
+  2965: "一对兔子能@多少后代", // generate
   2966: "白衬衫上沾了条咖啡@", // streak
   2967: "旧伤好了，手臂上还留着@", // bruise
   2968: "窗外的机器一直在@", // hum
@@ -2982,16 +2982,16 @@ window.learnLinks = Object.freeze({
   2980: "隔壁的装修声真是@", // perpetual
   2981: "这个软件装起来很@", // readily
   2982: "顾客因服务问题向店长@", // complain
-  2983: "新校长今天@举行就职仪式", // inaugurate
+  2983: "新总统宣誓时，法官为他@", // inaugurate
   2984: "这事得留到周五@再谈", // beyond
   2985: "深呼吸能@心里的怒气", // restrain
   2986: "按下按钮，手机@便打开了", // shutter
-  2987: "他把脸转开，@镜头不看", // avert
+  2987: "他尴尬地@了视线", // avert
   2988: "社区今晚办了场@活动", // reunion
   2989: "这份报告要@考虑成本和进度", // comprehensive
   2990: "他给了@的回答", // explicit
   2991: "信任是合作的关键@", // essential
-  2992: "睡前我会@想想今天的事", // reflect
+  2992: "考砸了，我得好好@一下", // reflect
   2993: "这两种说法和事实有@", // collision
   2994: "这本@记录了公司全年情况", // annual
   2995: "这家咖啡馆成了游客的打卡@", // magnet
@@ -3003,9 +3003,9 @@ window.learnLinks = Object.freeze({
   3001: "我对这事的@很明确", // posture
   3002: "作业改完记得打个@", // tick
   3003: "这趟列车是@上海的", // destined
-  3004: "我的@理想是开家小书店", // aspiration
+  3004: "我的@是开家小书店", // aspiration
   3005: "司机猛地@，避开路上的障碍", // sheer
-  3006: "门开了轻轻@撞了一下墙", // jog
+  3006: "他用胳膊肘@了我一下", // jog
   3007: "保安一路@小偷", // pursuit
   3008: "新员工参加了入职@", // orientation
   3009: "这本书每卖一本，作者都能拿@", // royalty
@@ -3025,10 +3025,10 @@ window.learnLinks = Object.freeze({
   3023: "这个价位段属于入门@", // bracket
   3024: "积压的怒气终于@了", // erupt
   3025: "玻璃上有道小@，别再磕了", // fracture
-  3026: "我坐车坐得有点@头晕", // queer
+  3026: "我坐车坐得有点@", // queer
   3027: "轮胎和地面之间产生@", // friction
-  3028: "实习让我@学到不少经验", // derive
-  3029: "她刚调去市场@部", // division
+  3028: "我从实习中@了不少经验", // derive
+  3029: "她刚调去市场@", // division
   3030: "这项规定至今仍@", // obtain
   3031: "窗帘拉开后@出整片花园", // reveal
   3032: "警方正在对这起案件进行@", // detection
@@ -3042,7 +3042,7 @@ window.learnLinks = Object.freeze({
   3040: "这家店这盘菜算@，价格也公道", // prime
   3041: "她从小就爱看@作品", // dramatic
   3042: "这台机器会把水蒸气@出去", // eject
-  3043: "深呼吸让心情@下来", // alleviate
+  3043: "深呼吸能@焦虑", // alleviate
   3044: "毕业后他和母校逐渐@开了", // divorce
   3045: "大家一起@一个新方案", // construct
   3046: "每天散步对睡眠很@", // avail
@@ -3074,36 +3074,36 @@ window.learnLinks = Object.freeze({
   3072: "医生说他的心脏@有问题", // valve
   3073: "房子@朝南住着舒服", // aspect
   3074: "他的话得打个@", // discount
-  3075: "文档太长，先@删掉重复段落", // prune
+  3075: "文档太长，先@重复段落", // prune
   3076: "别总想着@室友的生活", // dominate
   3077: "敬酒时这些@礼节别忘了", // formal
   3078: "孩子们在院子里@", // skip
   3079: "暴风雨正@沿海村庄", // menace
   3080: "洗澡别一直开着水，能@点", // economy
-  3081: "他们为最后一张票@打了起来", // contend
+  3081: "两队为冠军@到最后一秒", // contend
   3082: "葡萄架上挂着一@果子", // cluster
   3083: "这道题很@，几步就能做完", // straightforward
   3084: "他有@兴趣爱好", // multiple
   3085: "帮我把地毯@一遍", // vacuum
   3086: "他穿着一条@去上班", // cord
-  3087: "这章把背景@讲清了", // exhaust
-  3088: "橡胶长期暴晒后会@变硬", // perish
+  3087: "一章难以@整个话题", // exhaust
+  3088: "橡皮筋晒久了会@", // perish
   3089: "她有从事教学的@", // disposition
-  3090: "看他淋雨的样子真@可怜", // pathetic
+  3090: "小狗淋着雨，看着真@", // pathetic
   3091: "室友对天文有着巨大的@", // enthusiasm
   3092: "背后捅刀这事太@", // shabby
   3093: "测试只是整个流程的一@", // strand
-  3094: "他爱听@另类摇滚", // alternative
+  3094: "他品味很@，爱听噪音摇滚", // alternative
   3095: "找到工作是我的@", // objective
   3096: "她对这种偏见毫不@", // defiance
   3097: "请@来宾入场", // admit
   3098: "热敷可以@肌肉酸痛", // relieve
   3099: "我总觉得他没说实话，纯属@", // instinct
-  3100: "这句话一下@惹恼了他", // trigger
+  3100: "哪句话成了争吵的@", // trigger
   3101: "变化是唯一的@", // constant
   3102: "导演准备把这部小说@成电影", // adapt
-  3103: "菜价这个月又@涨了", // hike
-  3104: "预算问题只是@考虑因素", // subordinate
+  3103: "菜价这个月又@了", // hike
+  3104: "预算问题只是@因素", // subordinate
   3105: "那次争吵成了两人间的@", // breach
   3106: "我@他已经到家了", // presume
   3107: "这次终于@成组长了", // promote
@@ -3111,7 +3111,7 @@ window.learnLinks = Object.freeze({
   3109: "这套设备已@到各个校区", // generalize
   3110: "这个谜团深深@了我", // intrigue
   3111: "老街的灯笼让这里多了几分@", // romance
-  3112: "他总蹭室友外卖，真会@人", // sponge
+  3112: "他靠室友过日子，真能@", // sponge
   3113: "他们被查出和对手@", // collaboration
   3114: "没有学院@，不能进实验室", // clearance
   3115: "球赛输了，球迷@闹起来了", // disturbance
@@ -3133,7 +3133,7 @@ window.learnLinks = Object.freeze({
   3131: "这家公司做@", // aviation
   3132: "债务问题不断@着他", // prey
   3133: "剩菜放冰箱里@好", // preserve
-  3134: "请在@两天来一次", // alternate
+  3134: "两组在@的日子上课", // alternate
   3135: "我先把桌面文件@一下", // arrange
   3136: "这批@里有几个熟面孔", // crowd
   3137: "写论文先查@", // literature
@@ -3145,7 +3145,7 @@ window.learnLinks = Object.freeze({
   3143: "她把石头@进河里", // heave
   3144: "修车师傅说这个@得换了", // cylinder
   3145: "他总把写代码@搭积木", // compare
-  3146: "报告里加张@图表更清楚", // graphic
+  3146: "用@方式展示销量变化", // graphic
   3147: "宿舍备个灭火器当@", // safeguard
   3148: "店里放的都是些@，听着很舒服", // melody
   3149: "这条船每天@两岸乘客", // ferry
@@ -3157,8 +3157,8 @@ window.learnLinks = Object.freeze({
   3155: "长期劳累让他身体@", // breakdown
   3156: "搬家时才发现她的@真不少", // wardrobe
   3157: "他们热情地@远道而来的客人", // entertainment
-  3158: "他@坚信这次能过", // insist
-  3159: "排班时间可以@灵活调整", // elastic
+  3158: "他@自己没看错", // insist
+  3159: "排班很@，随时能换班", // elastic
   3160: "监控画面@他当时在场", // testify
   3161: "从全班@十个人做问卷", // sample
   3162: "多晒太阳能@睡眠", // encourage
@@ -3166,10 +3166,10 @@ window.learnLinks = Object.freeze({
   3164: "我们总算@按时赶到", // contrive
   3165: "她一直@更好的生活", // quest
   3166: "工人进山@矿石", // extract
-  3167: "食堂最后一份鸡腿被@抢走了", // scramble
+  3167: "只剩一张票，大家都来@", // scramble
   3168: "这家店价格还算@", // modest
   3169: "他是办公室出了名的@", // gossip
-  3170: "我小时候爱看@连环画", // comic
+  3170: "小时候我爱翻带气泡的@", // comic
   3171: "爷爷柜里摆着不少@", // antique
   3172: "从便宜到高端，价位@挺大", // spectrum
   3173: "这家奶茶店@太激烈", // competition
@@ -3179,7 +3179,7 @@ window.learnLinks = Object.freeze({
   3177: "这道难题实在太@了", // formidable
   3178: "从价格这个@看挺划算", // phase
   3179: "手电筒光@到墙上了", // project
-  3180: "记者要求当事人@谈谈此事", // ventilate
+  3180: "这事该拿到会上@", // ventilate
   3181: "这活儿太琐碎，我@给小王处理", // relegate
   3182: "文件名@用拼音，别写全名", // initial
   3183: "输了这轮就会被@", // eliminate
@@ -3191,7 +3191,7 @@ window.learnLinks = Object.freeze({
   3189: "申请表上请填写一位@人", // referee
   3190: "这周菜价又@了", // slip
   3191: "远处的灯光在夜色中@", // blink
-  3192: "这门课主要讲@光学原理", // optical
+  3192: "镜头设计要用到@原理", // optical
   3193: "听到消息，我顿时@了", // whirl
   3194: "他说话太@，听着累", // artificial
   3195: "橘子分我一@吧", // segment
@@ -3217,7 +3217,7 @@ window.learnLinks = Object.freeze({
   3215: "面粉加水搅匀就是@", // batter
   3216: "楼下有洗衣房挺@的", // convenience
   3217: "我说到一半你别@我", // interrupt
-  3218: "屋里顿时@飘香", // perfume
+  3218: "一束百合就能让满屋@", // perfume
   3219: "你先把遇到的问题@清楚", // pose
   3220: "学校决定@他奖学金", // confer
   3221: "这只杯子很@，放包里得包好", // delicate
@@ -3247,9 +3247,9 @@ window.learnLinks = Object.freeze({
   3245: "工人检修了@电缆", // overhead
   3246: "这是进山唯一的@", // access
   3247: "这次延误造成@后果", // disastrous
-  3248: "这单奖金我就@盼着拿了", // reckon
+  3248: "我还@这笔奖金交房租呢", // reckon
   3249: "我对他的能力有@的信任", // implicit
-  3250: "这件衣服烘完@缩水了", // shrink
+  3250: "毛衣一烘就@了两码", // shrink
   3251: "当事人请了一位@出庭辩护", // advocate
   3252: "这期@介绍新书", // supplement
   3253: "他家境一般，出身挺@", // humble
@@ -3262,7 +3262,7 @@ window.learnLinks = Object.freeze({
   3260: "上台发言得有点@", // confidence
   3261: "这学期的@又涨了，得省着点花", // tuition
   3262: "预算不够，只能大幅@宣传费", // slash
-  3263: "枝头冒出个小@花苞", // bud
+  3263: "枝头冒出个小@", // bud
   3264: "先把课程@过一遍", // element
   3265: "橘子@别扔，能做糖水", // peel
   3266: "这药吃多了可能会@", // deadly
@@ -3279,26 +3279,26 @@ window.learnLinks = Object.freeze({
   3277: "计划有变，咱们换个@", // tack
   3278: "大自然@她一副好嗓子", // endow
   3279: "这个方案听起来太@，难以实现", // utopian
-  3280: "桌上有@一堆没洗的衣服", // huddle
+  3280: "角落里有一@旧衣服", // huddle
   3281: "把门禁卡@手机壳里", // tuck
   3282: "村民把他当作@", // prophet
   3283: "把这个通知@到各个班群", // diffuse
   3284: "这个笑话真能@大家", // tickle
-  3285: "你觉得我这方案@怎么样", // estimate
+  3285: "你怎么@这个方案", // estimate
   3286: "她扶着墙@走进屋里", // stumble
   3287: "这次演出真是太@", // magnificent
   3288: "那只公鸡性情@，见人就啄", // militant
   3289: "这台设备能把信号@到全校", // beam
   3290: "别把沉默@成默认同意", // identify
   3291: "客服口头@明天一定送到", // assurance
-  3292: "裁判偏袒主队，判得太@不公平", // partial
+  3292: "同样犯规只罚客队，太@", // partial
   3293: "我们每天靠邮件保持@", // correspondence
   3294: "他拖着@的步子往前走", // limp
   3295: "房间布置得很@，没装饰", // severe
   3296: "工匠把图案@在木牌上", // brand
-  3297: "他装作没看见，@自己很忙", // simulate
+  3297: "老板来了，他赶紧@在加班", // simulate
   3298: "新来的@今天开会", // principal
-  3299: "他毕业后@留在北京", // remain
+  3299: "多年过去，他@我的好友", // remain
   3300: "这个页面@剩余电量", // display
   3301: "墙体用砖砌得很@，隔音也好", // substantial
   3302: "她完全@这份工作", // adequate
@@ -3322,7 +3322,7 @@ window.learnLinks = Object.freeze({
   3320: "发现问题后，请及时向上级@", // notify
   3321: "走廊灯坏了，楼梯间特别@", // gloomy
   3322: "工厂订单骤减，整个行业陷入@", // depression
-  3323: "你把地址说得再@清楚点", // distinct
+  3323: "信号不好，再说@点", // distinct
   3324: "医生说这是@咽炎，得赶紧处理", // acute
   3325: "警方正在安慰那位@", // victim
   3326: "人群@着那名小偷", // mob
@@ -3346,11 +3346,11 @@ window.learnLinks = Object.freeze({
   3344: "新室友人挺@，很好相处", // cozy
   3345: "太阳出来后，晨雾慢慢@了", // disperse
   3346: "这套安排与目标@", // coherent
-  3347: "货架上@摆着一排水杯", // array
+  3347: "橱窗里@着一排奖杯", // array
   3348: "新规将于下月开始@", // execution
   3349: "别走远，就在门口@一会儿", // hover
   3350: "新宿舍已经@了家具", // furnish
-  3351: "先关掉群聊，@别分心了", // divert
+  3351: "听首歌，@一下注意力", // divert
   3352: "老师把我@给导演", // commend
   3353: "地图是个导航@", // aid
   3354: "她勇敢地@自己的权利", // assert
@@ -3378,24 +3378,24 @@ window.learnLinks = Object.freeze({
   3376: "细菌会@有机物", // degrade
   3377: "旗子在楼顶被风吹得@", // flutter
   3378: "这个月房租贵得快要@了", // scrape
-  3379: "这题挺考验@智力", // mental
+  3379: "这类@测试很费脑", // mental
   3380: "被判有罪后，他当庭提出@", // plead
   3381: "他有个@身份不愿公开", // closet
   3382: "你突然@想起什么了？", // notion
-  3383: "这家店服务真周到，让人@满意", // fulfill
+  3383: "这份工作能@你的需求吗", // fulfill
   3384: "那间老屋一直@没人进去过", // intact
   3385: "这笔账目看着就有@", // dubious
   3386: "这首歌听得我@心情大好", // elevate
   3387: "医生说他患了@", // consumption
   3388: "没人能跟她的代码速度@", // rival
   3389: "实验时把盐倒进水里，搅匀成@", // solution
-  3390: "这学期短视频风潮@很盛行", // reign
+  3390: "那几年乐坛由摇滚乐@", // reign
   3391: "寒风中孩子的眼泪不断@", // shed
   3392: "一次挫折没有@他的希望", // extinguish
   3393: "这车速表还是@单位", // imperial
   3394: "他@半天也没说清楚", // vague
   3395: "院门口新打了一排木@", // peg
-  3396: "把两张桌子@分开放", // detach
+  3396: "把挂车从车头@下来", // detach
   3397: "他拿皮带@了偷车贼", // lash
   3398: "根据线索，她@他早已离开", // conclude
   3399: "法院通知他下周@出庭", // cite
@@ -3409,7 +3409,7 @@ window.learnLinks = Object.freeze({
   3407: "最后由@教练拍板", // chief
   3408: "这个项目的@还差五个人", // complement
   3409: "别@这片圣地", // violate
-  3410: "这类玻璃@容易受损，搬时小心", // sensitive
+  3410: "这种皮肤很@，别用力搓", // sensitive
   3411: "我有个@想和你聊", // proposition
   3412: "这栋楼@着公园", // adjoin
   3413: "说好不加班却临时开会，真@", // irony
@@ -3417,7 +3417,7 @@ window.learnLinks = Object.freeze({
   3415: "连小孩都欺负，太没@了", // humanity
   3416: "这瓶红酒从@里拿出来", // cellar
   3417: "警方正在@死者身份", // identification
-  3418: "这套桌椅看着真@雅致", // esthetic
+  3418: "这套茶具素净又@", // esthetic
   3419: "宿舍楼顶层视野@周围", // dominant
   3420: "木桌旧了，周末给它@一下", // wax
   3421: "这句话给了我继续做下去的@", // impart
@@ -3440,18 +3440,18 @@ window.learnLinks = Object.freeze({
   3438: "他拉紧@让马停下来", // rein
   3439: "汤面上浮着几颗油@", // pearl
   3440: "做蛋炒饭时再@点葱花", // incorporate
-  3441: "她刚买了套@房子", // property
+  3441: "她刚买了套@", // property
   3442: "检测结果显示@性", // negative
   3443: "这条规定会@小商户", // prejudice
   3444: "宇航员刚进太空@", // module
-  3445: "吵完架还是得@和好", // reconcile
+  3445: "他想让吵架的两人@", // reconcile
   3446: "美术馆正在@学生作品", // exhibit
   3447: "这段代码报错得赶紧@", // resolve
   3448: "这次损失相当@", // overwhelming
   3449: "我最@蟑螂，看到就想跑", // dread
   3450: "老师会@每个人的作业", // assess
   3451: "看他皱着眉，脸上全是@不满", // expression
-  3452: "这是@最后一轮面试", // conclusive
+  3452: "这是@一轮，面完就出结果", // conclusive
   3453: "船头堵住了，大家快去船@帮忙", // stern
   3454: "消防员及时@了大火", // quench
   3455: "新来的@正在路口维持秩序", // superintendent
@@ -3477,7 +3477,7 @@ window.learnLinks = Object.freeze({
   3475: "晴朗夜空中，@清晰可见", // galaxy
   3476: "实验室@一直在闪红灯", // monitor
   3477: "法院今天作出最终@", // decree
-  3478: "快乐不@于买多少东西", // consist
+  3478: "幸福不@钱多钱少", // consist
   3479: "他冲上来把孩子紧紧@", // clasp
   3480: "课程安排能自己选更有@了", // independence
   3481: "终于摆脱了旧制度的@", // yoke
@@ -3558,7 +3558,7 @@ window.learnLinks = Object.freeze({
   3556: "期末周大家都在@赶论文", // hustle
   3557: "松手把气球@了", // release
   3558: "这门课主要@怎么查资料", // instruct
-  3559: "老师明显@偏爱他那组", // partial
+  3559: "老师明显对他那组更@", // partial
   3560: "这单我能拿多少@？", // commission
   3561: "左右两栏要@着看", // parallel
   3562: "用横木把两头牛@起来", // yoke
@@ -3599,14 +3599,14 @@ window.learnLinks = Object.freeze({
   3597: "印刷前请仔细核对@", // proof
   3598: "这家咖啡馆二楼能@整个操场", // overlook
   3599: "他出门忘带@", // mobile
-  3600: "周末打球让我@换换脑子", // relieve
+  3600: "课间听首歌，@一下紧张感", // relieve
   3601: "这场争吵@了我的耐心", // drain
   3602: "他故意@我，看我敢不敢", // defy
   3603: "他把遗稿@给了朋友", // commit
-  3604: "奶奶把黄瓜@成酸菜", // preserve
+  3604: "奶奶用盐和醋@黄瓜", // preserve
   3605: "老师负责@座位", // assignment
   3606: "两国边境爆发了激烈@", // conflict
-  3607: "他拿树枝@捅了捅纸箱", // poke
+  3607: "他拿树枝@了两下纸箱", // poke
   3608: "他的表情@了秘密", // betray
   3609: "把集合时间@给大家", // communicate
   3610: "他被判为@", // accessory
@@ -3618,10 +3618,10 @@ window.learnLinks = Object.freeze({
   3616: "他受伤后只能@回家", // drag
   3617: "下课去@打两局吧", // court
   3618: "头疼总在@我", // plague
-  3619: "天色一晚，屋里就暗@", // dim
+  3619: "天一黑，屋里就@了", // dim
   3620: "发错的消息赶紧@掉", // recall
   3621: "他凭着@的毅力完成了比赛", // sheer
-  3622: "别@轻信群里的中奖消息", // naive
+  3622: "中奖短信你也信？太@了", // naive
   3623: "这么大个@怎么搬上楼", // bulk
   3624: "这次拿奖多亏他的@", // merit
   3625: "仓库里堆着@", // reject
@@ -3640,9 +3640,9 @@ window.learnLinks = Object.freeze({
   3638: "这次碰上的概率极@低", // remote
   3639: "她负责@整个项目", // conduct
   3640: "他膝盖不小心@了一下", // graze
-  3641: "这香薰一开就@散香", // shed
+  3641: "茉莉花夜里@清香", // shed
   3642: "我想看电影的@版本", // original
-  3643: "这汤加点水，味道太浓了，先@", // concentrate
+  3643: "把果汁@到原来的一半", // concentrate
   3644: "她一被点名就脸红，很@", // modest
   3645: "桌上那瓶@先别动", // polish
   3646: "他们计划@那片荒地", // exploit
@@ -3656,7 +3656,7 @@ window.learnLinks = Object.freeze({
   3654: "这病接触后容易@给室友", // transmission
   3655: "饭钱我来@，你把账发我", // settle
   3656: "能@一下步骤吗？", // detail
-  3657: "这组数据是@决定胜负的证据", // conclusive
+  3657: "这一票起了@作用", // conclusive
   3658: "第一次@这家店的招牌菜", // sample
   3659: "开会前还有些@没做好", // arrangement
   3660: "这句要改成@语气", // imperative
@@ -3674,7 +3674,7 @@ window.learnLinks = Object.freeze({
   3672: "换轮胎得看准@", // gauge
   3673: "晚会最后一个节目是@", // vocal
   3674: "这两种材料@，别混着用", // alien
-  3675: "终于从聊天里@套出地址", // extract
+  3675: "好不容易从他嘴里@了地址", // extract
   3676: "电脑更新时别中断@，容易出错", // process
   3677: "他把照片按@顺序排列", // reverse
   3678: "宿舍今晚@这部电影", // project
@@ -3688,19 +3688,19 @@ window.learnLinks = Object.freeze({
   3686: "这张票是@的，进不去", // mock
   3687: "拳击手朝沙袋@一拳", // smash
   3688: "突如其来的消息让大家@", // paralyze
-  3689: "别跟室友@感冒了", // contract
-  3690: "这项目谁@出钱", // finance
+  3689: "他出差时@了流感", // contract
+  3690: "谁来@这个新项目", // finance
   3691: "大家按身高@排成一队", // array
   3692: "电台今晚@比赛实况", // transmit
   3693: "这两份名单完全@", // correspondence
-  3694: "这家店东西挺@便宜", // budget
+  3694: "出差住@酒店，省点钱", // budget
   3695: "把硬币往桌上一@", // flip
   3696: "电影结束后，@一同上台谢幕", // cast
   3697: "他家往上数三代，@都在本地", // descent
   3698: "文档末尾再@一行备注", // tack
   3699: "这样扣工资对员工太@", // shabby
   3700: "这点@能查出是谁动了电脑", // scent
-  3701: "他早把梦想@脑后了", // abandon
+  3701: "他早就@了当年的梦想", // abandon
   3702: "小猫特别@我，走哪跟哪", // cling
   3703: "这座桥@两条河", // span
   3704: "她打算@奖学金", // apply
@@ -3715,8 +3715,8 @@ window.learnLinks = Object.freeze({
   3713: "他说着说着就@了", // stray
   3714: "耳机少了个小@，得配一个", // fitting
   3715: "鞋底踩得满是@", // foul
-  3716: "这家店能@仿做同款蛋糕", // imitate
-  3717: "帮我把这消息@转告室友", // relay
+  3716: "照着照片@同款蛋糕", // imitate
+  3717: "帮我把消息@给室友", // relay
   3718: "早晨出门风挺@的", // brisk
   3719: "这事挺@，先别在群里说", // delicate
   3720: "帮社团@一下迎新晚会", // promote
@@ -3741,10 +3741,10 @@ window.learnLinks = Object.freeze({
   3739: "双方决定@一项新协议", // conclude
   3740: "他一提到老家，眼里就@出笑意", // blaze
   3741: "出了问题找@处理", // authority
-  3742: "一上台他就@打退堂鼓", // shrink
+  3742: "遇到困难别@", // shrink
   3743: "这道菜带点@风味", // orient
   3744: "宿舍里全是@笑声", // buzz
-  3745: "他大学主修的是计算机@了", // discipline
+  3745: "他大学主修的是计算机@", // discipline
   3746: "我敢@这次能过", // gamble
   3747: "先深呼吸，让自己@下来", // compose
   3748: "这次小组报告做得太@了", // wretched
@@ -3766,7 +3766,7 @@ window.learnLinks = Object.freeze({
   3764: "桌椅@整齐，教室看着宽敞", // disposition
   3765: "别老拿新生开涮@人", // spite
   3766: "把力@成两个方向", // resolve
-  3767: "他@坚持说自己没迟到", // contend
+  3767: "他@合同已经失效", // contend
   3768: "晚高峰地铁里@得动不了", // crowd
   3769: "明天汇报的@做好了吗", // slide
   3770: "他看涨就@进去了", // bull
@@ -3779,7 +3779,7 @@ window.learnLinks = Object.freeze({
   3777: "老师@大家提前离开", // concede
   3778: "这笔钱卡在@那一步了", // clearance
   3779: "你再@一下这段代码的思路", // amplify
-  3780: "这波差评对店家是次@打击", // lash
+  3780: "巨浪一阵阵@着海岸", // lash
   3781: "我们系新来了位@，教数据结构", // academic
   3782: "别轻易@这份调查结果", // discount
   3783: "奶奶教我这件毛衣的@", // stitch
@@ -3796,7 +3796,7 @@ window.learnLinks = Object.freeze({
   3794: "她把受伤的小鸟轻轻@在掌心", // cradle
   3795: "把两张照片叠起来，边缘正好@", // coincide
   3796: "这笔@送到了灾区", // contribution
-  3797: "把门禁卡@读卡口里", // slot
+  3797: "把卡@进读卡口", // slot
   3798: "公司正向海外@", // expansion
   3799: "这份人情我一直@你", // owe
   3800: "语言不通是交流的@", // barrier
@@ -3808,7 +3808,7 @@ window.learnLinks = Object.freeze({
   3806: "别因为成绩差就@他", // slight
   3807: "崴脚之后他一路@回了宿舍", // limp
   3808: "书架上的书按颜色@", // disposal
-  3809: "他终于@控制住失控的无人机", // tame
+  3809: "他终于@了那匹野马", // tame
   3810: "这事我完全@你的看法", // sympathy
   3811: "车已经@给买家了", // transfer
   3812: "居民@有关部门采取行动", // urge
@@ -3826,7 +3826,7 @@ window.learnLinks = Object.freeze({
   3824: "每个@都有自己的账号", // individual
   3825: "手机没电了，先@一下", // charge
   3826: "先把@摇匀再倒出来", // suspension
-  3827: "考试分两批进场，座位得@安排", // stagger
+  3827: "两班的放学时间得@", // stagger
   3828: "车子绕着@中央的喷泉行驶", // circus
   3829: "损失@比预想的严重", // extent
   3830: "他终于找机会@心中的怒火", // vent
@@ -3858,7 +3858,7 @@ window.learnLinks = Object.freeze({
   3856: "她写信向帮助过她的人@", // acknowledge
   3857: "他写了份现场@", // account
   3858: "新方案会@各方意见", // incorporate
-  3859: "新闻说事故让三人@了", // claim
+  3859: "这场事故@了三条人命", // claim
   3860: "别猛@我书包，拉链要坏了", // tug
   3861: "这道菜的@用完了，快去买", // stock
   3862: "这款包就是照旧款@的", // pattern
@@ -3869,8 +3869,8 @@ window.learnLinks = Object.freeze({
   3867: "证据足以@这次决定", // warrant
   3868: "他拿工作忙当作@", // plea
   3869: "剩菜我给你@好带走", // package
-  3870: "别把文件名@弄乱了", // scramble
-  3871: "远处传来@隐隐的铃声", // subtle
+  3870: "别把文件顺序@了", // scramble
+  3871: "远处传来@的铃声", // subtle
   3872: "方案再@一点，别只写个大概", // elaborate
   3873: "迟到一分钟，班长就@我两分", // dock
   3874: "她从小就很@，学得特别快", // apt
@@ -3894,7 +3894,7 @@ window.learnLinks = Object.freeze({
   3892: "我家孩子特别@这只猫", // adore
   3893: "这个群太@外地新生了", // exclusive
   3894: "记者发回一篇现场@", // dispatch
-  3895: "你再@量一下房间面积", // reckon
+  3895: "你@一下，油费得多少", // reckon
   3896: "他回消息这么@，看得我心凉", // grim
   3897: "这个安排咱们再和辅导员@", // consult
   3898: "毕业照咱们在图书馆门口@吧", // pose
@@ -3917,7 +3917,7 @@ window.learnLinks = Object.freeze({
   3915: "他一紧张就@爱抠手", // given
   3916: "先把外套扣子@好", // clasp
   3917: "司机一个@绕过了障碍", // maneuver
-  3918: "快把手@举高一点", // elevate
+  3918: "腿肿了，把腿@一点", // elevate
   3919: "吵架别张口就@人", // abuse
   3920: "周末去郊外散散心调剂@", // relief
   3921: "看到插队我真有点@", // scandal
@@ -3928,7 +3928,7 @@ window.learnLinks = Object.freeze({
   3926: "毕业后在学校附近@了间小屋", // lease
   3927: "社区把旧纸箱分类@", // reclaim
   3928: "救援队冒雨救人，真有@精神", // humanity
-  3929: "先列出细节，把想法@落实下来", // crystallize
+  3929: "画张草图，把想法@一下", // crystallize
   3930: "她的努力终于得到@", // recognition
   3931: "这只猫的听觉十分@", // keen
   3932: "光盘放进电脑后怎么@出来？", // eject
@@ -3975,9 +3975,9 @@ window.learnLinks = Object.freeze({
   3973: "都加班到凌晨了，也只能@", // submit
   3974: "合唱前钢琴先@", // pitch
   3975: "大厅布置得@又大方", // gracious
-  3976: "临时停电@打破了我们的计划", // shatter
-  3977: "你这趟跑来图啥@？", // object
-  3978: "我劝了半天才让他@认了", // reconcile
+  3976: "这次落选@了他的冠军梦", // shatter
+  3977: "你此行的@是什么", // object
+  3978: "他终于让自己@于现状", // reconcile
   3979: "用手柄把井盖@起来", // lever
   3980: "一@人影匆匆穿过大厅", // stream
   3981: "纪念活动上，许多@讲述了往事", // veteran
@@ -3993,7 +3993,7 @@ window.learnLinks = Object.freeze({
   3991: "合同里这条@得改", // provision
   3992: "毕业后大家狂欢了一场@", // fling
   3993: "集合地点就@校门口", // assign
-  3994: "这根线还能@接着用", // avail
+  3994: "光后悔有啥@", // avail
   3995: "窗台下装个小@放路由器", // bracket
   3996: "学校@她奖学金证书", // presentation
   3997: "这汤的@别忘了", // formula
@@ -4012,7 +4012,7 @@ window.learnLinks = Object.freeze({
   4010: "这手段太@了", // monster
   4011: "别改主意，继续@下去", // adhere
   4012: "投实习记得附上@文件", // resume
-  4013: "新成员入社先要@我们", // initiate
+  4013: "社团今晚要@三名新人", // initiate
   4014: "教我怎么@这台打印机", // manipulate
   4015: "那栋高楼@着整个操场", // dominate
   4016: "潜水前先打开@", // hatch
@@ -4039,12 +4039,12 @@ window.learnLinks = Object.freeze({
   4037: "店里生意差，最近正赶上@", // slump
   4038: "报告太长了，@就是要控制成本", // substance
   4039: "饭前洗手是他们家的@", // institution
-  4040: "这条路有@结冰的风险", // prospective
+  4040: "这几位都是@客户", // prospective
   4041: "这枚签名一看就是@", // imitation
   4042: "夜空中升起一枚@照亮山谷", // flare
   4043: "这室友真是个@", // trial
   4044: "他今天这@像没睡醒", // aspect
-  4045: "拖延成了他的@绊脚石", // liability
+  4045: "拖延成了他最大的@", // liability
   4046: "这串@我算了三遍", // figure
   4047: "最近真是经历了@", // whirl
   4048: "这件小事没那么大@", // emphasis
@@ -4081,7 +4081,7 @@ window.learnLinks = Object.freeze({
   4079: "面粉是面包的重要@", // ingredient
   4080: "校门口挂着反诈@", // slogan
   4081: "这位学者在业内颇有@", // prestige
-  4082: "这份代码还有个小@毛病", // flaw
+  4082: "这份代码还有个小@", // flaw
   4083: "请把@放在餐盘旁边", // napkin
   4084: "村里突然@了疫情", // outbreak
   4085: "兄弟俩在垫子上@", // wrestle
@@ -4109,8 +4109,8 @@ window.learnLinks = Object.freeze({
   4107: "这家奶茶店今年@涨了不少", // turnover
   4108: "柜子里整齐放着床上@", // linen
   4109: "快到嘴边的话还是得@住", // restraint
-  4110: "这份报告经不起@检查", // scrutiny
-  4111: "每人都有一份@额度", // quota
+  4110: "这份报告经不起仔细@", // scrutiny
+  4111: "每人都有一份@", // quota
   4112: "凉面里再切点@，吃着更爽口", // cucumber
   4113: "他们搬到城市@后，通勤更方便", // suburb
   4114: "店铺@内禁止吸烟", // premise
@@ -4125,7 +4125,7 @@ window.learnLinks = Object.freeze({
   4123: "火柴里含有@成分", // sulfur
   4124: "浴室的@松了，得修修", // fixture
   4125: "冰箱里飘出一股怪@", // odor
-  4126: "她说谢谢时还挺@谦逊的", // modesty
+  4126: "她说谢谢时还挺@", // modesty
   4127: "这位@写过不少本地史书", // historian
   4128: "那位@徒步前往圣地", // pilgrim
   4129: "这场意外导致他下肢@", // paralysis
@@ -4152,10 +4152,10 @@ window.learnLinks = Object.freeze({
   4150: "司机停车礼让@先过马路", // pedestrian
   4151: "拧紧随身小@的盖子", // flask
   4152: "宿舍跳闸了，快找@来看看", // electrician
-  4153: "飞机正飞过北半球@上空", // hemisphere
+  4153: "赤道把地球分成两个@", // hemisphere
   4154: "他找了个@推掉了聚会", // pretext
   4155: "两队之间的@越来越激烈", // rivalry
-  4156: "食堂门口排了@好多人", // multitude
+  4156: "食堂门口挤了@人", // multitude
   4157: "他对这个提议表示@", // disapproval
   4158: "人群发出一阵@，要求救援", // outcry
   4159: "万人合唱，好一番@！", // spectacle
@@ -4165,18 +4165,18 @@ window.learnLinks = Object.freeze({
   4163: "音量@拧太大了，隔壁都听见", // knob
   4164: "我们乘@去海岛旅行", // liner
   4165: "母猪一窝下了八只@", // offspring
-  4166: "广场上@大家都在等演出", // multitude
+  4166: "他站在台上向@挥手", // multitude
   4167: "耐心也是成功的关键@", // ingredient
   4168: "他们长期处于@状态", // rivalry
   4169: "两国恢复了民间@", // intercourse
-  4170: "这月房租占了工资@大半", // chunk
+  4170: "房租占了工资的一大@", // chunk
   4171: "她办事圆融，真是个@的人", // diplomat
   4172: "这句广告@挺洗脑", // slogan
   4173: "她仍在与病魔@", // wrestle
   4174: "那句歌词正好拨动了我的@", // chord
   4175: "新规对广告内容设下@", // restraint
   4176: "山洞的@还藏着一条小路", // bowel
-  4177: "法官引用这条@判例定案", // precedent
+  4177: "法官引用旧案作为@", // precedent
   4178: "政策公布后引来公众@", // outcry
   4179: "老板一眼认出了常来的@", // patron
   4180: "这个早期设计是如今手机的@", // ancestor

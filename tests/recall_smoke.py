@@ -165,6 +165,11 @@ with sync_playwright() as p:
                 if (!line || line.split("@").length!==2 || seen.has(line) ||
                   (line.match(/[一-龥]/g)||[]).length>12) throw Error(card.w+card.id);
                 seen.add(line);
+                const tail = line.split("@")[1];
+                const repeated = card.zh.split(/[，、；]/).some(meaning =>
+                  meaning.length >= 2 && tail.startsWith(meaning.slice(0, 2)));
+                if (repeated || (card.w === "jerk" && /@[拽抖拉扯推扭]/.test(line)))
+                  throw Error("Repeated gloss: " + card.w + card.id + line);
                 renderMixedLine(meaningHint,card.w,line);
                 if (meaningHint.textContent!==line.replace("@",card.w)) throw Error(card.w);
               }
