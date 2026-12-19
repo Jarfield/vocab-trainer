@@ -352,6 +352,7 @@
   }
   .meaning-hidden { color: var(--muted); font-size: 0.9rem; }
   .meaning-zh { font-size: 1.5rem; font-weight: 800; color: #fde68a; line-height: 1.35; }
+  .meaning-zh small { font-size: .8em; font-weight: 500; color: #cbd5e1; }
   .meaning-sub { font-size: 0.8rem; color: #fca5a5; margin-top: 5px; font-weight: 600; }
   .meaning-sub.ok { color: #86efac; }
   .meaning-sub.info { color: #c4b5fd; }
@@ -798,8 +799,8 @@
 
 <div class="toast" id="toastBar"></div>
 <script src="recall-phrases.js"></script>
-<script src="learn-links.js?v=2"></script>
-<script src="recall.js?v=13"></script>
+<script src="learn-links.js?v=4"></script>
+<script src="recall.js?v=14"></script>
 
 <script>
 window.VOCAB_BOOKS = window.VOCAB_BOOKS || {};
@@ -2511,8 +2512,15 @@ function enterLearnQuizStage() {
   renderLearnUI(true);
 }
 
-function learnLink(c) {
-  return activeBook === "cet6" ? window.learnLinks?.[c.id] : null;
+function learnPrompt(card) {
+  return activeBook === "cet6" ? window.learnPrompts?.[card.id] : null;
+}
+
+function renderMixedLine(container, word, line) {
+  const [before, after] = line.split("@");
+  const target = document.createElement("strong");
+  target.textContent = word;
+  container.replaceChildren(before, target, after);
 }
 
 function renderLearnUI(shouldSpeak) {
@@ -2608,7 +2616,7 @@ function renderLearnUI(shouldSpeak) {
 
   if (learnStage === "preview") {
     banner.className = "learn-banner";
-    bLeft.textContent = learnLink(c) ? "1 / 2　把英文换成中文" : "1 / 2　初识";
+    bLeft.textContent = learnPrompt(c) ? "1 / 2　把英文换成中文" : "1 / 2　初识";
     bRight.textContent = `${learnPos + 1} / ${learnQueue.length}`;
     document.getElementById("statGroupProg").textContent = `初识 ${learnPos + 1}/${learnQueue.length}`;
     document.getElementById("progressFill").style.width = `${Math.round(((learnPos) / (learnQueue.length * 2)) * 100)}%`;
@@ -2617,10 +2625,10 @@ function renderLearnUI(shouldSpeak) {
     phEl.textContent = c.ph ? `/${c.ph}/` : "";
     document.getElementById("meaningSub").style.display = "none";
     btnSp.className = "btn-act btn-learn-next";
-    btnSp.innerHTML = learnLink(c) && !learnRevealed ? '核对 <kbd>Space</kbd>' :
+    btnSp.innerHTML = learnPrompt(c) && !learnRevealed ? '核对 <kbd>Space</kbd>' :
       (learnPos + 1 === learnQueue.length ? '开始抽测 <kbd>Space</kbd>' : '下一词 <kbd>Space</kbd>');
     btnEn.className = "btn-act btn-pause";
-    btnEn.innerHTML = learnLink(c) && !learnRevealed
+    btnEn.innerHTML = learnPrompt(c) && !learnRevealed
       ? (item.hideLink ? '看短句' : '只看单词') + ' <kbd>Enter</kbd>'
       : '重听 <kbd>Enter</kbd>';
   } else {
@@ -2642,20 +2650,14 @@ function renderLearnUI(shouldSpeak) {
 
     const subEl = document.getElementById("meaningSub");
     if (!learnRevealed) {
-      document.getElementById("meaningHint").style.display = "block";
-      document.getElementById("meaningHint").textContent = "想起中文了吗？";
-      document.getElementById("meaningZh").style.display = "none";
       subEl.style.display = "none";
 
       btnSp.className = "btn-act btn-learn-next";
       btnSp.innerHTML = '核对 <kbd>Space</kbd>';
       btnEn.className = "btn-act btn-hard-act";
-      btnEn.innerHTML = learnLink(c) && !item.helped ? '看短句 · 再考 <kbd>Enter</kbd>' : '忘了 · 再考 <kbd>Enter</kbd>';
+      btnEn.innerHTML = learnPrompt(c) && !item.helped ? '看短句 · 再考 <kbd>Enter</kbd>' : '忘了 · 再考 <kbd>Enter</kbd>';
     } else if (learnMissedThisRound) {
       cardEl.classList.add("state-timeout");
-      document.getElementById("meaningHint").style.display = "none";
-      document.getElementById("meaningZh").style.display = "block";
-      document.getElementById("meaningZh").textContent = c.zh;
       subEl.style.display = "block";
       subEl.className = "meaning-sub";
       subEl.textContent = "稍后再试";
@@ -2665,9 +2667,6 @@ function renderLearnUI(shouldSpeak) {
       btnEn.className = "btn-act btn-pause";
       btnEn.innerHTML = '🔊 再听一遍发音 <kbd>Enter</kbd>';
     } else {
-      document.getElementById("meaningHint").style.display = "none";
-      document.getElementById("meaningZh").style.display = "block";
-      document.getElementById("meaningZh").textContent = c.zh;
       subEl.style.display = "none";
 
       btnSp.className = "btn-act btn-easy";
@@ -2687,7 +2686,8 @@ function renderLearnMeaning(c, item) {
   const hint = document.getElementById("meaningHint");
   const answer = document.getElementById("meaningZh");
   const more = document.getElementById("learnMore");
-  const link = learnLink(c);
+  const prompt = learnPrompt(c);
+  const link = prompt?.line;
   const preview = learnStage === "preview";
   const visible = learnRevealed || (preview && !link);
   const showLink = link && (preview ? !item.hideLink : item.helped || learnMissedThisRound);
@@ -2696,12 +2696,18 @@ function renderLearnMeaning(c, item) {
   if (showLink) {
     renderMixedLine(hint, c.w, link);
   } else if (!visible) hint.textContent = "想起中文了吗？";
-  const core = link ? c.zh.split(/[，,；;](?![^（(]*[）)])/)[0].trim() || c.zh : c.zh;
+  const core = prompt?.answer ?? c.zh;
+  const supplement = prompt?.showOriginal && core !== c.zh;
   answer.style.display = visible ? "block" : "none";
   answer.textContent = visible ? core : "";
+  if (visible && supplement) {
+    const original = document.createElement("small");
+    original.textContent = "（" + c.zh + "）";
+    answer.append(original);
+  }
   more.open = false;
-  document.getElementById("learnFull").textContent = visible && core !== c.zh ? c.zh : "";
-  more.hidden = !visible || core === c.zh;
+  more.hidden = !visible || supplement || core === c.zh;
+  document.getElementById("learnFull").textContent = more.hidden ? "" : c.zh;
 }
 
 function handleLearnSpace() {
@@ -2710,7 +2716,7 @@ function handleLearnSpace() {
     return;
   }
   if (learnStage === "preview") {
-    if (!learnRevealed && learnLink(learnQueue[learnPos].card)) {
+    if (!learnRevealed && learnPrompt(learnQueue[learnPos].card)) {
       learnRevealed = true;
       renderLearnUI(false);
       return;
@@ -2767,7 +2773,7 @@ function handleLearnEnter() {
   }
   if (learnStage === "preview") {
     const item = learnQueue[learnPos];
-    if (learnLink(item.card) && !learnRevealed) {
+    if (learnPrompt(item.card) && !learnRevealed) {
       item.hideLink = !item.hideLink;
       renderLearnUI(false);
       return;
@@ -2782,7 +2788,7 @@ function handleLearnEnter() {
   }
   // Whether unrevealed ("完全忘了") or revealed ("想错了") -> mark missed & requeue to back
   const item = learnQueue[learnPos];
-  if (!learnRevealed && !item.helped && learnLink(item.card)) {
+  if (!learnRevealed && !item.helped && learnPrompt(item.card)) {
     item.helped = true;
     renderLearnUI(false);
     return;

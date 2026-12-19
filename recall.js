@@ -77,7 +77,7 @@ else (() => {
   function buildClues(cards) {
     const sense = cards[(run.misses[word] || 0) % cards.length];
     const options = {
-      mix: activeBook === "cet6" && window.learnLinks?.[sense.id],
+      mix: learnPrompt(sense)?.line,
       pair: window.recallPhrases?.[word],
       note: run.notes[word],
       initial: cards.some(c => firstHint(c.zh)) && hintText(cards)

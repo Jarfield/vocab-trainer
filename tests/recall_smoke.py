@@ -161,7 +161,7 @@ with sync_playwright() as p:
             page.evaluate("""() => {
               const seen = new Set();
               for (const card of ALL_CARDS) {
-                const line = learnLink(card);
+                const {line, answer:mark, showOriginal} = learnPrompt(card);
                 if (!line || line.split("@").length!==2 || seen.has(line) ||
                   (line.match(/[一-龥]/g)||[]).length>12) throw Error(card.w+card.id);
                 seen.add(line);
@@ -172,16 +172,29 @@ with sync_playwright() as p:
                   throw Error("Repeated gloss: " + card.w + card.id + line);
                 renderMixedLine(meaningHint,card.w,line);
                 if (meaningHint.textContent!==line.replace("@",card.w)) throw Error(card.w);
+                if (!mark) throw Error("Answer "+card.id);
+                learnRevealed = true;
+                renderLearnMeaning(card, {});
+                const extra = !!showOriginal && mark !== card.zh;
+                const expected = mark + (extra ? "（"+card.zh+"）" : "");
+                if (meaningZh.textContent !== expected || !!meaningZh.querySelector("small") !== extra)
+                  throw Error("Gloss "+card.id);
+                learnRevealed = false;
+                renderLearnMeaning(card, {});
+                if (meaningZh.textContent || learnFull.textContent) throw Error("Leak "+card.id);
               }
               if (seen.size!==4195) throw Error("coverage");
               startLearnFromCards(ALL_CARDS.filter(c=>c.w==="charge"),"test");
             }""")
-            for fragment in ["补个胎","检方","没电"]:
-                assert fragment in text("#meaningHint")
+            for sense_id, meaning in [(454, "收"), (2582, "起诉"), (3825, "充电")]:
+                assert page.evaluate("learnQueue[learnPos].card.id") == sense_id
+                expected = page.evaluate("id => window.learnPrompts[id].line.replace('@','charge')", sense_id)
+                assert text("#meaningHint") == expected
                 assert text("#meaningHint strong") == "charge"
                 assert not page.is_visible("#meaningZh")
                 click("#btnLearnSpace")
                 assert page.is_visible("#meaningZh")
+                assert text("#meaningZh").startswith(meaning)
                 click("#btnLearnSpace")
             assert not page.is_visible("#meaningHint strong")
             click("#recallStart")
@@ -192,5 +205,28 @@ with sync_playwright() as p:
             assert text("#rcCue strong") == text("#rcWord")
             assert not text("#rcAnswer")
         print(book, "OK")
+    # Stay on one page so overlapping sense IDs and stale book state are exercised.
+    for book in ("cet6", "high", "middle", "primary", "cet4", "sprint_cloze", "cet6"):
+        page.evaluate("book => switchBook(book)", book)
+        assert page.evaluate("activeBook") == book
+        assert page.evaluate("ALL_CARDS === window.VOCAB_BOOKS[activeBook]")
+        page.evaluate("""() => {
+            chkAutoSpeak.checked = chkBlind.checked = false;
+            const card = activeBook === 'cet6' ? CARD_MAP[2827] : ALL_CARDS[0];
+            startLearnFromCards([card], 'switch');
+        }""")
+        if book == "cet6":
+            assert text("#meaningHint strong") == "heritage"
+            assert not page.is_visible("#meaningZh")
+            click("#btnLearnSpace")
+            assert text("#meaningZh") == "传家宝（继承物）"
+        else:
+            assert page.evaluate("ALL_CARDS.every(c => !learnPrompt(c))")
+            assert not page.is_visible("#meaningHint strong")
+            assert text("#meaningZh") == page.evaluate("ALL_CARDS[0].zh")
+        click("#recallStart")
+        assert page.evaluate("rcBar.max === new Set(ALL_CARDS.map(c=>c.w)).size")
+        click("#rcClose")
+    print("switch OK")
     assert not errors, errors
     browser.close()
