@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>原子刷词器（小学 · 初中 · 高中 · 四级 · 六级）</title>
+<link rel="stylesheet" href="recall.css">
 <style>
   :root {
     --bg: #0f172a;
@@ -502,6 +503,39 @@
     </div>
   </details>
 
+  <button id="recallStart" disabled>英译中冲刺 · 全书自测 <span>先想中文，再看助记 →</span></button>
+  <dialog id="recall" aria-labelledby="rcTitle">
+    <div class="rcRow"><strong id="rcTitle"></strong><button id="rcClose">退出</button></div>
+    <div class="rcRow"><button id="rcAll">全书</button><button id="rcHard">错词复测</button></div>
+    <label id="rcPlan"><input type="checkbox" id="rcSweep"> 先扫完全书，再复测错词</label>
+    <details id="rcPrefs">
+      <summary>我的记忆偏好</summary>
+      <label>首选线索 <select id="rcStyle"><option value="auto">随遗忘次数轮换</option><option value="pair">英文搭配</option><option value="cue">词根与联想</option><option value="note">我的笔记</option><option value="initial">中文首字</option></select></label>
+      <label>复测节奏 <select id="rcPace"><option value="1">标准</option><option value="0.5">紧凑</option><option value="2">拉长间隔</option></select></label>
+      <p>标准模式下，忘记、提示、迟疑分别间隔 3、8、20 词。先扫全书时统一延后，队尾按时间等待。设置和笔记仅存当前浏览器及档案。</p>
+    </details>
+    <progress id="rcBar"></progress>
+    <div id="rcStats"></div>
+    <div id="rcCard" aria-live="polite">
+      <div id="rcWord"></div>
+      <div id="rcMeta"></div>
+      <div id="rcAnswer"></div>
+      <div id="rcCue"></div>
+      <div id="rcPair"></div>
+      <div id="rcCompare"></div>
+      <button id="rcHint">给我线索</button>
+      <button id="rcSpeak" aria-label="播放英文发音">听发音</button>
+      <input hidden id="rcNote" class="modal-input" maxlength="120" aria-label="我的助记" placeholder="写下自己的助记或搭配（自动保存）">
+      <input hidden id="rcTwin" class="modal-input" maxlength="64" aria-label="我的易混词" placeholder="输入本书易混词，自动对比两词" autocomplete="off">
+    </div>
+    <div class="rcRow" id="rcGrades">
+      <button id="rcMiss">忘记 ↵</button>
+      <button id="rcHelp" hidden>靠提示 2</button>
+      <button id="rcSlow" hidden>迟疑 3</button>
+      <button id="rcNext"></button>
+    </div>
+    <div id="rcFoot"></div>
+  </dialog>
   <!-- Top Dual Mode Switch -->
   <div class="app-mode-bar">
     <button class="app-mode-btn active-eval" id="btnModeEval" onclick="switchAppMode('evaluate')">
@@ -600,6 +634,7 @@
       <div class="meaning-box" id="meaningBox">
         <div class="meaning-hidden" id="meaningHint">认识立刻按 <kbd>Space</kbd> ｜ 不认识放手等 3 秒自动标不熟</div>
         <div class="meaning-zh" id="meaningZh" style="display:none;"></div>
+        <div id="learnCue" class="meaning-sub info" hidden></div>
         <div class="meaning-sub" id="meaningSub" style="display:none;"></div>
       </div>
     </div>
@@ -648,6 +683,10 @@
       <button class="modal-close" onclick="closeGuideModal()">✕</button>
     </div>
     <div class="guide-grid">
+      <div class="guide-item">
+        <b>英译中冲刺 · 全书自测</b>
+        <span>先说中文，空格看答案。H 逐层提示。翻开后按 1 忘记、2 靠提示、3 迟疑、4 秒答。两次间隔秒答才移出待巩固。进度仅存本机。</span>
+      </div>
       <div class="guide-item">
         <b>1. ⚡ 3秒快筛（Evaluate）</b>
         <span>每词倒计时 3 秒：认识按 <kbd>Space</kbd>（亮中文 1 秒核对，想错按 <kbd>Enter</kbd> 改标不熟）；不认识放手等超时自动收进「待学池」。</span>
@@ -752,6 +791,9 @@
 </div>
 
 <div class="toast" id="toastBar"></div>
+<script src="recall-cues.js"></script>
+<script src="recall-phrases.js"></script>
+<script src="recall.js"></script>
 
 <script>
 window.VOCAB_BOOKS = window.VOCAB_BOOKS || {};
@@ -2039,6 +2081,7 @@ function markPrevAsHard() {
 }
 
 function renderEvalUI() {
+  document.getElementById("learnCue").hidden = true;
   updateCounts();
   const cardStage = document.getElementById("cardStage");
   const doneStage = document.getElementById("doneStage");
@@ -2633,6 +2676,9 @@ function renderLearnUI(shouldSpeak) {
     }
   }
 
+  const cue = document.getElementById("learnCue");
+  cue.textContent = (learnStage === "preview" || learnRevealed) ? (window.recallCue?.(c.w) || "") : "";
+  cue.hidden = !cue.textContent;
   if (shouldSpeak && (document.getElementById("chkAutoSpeak").checked || isBlind)) {
     speakText(c.w);
   }
@@ -2917,6 +2963,7 @@ document.getElementById("chkShowZh").addEventListener("change", () => {
 });
 
 document.addEventListener("keydown", (e) => {
+  if (document.getElementById("recall").open) return;
   if (guideModalOpen) {
     if (e.code === "Escape" || e.code === "Space") {
       e.preventDefault();
@@ -2965,6 +3012,7 @@ async function onModalSwitchBook(bookId) {
 }
 
 async function switchBook(bookId, opts = {}) {
+  document.getElementById("recallStart").disabled = true;
   if (!BOOK_MAP[bookId]) bookId = "cet6";
   stopTimers();
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
@@ -2981,6 +3029,7 @@ async function switchBook(bookId, opts = {}) {
   document.getElementById("phoneticText").textContent = "";
   try {
     const cards = await loadBookScript(activeBook);
+    if (activeBook !== bookId) return;
     ALL_CARDS = cards;
     CARD_MAP = {};
     ALL_CARDS.forEach(c => { CARD_MAP[c.id] = c; });
@@ -3003,6 +3052,7 @@ async function switchBook(bookId, opts = {}) {
   appMode = "evaluate";
   updateModeChrome();
   loadEvalGroup(false);
+  document.getElementById("recallStart").disabled = false;
   if (!opts.silent) {
     showToast(`已切换至「${BOOK_MAP[activeBook].label}」（共 ${ALL_CARDS.length} 张卡）`, 2200);
   }
