@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>原子刷词器（小学 · 初中 · 高中 · 四级 · 六级）</title>
-<link rel="stylesheet" href="recall.css?v=12">
+<link rel="stylesheet" href="recall.css?v=13">
 <style>
   :root {
     --bg: #0f172a;
@@ -503,14 +503,14 @@
     </div>
   </details>
 
-  <button id="recallStart" disabled>英译中冲刺 · 全书自测 <span>先想中文，再看助记 →</span></button>
+  <button id="recallStart" disabled>英译中冲刺 · 全书自测 <span>先想中文，再看提示 →</span></button>
   <dialog id="recall" aria-labelledby="rcTitle">
     <div class="rcRow"><strong id="rcTitle"></strong><button id="rcClose">退出</button></div>
     <div class="rcRow"><button id="rcAll">全书</button><button id="rcHard">错词复测</button></div>
     <label id="rcPlan"><input type="checkbox" id="rcSweep"> 先扫完全书，再复测错词</label>
     <details id="rcPrefs">
       <summary>我的记忆偏好</summary>
-      <label>首选线索 <select id="rcStyle"><option value="auto">随遗忘次数轮换</option><option value="mix">口语短句</option><option value="pair">英文搭配</option><option value="cue">词根与联想</option><option value="note">我的笔记</option><option value="initial">中文首字</option></select></label>
+      <label>首选线索 <select id="rcStyle"><option value="auto">随遗忘次数轮换</option><option value="mix">口语短句</option><option value="pair">英文搭配</option><option value="note">我的笔记</option><option value="initial">中文首字</option></select></label>
       <label>复测节奏 <select id="rcPace"><option value="1">标准</option><option value="0.5">紧凑</option><option value="2">拉长间隔</option></select></label>
       <p>标准模式下，忘记、提示、迟疑分别间隔 3、8、20 词。先扫全书时统一延后，队尾按时间等待。设置和笔记仅存当前浏览器及档案。</p>
     </details>
@@ -524,9 +524,8 @@
       <button id="rcHint">给我线索</button>
       <button id="rcSpeak" aria-label="播放英文发音">听发音</button>
       <details id="rcMore" hidden>
-        <summary>搭配、助记与笔记</summary>
+        <summary>搭配与笔记</summary>
         <div id="rcPair"></div>
-        <div id="rcLong"></div>
         <div id="rcCompare"></div>
         <input hidden id="rcNote" class="modal-input" maxlength="120" aria-label="我的助记" placeholder="写下自己的助记或搭配（自动保存）">
         <input hidden id="rcTwin" class="modal-input" maxlength="64" aria-label="我的易混词" placeholder="输入本书易混词，自动对比两词" autocomplete="off">
@@ -639,9 +638,8 @@
         <div class="meaning-hidden" id="meaningHint">认识立刻按 <kbd>Space</kbd> ｜ 不认识放手等 3 秒自动标不熟</div>
         <div class="meaning-zh" id="meaningZh" style="display:none;"></div>
         <details id="learnMore" hidden>
-          <summary>展开释义与联想</summary>
+          <summary>完整释义</summary>
           <div id="learnFull"></div>
-          <div id="learnCue"></div>
         </details>
         <div class="meaning-sub" id="meaningSub" style="display:none;"></div>
       </div>
@@ -799,10 +797,9 @@
 </div>
 
 <div class="toast" id="toastBar"></div>
-<script src="recall-cues.js?v=2308"></script>
 <script src="recall-phrases.js"></script>
 <script src="learn-links.js"></script>
-<script src="recall.js?v=12"></script>
+<script src="recall.js?v=13"></script>
 
 <script>
 window.VOCAB_BOOKS = window.VOCAB_BOOKS || {};
@@ -2703,10 +2700,8 @@ function renderLearnMeaning(c, item) {
   answer.style.display = visible ? "block" : "none";
   answer.textContent = visible ? core : "";
   more.open = false;
-  const cue = visible ? window.recallCue?.(c.w) : "";
   document.getElementById("learnFull").textContent = visible && core !== c.zh ? c.zh : "";
-  document.getElementById("learnCue").textContent = cue || "";
-  more.hidden = !visible || (!cue && core === c.zh);
+  more.hidden = !visible || core === c.zh;
 }
 
 function handleLearnSpace() {

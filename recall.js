@@ -56,23 +56,6 @@ else (() => {
     "consequent 随之而来的 · subsequent 随后的 · frequent 频繁的",
     "attribute 归因于 · contribute 促成 · distribute 分发"
   ]) for (const item of group.split(" · ")) pairs.set(item.split(" ")[0], group);
-  const bridges = {
-    account: "account for 可表示解释、占比。另记 bank account 银行账户。",
-    novel: "a novel approach 新颖的方法，a novel 作名词指小说。",
-    sound: "sound advice 可靠的建议。另记 sound 作名词指声音，作动词可表示听起来。",
-    charge: "联想把某物加上去。给账单加费用、给人加罪名、给电池充电。",
-    approach: "靠近目标的路 → 走近、接洽、解决问题的方法。",
-    issue: "从源头发出 → 发行、发出。讨论中提出来的事就是议题。",
-    stem: "植物从茎上长出 → stem from 源于。另记 stem the flow 阻止流动。",
-    address: "把话对准听众就是致辞，把注意力对准问题就是着手处理。",
-    volume: "想象一大卷书，放进箱里占体积，朗读时调音量。",
-    absorb: "海绵吸水，头脑吸收知识，好故事吸引注意力。",
-    reflect: "镜面反射光，现象反映问题，把思绪转回来就是反思。",
-    contract: "签合同用名词，肌肉收缩、感染疾病用动词。注意词性和重音。",
-    grasp: "手抓住绳子，脑子抓住要点，就理解了。",
-    conduct: "指挥、实施用动词，行为举止用名词。",
-    extract: "从整体取出一部分 → 提取、摘录、提取物。"
-  };
   const pronunciation = {
     conduct:"n. /ˈkɑːndʌkt/ 行为 · v. /kənˈdʌkt/ 实施、指挥",
     contract:"n. /ˈkɑːntrækt/ 合同 · v. /kənˈtrækt/ 收缩、感染",
@@ -96,11 +79,10 @@ else (() => {
     const options = {
       mix: activeBook === "cet6" && window.learnLinks?.[sense.id],
       pair: window.recallPhrases?.[word],
-      cue: bridges[word] || window.recallCue?.(word),
       note: run.notes[word],
       initial: cards.some(c => firstHint(c.zh)) && hintText(cards)
     };
-    const ids = ["mix","pair","cue","note","initial"].filter(id => options[id]);
+    const ids = ["mix","pair","note","initial"].filter(id => options[id]);
     const first = run.style === "auto" ? (run.misses[word] || 0) % ids.length : ids.indexOf(run.style);
     if (first > 0) ids.push(...ids.splice(0, first));
     return ids.map(id => ({ id, text: options[id] }));
@@ -134,6 +116,7 @@ else (() => {
     run.misses ||= {};
     run.twins ||= {};
     run.style ||= "auto";
+    if (run.style === "cue") run.style = activeBook === "cet6" ? "mix" : "auto";
     run.pace ||= 1;
     el("rcStyle").value = run.style;
     el("rcPace").value = String(run.pace);
@@ -152,7 +135,6 @@ else (() => {
     el("rcPair").textContent = el("rcCompare").textContent = "";
     el("rcMore").hidden = true;
     el("rcMore").open = false;
-    el("rcLong").textContent = "";
     for (const id of ["rcSpeak","rcSlow","rcHelp"]) el(id).hidden = true;
     el("rcHint").hidden = true;
     el("rcSweep").disabled = false;
@@ -206,7 +188,7 @@ else (() => {
     }
     const cards = entries.get(word);
     clues = buildClues(cards);
-    hinted = Number(run.hints[word]) || 0;
+    hinted = Math.min(Number(run.hints[word]) || 0, clues.length);
     el("rcSpeak").hidden = false;
     el("rcWord").textContent = word;
     el("rcMeta").textContent = (pending ? "再测 · " : "") + [...new Set(cards.map(c => c.pos))].join(" / ") + " · " + cards.length + " 张释义卡";
@@ -215,7 +197,7 @@ else (() => {
   }
 
   function showHint() {
-    const labels = {mix:"口语短句", pair:"英文搭配", note:"我的笔记", cue:"联想助记", initial:"中文首字"};
+    const labels = {mix:"口语短句", pair:"英文搭配", note:"我的笔记", initial:"中文首字"};
     el("rcHint").hidden = !clues[hinted];
     if (clues[hinted]) el("rcHint").textContent = "提示 · " + labels[clues[hinted].id] + " H";
     const clue = clues[hinted-1];
@@ -276,7 +258,6 @@ else (() => {
       el("rcMeta").textContent = (pronunciation[word] || (cards[0].ph ? "/" + cards[0].ph + "/" : "")) + " · " + seconds + " 秒翻卡 · 曾需巩固 " + (run.misses[word] || 0) + " 次";
       el("rcCue").textContent = "";
       el("rcMore").hidden = false;
-      el("rcLong").textContent = bridges[word] || window.recallCue?.(word) || "";
       el("rcPair").textContent = window.recallPhrases?.[word] || "";
       el("rcTwin").hidden = false;
       el("rcTwin").value = run.twins[word] || "";

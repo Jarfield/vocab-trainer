@@ -23,19 +23,9 @@ with sync_playwright() as p:
         assert text("#rcAnswer")
         assert page.evaluate("recall.scrollWidth <= recall.clientWidth")
         if book == "cet6":
-            page.evaluate("""() => {
-              const words = [...new Set(ALL_CARDS.map(c=>c.w))];
-              const cues = words.map(w => recallCue(w));
-              if(words.length!==2308 || new Set(cues).size!==words.length) throw Error("cue coverage");
-              for(const w of words) {
-                const cue=recallCue(w);
-                if(!cue || cue.length<10 || !/[一-龥]/.test(cue) || cue.includes("�") ||
-                   cue===recallPhrases[w]) throw Error("invalid mnemonic: "+w);
-              }
-            }""")
-            assert "弊端" in text("#rcAnswer") and not page.is_visible("#rcLong")
+            assert "弊端" in text("#rcAnswer")
+            assert page.locator("#rcLong, #learnCue, #rcStyle option[value=cue]").count() == 0
             click("#rcMore summary")
-            assert "ease" in text("#rcLong")
             assert text("#rcPair") == "prevent disease"
             page.fill("#rcTwin", "disaster")
             assert "disaster" in text("#rcCompare")
@@ -75,9 +65,15 @@ with sync_playwright() as p:
             click("#recallStart")
             assert page.input_value("#rcPace") == "0.5"
             assert page.input_value("#rcStyle") == "initial"
-            click("#rcPrefs summary")
-            page.select_option("#rcStyle","cue")
-            click("#rcPrefs summary")
+            page.evaluate("""() => {
+              const key=getActiveStorageKey()+"_recall_v1";
+              const r=JSON.parse(localStorage.getItem(key));
+              r.style="cue";
+              localStorage.setItem(key, JSON.stringify(r));
+            }""")
+            page.reload()
+            click("#recallStart")
+            assert page.input_value("#rcStyle") == "mix"
             assert page.evaluate("""() => {
               const r=JSON.parse(localStorage.getItem(getActiveStorageKey()+"_recall_v1"));
               return r.all.retry.capable.level==="help" && r.all.retry.capable.due===6;
@@ -104,11 +100,11 @@ with sync_playwright() as p:
                 if (rcWord.textContent !== w || rcAnswer.textContent) throw Error(w);
                 if (w==="alarm") {
                   rcHint.click();
-                  if (rcCue.textContent!==recallCue(w) || rcAnswer.textContent) throw Error("hint leak");
+                  if (rcCue.querySelector("strong")?.textContent!==w || rcAnswer.textContent) throw Error("hint leak");
                 }
                 rcNext.click();
                 if (w === [...words.keys()][45] && !rcStats.textContent.includes("实测速度")) throw Error("clock");
-                if(rcCue.textContent || !rcLong.textContent || rcMore.open) throw Error(w);
+                if(rcCue.textContent || rcMore.open) throw Error(w);
                 if (!words.get(w).every(zh=>rcAnswer.textContent.includes(zh))) throw Error(w);
                 if (!rcPair.textContent.split(/[^a-z]+/i).includes(w)) throw Error(w);
                 rcNext.click();
@@ -124,7 +120,7 @@ with sync_playwright() as p:
             page.evaluate("""() => {
               for (let i=0; i<200; i++) {
                 if (!rcAnswer.textContent) rcNext.click();
-                if (!recallCue(rcWord.textContent) || !rcAnswer.textContent) throw Error(rcWord.textContent);
+                if (!rcAnswer.textContent) throw Error(rcWord.textContent);
                 rcNext.click();
               }
             }""")
@@ -137,7 +133,7 @@ with sync_playwright() as p:
               chkBlind.checked = false;
               startLearnFromCards(ALL_CARDS.slice(0,1), "test");
             }""")
-            assert not page.is_visible("#learnCue")
+            assert not page.is_visible("#learnMore")
             assert text("#meaningHint strong") == "disease"
             assert not page.is_visible("#meaningZh")
             press("Enter")
@@ -147,7 +143,7 @@ with sync_playwright() as p:
             press("Space")
             assert text("#meaningZh") == "病"
             click("#learnMore summary")
-            assert page.is_visible("#learnCue")
+            assert text("#learnFull") == page.evaluate("ALL_CARDS[0].zh")
             press("Space")
             assert not page.is_visible("#learnMore")
             assert not page.is_visible("#meaningHint strong")
@@ -157,7 +153,7 @@ with sync_playwright() as p:
             press("Space")
             assert page.evaluate("learnQueue.length===2 && learnTotalPassed===0")
             press("Space")
-            assert not page.is_visible("#learnCue")
+            assert not page.is_visible("#learnMore")
             assert not page.is_visible("#meaningHint strong")
             press("Space")
             press("Space")

@@ -49,7 +49,7 @@
 }
 #learnMore, #rcMore { margin-top:10px; color:#cbd5e1; font-size:.94rem; line-height:1.65; text-align:center; }
 #learnMore summary, #rcMore summary { cursor:pointer; font-size:.85rem; color:#94a3b8; }
-#learnFull:not(:empty), #rcLong:not(:empty), #learnCue:not(:empty) { margin-top:8px; }
+#learnFull:not(:empty) { margin-top:8px; }
 #recall #rcGrades { position:sticky; bottom:0; padding:6px 0; background:var(--bg); gap:6px; }
 #recall #rcGrades button { padding:10px 3px; font-size:.92rem; }
 #recall #rcHelp { color:#fde68a; }
