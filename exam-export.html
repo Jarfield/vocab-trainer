@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>导出模考记录 · 六级</title>
+<style>
+body{background:#0f172a;color:#e2e8f0;font:16px/1.7 system-ui;margin:5vh auto;padding:18px;max-width:660px}
+h1{font-size:1.55rem} a,summary{color:#67e8f9} article{padding:16px 20px;border-radius:14px;background:#1e293b;margin-bottom:12px}
+button{font:inherit;font-weight:bold;cursor:pointer;background:#5eead4;color:#042f2e;border:none;border-radius:9px;padding:11px 18px}button:disabled{opacity:.4}
+small{color:#cbd5e1} details{margin:22px 0} summary{cursor:pointer}
+</style>
+<a href="exam.html">← 返回模考</a>
+<h1>导出已交卷记录</h1>
+<p>仅处理当前浏览器中已保存的记录。若有多个账号使用这台设备，先核对并勾选自己的试卷。导出文件仅保存到设备。</p>
+<div id="list">正在整理…</div>
+<button id="summary" disabled>下载脱敏成绩摘要</button>
+<p><small>含卷号、各题型作答数、答对数、用时和收藏词数。无姓名、作文、具体选项或账号信息。用于估算刷词时间时只需这份文件。</small></p>
+<details><summary>个人备份 · 导出详细答卷</summary>
+<p>包含具体选项、改答历史、信心、用时、作文、翻译和个人生词。请自行保管，不要公开分享。</p>
+<button id="full" disabled>下载详细答卷 JSON</button></details>
+<p id="notice" role="status"></p>
+<script>
+const el = id => document.getElementById(id);
+const rows = [];
+const ranges = {listening:[1,25],readingA:[26,35],readingB:[36,45],readingC:[46,55]};
+function collect(a, paper) {
+  const sections = {};
+  for(const [name,[lo,hi]] of Object.entries(ranges)){
+    let answered=0, correct=0, marked=0;
+    for(let i=lo;i<=hi;i++){
+      if(!a.answers?.[i]) continue;
+      answered++;
+      if(a.answers[i] === paper?.answers?.[i]) correct++;
+      if(["guess","unsure"].includes(a.confidence?.[i])) marked++;
+    }
+    const hasKeys = Array.from({length:hi-lo+1},(_,i)=>paper?.answers?.[lo+i]).every(Boolean);
+    sections[name] = {answered,correct:hasKeys?correct:null,marked};
+  }
+  return {paperId:paper ? a.paperId : "unavailable",sections,elapsedSec:Number(a.elapsedSec)||0,
+    vocabCount:Array.isArray(a.vocab)?a.vocab.length:0};
+}
+async function init(){
+  const all = JSON.parse(localStorage.getItem("cet6_exam_attempts_v1") || "[]").filter(a=>a?.submitted);
+  if(!all.length){
+    el("list").textContent="本浏览器暂无交卷记录。请在模考页登录、拉取记录，再刷新本页。";
+    return;
+  }
+  const ids = [...new Set(all.map(a=>a.paperId).filter(id=>/^cet6_\d{4}_(06|12)_[123]$/.test(id)))];
+  await Promise.all(ids.map(id=>new Promise(done=>{
+    const s=document.createElement("script");
+    s.onload=s.onerror=done;
+    s.src="exams/"+id+".js";
+    document.head.append(s);
+  })));
+  el("list").replaceChildren();
+  for(const a of all){
+    const paper = window.__CET6_EXAMS__?.[a.paperId];
+    const data=collect(a,paper);
+    const card=document.createElement("article");
+    const label=document.createElement("label");
+    const check=document.createElement("input");
+    check.type="checkbox";check.checked=true;
+    label.append(check," "+a.paperId+" · "+new Date(a.submittedAt).toLocaleDateString());
+    const stats=document.createElement("div");
+    stats.textContent=Object.values(data.sections).map((s,i)=>["听力","选词","匹配","精读"][i]+" "+(s.correct??"—")+"/"+[25,10,10,10][i]+"（答"+s.answered+"）").join("  ");
+    card.append(label,stats);
+    if(!paper) card.append("未取得答案，缺失的分数以空值导出。");
+    el("list").append(card);
+    rows.push({check,data,a});
+  }
+  el("summary").disabled=el("full").disabled=false;
+}
+function download(full){
+  const selected=rows.filter(r=>r.check.checked);
+  if(!selected.length){el("notice").textContent="请至少选择一份答卷。";return;}
+  const keys="id paperId submitted submittedAt startedAt elapsedSec sectionSec answers history eliminated confidence dwellMs causes highlights paraTelemetry audioReplays audioBuckets writingText writingScore translationText translationScore vocab".split(" ");
+  const attempts=selected.map(({a,data})=>full?Object.fromEntries(keys.map(k=>[k,a[k]])):data);
+  const url=URL.createObjectURL(new Blob([JSON.stringify({v:1,attempts},null,2)],{type:"application/json"}));
+  const link=document.createElement("a");
+  link.download=full?"eduforge-answers.json":"eduforge-summary.json";
+  link.href=url;
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+  el("notice").textContent="已请求下载 "+attempts.length+" 份记录，请查看下载列表。";
+}
+el("summary").onclick=()=>download(false);
+el("full").onclick=()=>download(true);
+init().catch(()=>el("list").textContent="未能读取记录，请在原浏览器打开并允许本站使用本地存储。");
+</script>
+</html>
