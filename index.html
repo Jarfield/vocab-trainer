@@ -730,7 +730,6 @@
       <h4>📚 选择当前词书 <span id="modalActiveBookTag" style="font-size:0.74rem;color:#86efac;"></span></h4>
       <p>各本词库进度彼此独立，随时切换不丢失历史记录。</p>
       <div class="modal-book-grid" id="bookBar">
-        <button class="book-pill" data-book="sprint_cloze" onclick="onModalSwitchBook('sprint_cloze')">🔥 考前冲刺·选词</button>
         <button class="book-pill active" data-book="cet6" onclick="onModalSwitchBook('cet6')">⚡ 六级 CET-6</button>
         <button class="book-pill" data-book="cet4" onclick="onModalSwitchBook('cet4')">📕 四级 CET-4</button>
         <button class="book-pill" data-book="primary" onclick="onModalSwitchBook('primary')">🎒 小学 PEP</button>
@@ -805,7 +804,6 @@
 <script>
 window.VOCAB_BOOKS = window.VOCAB_BOOKS || {};
 const BOOK_CATALOG = [
-  { id: "sprint_cloze", label: "🔥 考前冲刺·选词", title: "🔥 考前冲刺 · 选词填空热词", tier1Label: "🔥 选词高频" },
   { id: "cet6",    label: "⚡ 六级 CET-6", title: "⚡ CET-6 六级冲刺",        tier1Label: "🔥 高频核心" },
   { id: "cet4",    label: "📕 四级 CET-4", title: "📕 CET-4 四级核心",        tier1Label: "🔥 高频核心" },
   { id: "primary", label: "🎒 小学 PEP",   title: "🎒 小学英语 · 浙江/人教PEP", tier1Label: "🔥 基础核心" },

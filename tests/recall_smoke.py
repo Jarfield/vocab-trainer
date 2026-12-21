@@ -11,7 +11,7 @@ with sync_playwright() as p:
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
     text, click, press = page.inner_text, page.click, page.keyboard.press
-    for book in ("cet6", "sprint_cloze", "cet4", "high", "middle", "primary"):
+    for book in ("cet6", "cet4", "high", "middle", "primary"):
         page.goto(url + "?book=" + book)
         page.wait_for_selector("#recallStart:enabled")
         if page.is_visible("#guideModal.open"):
@@ -115,10 +115,10 @@ with sync_playwright() as p:
             press("Space")
             press("3")
             assert page.evaluate("""() => JSON.parse(localStorage.getItem(getActiveStorageKey()+"_recall_v1")).all.retry.disease.level === "slow" """)
-        if book == "sprint_cloze":
+        if book == "primary":
             page.set_viewport_size({"width": 1280, "height": 850})
             page.evaluate("""() => {
-              for (let i=0; i<200; i++) {
+              for (let i=0; i<847; i++) {
                 if (!rcAnswer.textContent) rcNext.click();
                 if (!rcAnswer.textContent) throw Error(rcWord.textContent);
                 rcNext.click();
@@ -206,7 +206,7 @@ with sync_playwright() as p:
             assert not text("#rcAnswer")
         print(book, "OK")
     # Stay on one page so overlapping sense IDs and stale book state are exercised.
-    for book in ("cet6", "high", "middle", "primary", "cet4", "sprint_cloze", "cet6"):
+    for book in ("cet6", "high", "middle", "primary", "cet4", "cet6"):
         page.evaluate("book => switchBook(book)", book)
         assert page.evaluate("activeBook") == book
         assert page.evaluate("ALL_CARDS === window.VOCAB_BOOKS[activeBook]")
