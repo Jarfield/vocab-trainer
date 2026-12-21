@@ -42,7 +42,7 @@ window.learnPrompts = Object.freeze({
   40: {"line":"断网后@全靠电台","answer":"通讯"}, // communication
   41: {"line":"那声尖叫太@了","answer":"吓人"}, // scary
   42: {"line":"让婴儿减肥也太@了","answer":"荒唐"}, // ridiculous
-  43: {"line":"雷击能@这次停电","answer":"解释"}, // account
+  43: {"line":"雷击能@ for 这次停电","answer":"解释"}, // account
   44: {"line":"他才是@老板","answer":"实际上的"}, // virtual
   45: {"line":"伤势很@，得马上手术","answer":"严重"}, // grave
   46: {"line":"离婚后他还有@","answer":"探视权","showOriginal":true}, // access
@@ -64,7 +64,7 @@ window.learnPrompts = Object.freeze({
   62: {"line":"这款门锁有@保险","answer":"双重"}, // dual
   63: {"line":"工厂一停，本地@就受拖累","answer":"经济"}, // economy
   64: {"line":"他凭@画出未来城市","answer":"想象力"}, // vision
-  65: {"line":"这香味是那片茶园@","answer":"特有的"}, // specific
+  65: {"line":"这香味@ to 那片茶园","answer":"特有的"}, // specific
   66: {"line":"工人正往山腹里@","answer":"掘进"}, // tunnel
   67: {"line":"监控录像是判罚的@","answer":"依据"}, // basis
   68: {"line":"停电引发了@故障","answer":"一连串"}, // series
@@ -76,7 +76,7 @@ window.learnPrompts = Object.freeze({
   74: {"line":"船长@大家马上撤离","answer":"命令"}, // command
   75: {"line":"暴雨@了航班起降","answer":"影响"}, // impact
   76: {"line":"雪灾中药品@没断","answer":"供应"}, // provision
-  77: {"line":"屋檐@墙面半米","answer":"伸出"}, // project
+  77: {"line":"屋檐从墙面@出半米","answer":"伸出"}, // project
   78: {"line":"一打雷就躲你这个@","answer":"胆小鬼"}, // coward
   79: {"line":"谢幕时@起立鼓掌","answer":"观众"}, // audience
   80: {"line":"沿海@今晚有大风","answer":"地区"}, // region
@@ -175,7 +175,7 @@ window.learnPrompts = Object.freeze({
   173: {"line":"钓鱼是我周末的@","answer":"消遣"}, // recreation
   174: {"line":"校长收到一封@举报信","answer":"匿名"}, // anonymous
   175: {"line":"冰雹@了整片果园","answer":"毁"}, // ruin
-  176: {"line":"这起事故你得@","answer":"负责"}, // responsible
+  176: {"line":"你得@ for 这起事故","answer":"负责"}, // responsible
   177: {"line":"试纸变红说明水是@","answer":"酸性的"}, // acid
   178: {"line":"他对新方案的评价很@","answer":"负面"}, // negative
   179: {"line":"签合同前先问问@顾问","answer":"法律"}, // legal
@@ -232,12 +232,12 @@ window.learnPrompts = Object.freeze({
   230: {"line":"你还@我五十块呢","answer":"欠"}, // owe
   231: {"line":"进门先脱鞋是这儿的@","answer":"惯例"}, // convention
   232: {"line":"这本书的@来签名了","answer":"作者"}, // author
-  233: {"line":"这台车窗是@摇上去的","answer":"手动"}, // manual
-  234: {"line":"你@门没锁吗","answer":"知道"}, // aware
+  233: {"line":"这是个@车窗","answer":"手动"}, // manual
+  234: {"line":"你@ of 门没锁吗","answer":"知道"}, // aware
   235: {"line":"咱们终于@了卫冕冠军","answer":"打败"}, // defeat
   236: {"line":"二加三等于五，这就是@","answer":"加法"}, // addition
   237: {"line":"个子高是他打篮球的@","answer":"优势"}, // advantage
-  238: {"line":"下水前记得换块@手表","answer":"防水"}, // proof
+  238: {"line":"下水前记得换块water-@手表","answer":"防水"}, // proof
   239: {"line":"他这人@，连熟人也防","answer":"多疑"}, // suspicious
   240: {"line":"散会后大家回@工位","answer":"各自的"}, // respective
   241: {"line":"那次落榜改变了她的@","answer":"命运"}, // destiny
@@ -251,7 +251,7 @@ window.learnPrompts = Object.freeze({
   249: {"line":"门票@都拿来修场馆了","answer":"收入"}, // revenue
   250: {"line":"师傅在查@线路哪儿短路了","answer":"电气"}, // electrical
   251: {"line":"这班车的@票价是两块","answer":"最低"}, // minimum
-  252: {"line":"新版软件还能@旧系统","answer":"兼容"}, // compatible
+  252: {"line":"新版软件还能@ with 旧系统","answer":"兼容"}, // compatible
   253: {"line":"他@房子向银行借钱","answer":"抵押"}, // mortgage
   254: {"line":"装配@里机器响个不停","answer":"车间"}, // workshop
   255: {"line":"烟刚冒出来就响起了@","answer":"警报"}, // alarm
@@ -312,7 +312,7 @@ window.learnPrompts = Object.freeze({
   310: {"line":"钉子@了我的袖子","answer":"扯破"}, // rip
   311: {"line":"他@孩子吞下苦药","answer":"强迫"}, // force
   312: {"line":"窗外闪过一道@白光","answer":"耀眼的"}, // brilliant
-  313: {"line":"锅里只@两口汤","answer":"剩"}, // remain
+  313: {"line":"锅里的汤只@两口了","answer":"剩"}, // remain
   314: {"line":"女巫@他永远不能开口","answer":"诅咒"}, // curse
   315: {"line":"你这@差点害死我们","answer":"白痴"}, // idiot
   316: {"line":"这身衣服穿去面试挺@","answer":"得体"}, // appropriate
@@ -340,7 +340,7 @@ window.learnPrompts = Object.freeze({
   338: {"line":"机箱@接口坏了","answer":"外部的"}, // external
   339: {"line":"这水箱的@是五升","answer":"容量"}, // capacity
   340: {"line":"第二杯有@只要半价","answer":"折扣"}, // discount
-  341: {"line":"只说跟案子@事","answer":"有关的"}, // relevant
+  341: {"line":"只说跟案子@的事","answer":"有关的"}, // relevant
   342: {"line":"词典里有这个词的@","answer":"释义"}, // definition
   343: {"line":"半按快门让镜头@","answer":"对焦"}, // focus
   344: {"line":"拿房租去买彩票也太@了","answer":"荒唐"}, // insane
@@ -362,7 +362,7 @@ window.learnPrompts = Object.freeze({
   360: {"line":"这套礼节曾@于宫廷","answer":"流行"}, // obtain
   361: {"line":"泪水顺着脸颊@下来","answer":"流"}, // stream
   362: {"line":"信徒在庙里参加@仪式","answer":"宗教"}, // religious
-  363: {"line":"谈不拢就@法律","answer":"诉诸"}, // resort
+  363: {"line":"谈不拢就@ to 法律","answer":"诉诸"}, // resort
   364: {"line":"裙子上印着菱形@","answer":"花纹"}, // pattern
   365: {"line":"她在选下学期的@课程","answer":"研究生"}, // graduate
   366: {"line":"逛庙会能感受当地@","answer":"文化"}, // culture
@@ -384,7 +384,7 @@ window.learnPrompts = Object.freeze({
   382: {"line":"咱给路上@一小时","answer":"预留"}, // budget
   383: {"line":"我刚失业@房租了","answer":"付不起"}, // afford
   384: {"line":"工程师在测桥面的@响应","answer":"动力"}, // dynamic
-  385: {"line":"年满十八才@参选","answer":"有资格"}, // eligible
+  385: {"line":"年满十八才@ to 参选","answer":"有资格"}, // eligible
   386: {"line":"报销款从@账户转出","answer":"公司"}, // corporate
   387: {"line":"入冬前咱得@些煤","answer":"囤"}, // stock
   388: {"line":"渔夫朝河心@了一网","answer":"撒"}, // cast
@@ -448,7 +448,7 @@ window.learnPrompts = Object.freeze({
   446: {"line":"这辆车还没买@","answer":"保险"}, // insurance
   447: {"line":"这部电梯的@载重是一吨","answer":"最大"}, // maximum
   448: {"line":"@课上刚讲了抽样","answer":"统计学"}, // statistics
-  449: {"line":"孩子们@地回家了","answer":"蹦蹦跳跳"}, // skip
+  449: {"line":"孩子们一路@着回家","answer":"蹦蹦跳跳"}, // skip
   450: {"line":"眼下@目标是稳住物价","answer":"首要的"}, // prime
   451: {"line":"她有在急诊室工作的@","answer":"经历"}, // background
   452: {"line":"我得@点力气爬坡","answer":"留"}, // reserve
@@ -468,7 +468,7 @@ window.learnPrompts = Object.freeze({
   466: {"line":"证据的@得按顺序来","answer":"出示"}, // presentation
   467: {"line":"同一天出生真是个@","answer":"巧合"}, // coincidence
   468: {"line":"桌腿晃是因为@松了","answer":"螺丝"}, // screw
-  469: {"line":"再这么拖下去@要误车","answer":"注定"}, // bound
+  469: {"line":"再这么拖下去@ to 误车","answer":"注定"}, // bound
   470: {"line":"这些冻虾得用冷藏车@","answer":"运输"}, // transport
   471: {"line":"伤口的@比预想的快","answer":"恢复"}, // recovery
   472: {"line":"这趟是@航班不用过海关","answer":"国内"}, // domestic
@@ -493,7 +493,7 @@ window.learnPrompts = Object.freeze({
   491: {"line":"他接下了拳王的@","answer":"挑战"}, // challenge
   492: {"line":"她踩到冰一下就@了","answer":"滑倒"}, // slip
   493: {"line":"我一眼就@了老同桌","answer":"认出"}, // identify
-  494: {"line":"这份杂志我@了三年","answer":"订阅"}, // subscribe
+  494: {"line":"我@ to 这份杂志三年了","answer":"订阅"}, // subscribe
   495: {"line":"警方在查这起@袭击","answer":"暴力"}, // violent
   496: {"line":"把文章最后一@念给我听","answer":"段"}, // paragraph
   497: {"line":"他思想@不肯接受新观念","answer":"保守"}, // conservative
@@ -532,7 +532,7 @@ window.learnPrompts = Object.freeze({
   530: {"line":"死囚的@定在明早","answer":"处决"}, // execution
   531: {"line":"他来给这套房@","answer":"估价"}, // assess
   532: {"line":"孩子们在摊前@","answer":"聚成一团"}, // cluster
-  533: {"line":"这场海选@","answer":"竞争激烈"}, // competitive
+  533: {"line":"这场海选非常@","answer":"竞争激烈"}, // competitive
   534: {"line":"棱镜把白光分成了彩色@","answer":"光谱"}, // spectrum
   535: {"line":"离开饭还早先吃点@","answer":"小吃"}, // snack
   536: {"line":"他跑得快@叫飞毛腿","answer":"外号"}, // nickname
@@ -546,14 +546,14 @@ window.learnPrompts = Object.freeze({
   544: {"line":"这脚点球对夺冠@","answer":"至关重要"}, // crucial
   545: {"line":"我们给新生办了场@","answer":"欢迎会"}, // reception
   546: {"line":"这片浅滩是孩子们的@","answer":"乐园"}, // paradise
-  547: {"line":"我一转身就@上了玻璃门","answer":"撞"}, // bump
+  547: {"line":"我一转身就@ into 玻璃门","answer":"撞"}, // bump
   548: {"line":"公交加班后打车的人@了","answer":"减少"}, // decrease
   549: {"line":"他钻进@投币拨号","answer":"电话亭"}, // booth
   550: {"line":"这场纠纷的@全靠调解","answer":"解决"}, // settlement
   551: {"line":"他话没说完就被我@了","answer":"打断"}, // interrupt
   552: {"line":"有人@了评委名单","answer":"泄露"}, // reveal
   553: {"line":"从家长的@看这事","answer":"视角"}, // perspective
-  554: {"line":"路面一结冰车就@打滑","answer":"容易"}, // liable
+  554: {"line":"路面一结冰车就@ to 打滑","answer":"容易"}, // liable
   555: {"line":"这笔@够买十床被子","answer":"捐款"}, // donation
   556: {"line":"球在空中划出一道@","answer":"弧线"}, // arc
   557: {"line":"@资金涌入楼市","answer":"大量的"}, // vast
@@ -657,7 +657,7 @@ window.learnPrompts = Object.freeze({
   655: {"line":"蚊子在耳边@","answer":"嗡嗡叫"}, // buzz
   656: {"line":"村里闹@死了不少人","answer":"鼠疫"}, // plague
   657: {"line":"船快沉了船员只好@船","answer":"弃"}, // abandon
-  658: {"line":"少@别人怎么带娃","answer":"干涉"}, // interfere
+  658: {"line":"少@ with 别人怎么带娃","answer":"干涉"}, // interfere
   659: {"line":"戴耳机听@更带劲","answer":"立体声","showOriginal":true}, // stereo
   660: {"line":"爷爷还戴着那块@表","answer":"机械"}, // mechanical
   661: {"line":"他在近身@中受了伤","answer":"搏斗"}, // combat
@@ -757,7 +757,7 @@ window.learnPrompts = Object.freeze({
   755: {"line":"实验结果@这药有效","answer":"说明"}, // demonstrate
   756: {"line":"我@修车得花三百","answer":"估计"}, // estimate
   757: {"line":"这块@够做条裙子","answer":"布料"}, // fabric
-  758: {"line":"我@周末带娃去露营","answer":"赞成"}, // approve
+  758: {"line":"我@ of 周末带娃去露营","answer":"赞成"}, // approve
   759: {"line":"这段山路落石多，很@","answer":"危险"}, // hazardous
   760: {"line":"她报名参加了唱歌@","answer":"比赛"}, // contest
   761: {"line":"全班都到了，他是唯一的@","answer":"例外"}, // exception
@@ -780,7 +780,7 @@ window.learnPrompts = Object.freeze({
   778: {"line":"我还没@老师讲的内容","answer":"消化"}, // digest
   779: {"line":"他趁门卫打盹@出了大门","answer":"溜"}, // sneak
   780: {"line":"下班后我有点@画画","answer":"空闲时间"}, // leisure
-  781: {"line":"这通电话对破案@","answer":"至关重要","showOriginal":true}, // instrumental
+  781: {"line":"这通电话@ in 破案","answer":"至关重要","showOriginal":true}, // instrumental
   782: {"line":"河边的@有自己的酋长","answer":"部落"}, // tribe
   783: {"line":"一群@砸烂了店门","answer":"暴民"}, // mob
   784: {"line":"记者@了商家造假的内幕","answer":"揭露"}, // expose
@@ -793,7 +793,7 @@ window.learnPrompts = Object.freeze({
   791: {"line":"你冤枉了我，欠我一句@","answer":"道歉"}, // apology
   792: {"line":"付完钱记得拿@","answer":"收据"}, // receipt
   793: {"line":"这辆车的时速@了限速","answer":"超过"}, // exceed
-  794: {"line":"我们在桥洞里@冰雹","answer":"躲避"}, // shelter
+  794: {"line":"我们在桥洞里@ from 冰雹","answer":"躲避"}, // shelter
   795: {"line":"那匹马@甩下骑手","answer":"弓背猛跳"}, // buck
   796: {"line":"风向突然@了","answer":"倒转"}, // reverse
   797: {"line":"他给小费一向很@","answer":"大方"}, // liberal
@@ -806,7 +806,7 @@ window.learnPrompts = Object.freeze({
   804: {"line":"这张@能省十块","answer":"优惠券"}, // coupon
   805: {"line":"他举铁后块头渐渐@了","answer":"变大"}, // bulk
   806: {"line":"销量@了顾客的口味","answer":"反映"}, // reflect
-  807: {"line":"她终于@做手术了","answer":"同意"}, // consent
+  807: {"line":"她终于@ to 做手术了","answer":"同意"}, // consent
   808: {"line":"昨晚的演出简直@了","answer":"糟透"}, // dreadful
   809: {"line":"他摔破膝盖还在@","answer":"流血"}, // bleed
   810: {"line":"一斤肉能换@米","answer":"等量的"}, // equivalent
@@ -866,7 +866,7 @@ window.learnPrompts = Object.freeze({
   864: {"line":"警方从毒贩身上搜出@","answer":"可卡因"}, // cocaine
   865: {"line":"算圆面积得用这个@","answer":"公式"}, // formula
   866: {"line":"这疑难病得找@看","answer":"专家"}, // specialist
-  867: {"line":"他老@楼上太吵","answer":"抱怨"}, // complain
+  867: {"line":"他老@ about 楼上太吵","answer":"抱怨"}, // complain
   868: {"line":"祭典上有一段@舞蹈","answer":"仪式性"}, // ritual
   869: {"line":"交警让他靠边，他只好@","answer":"照办"}, // comply
   870: {"line":"入学表上得填@姓名","answer":"监护人"}, // guardian
@@ -927,7 +927,7 @@ window.learnPrompts = Object.freeze({
   925: {"line":"村里要@一个急救站","answer":"设立"}, // establish
   926: {"line":"这可是@皮夹克","answer":"货真价实的"}, // genuine
   927: {"line":"这儿闹@水荒","answer":"严重的"}, // acute
-  928: {"line":"他出门得@轮椅","answer":"依靠"}, // rely
+  928: {"line":"他出门得@ on 轮椅","answer":"依靠"}, // rely
   929: {"line":"调监控@一下他的说法","answer":"查证"}, // verify
   930: {"line":"这份工作哪个@最难","answer":"方面"}, // aspect
   931: {"line":"她是这笔捐款的@","answer":"接收人"}, // recipient
@@ -947,7 +947,7 @@ window.learnPrompts = Object.freeze({
   945: {"line":"她留校@古籍研究","answer":"从事"}, // pursue
   946: {"line":"@三票就决定了胜负","answer":"区区"}, // mere
   947: {"line":"止血是@一步","answer":"生死攸关的"}, // vital
-  948: {"line":"这种布料很@","answer":"耐磨","showOriginal":true}, // resistant
+  948: {"line":"这种布料很@ to 磨损","answer":"耐磨","showOriginal":true}, // resistant
   949: {"line":"她踮着脚尖跳@","answer":"芭蕾舞"}, // ballet
   950: {"line":"两组守夜的人每小时@","answer":"轮换"}, // alternate
   951: {"line":"人口的@推高了房租","answer":"集中"}, // concentration
@@ -1013,11 +1013,11 @@ window.learnPrompts = Object.freeze({
   1011: {"line":"他@，谁都不得罪","answer":"老于世故"}, // sophisticated
   1012: {"line":"气候变暖威胁全@","answer":"人类"}, // humanity
   1013: {"line":"@帮我找了双小码鞋","answer":"店员"}, // clerk
-  1014: {"line":"雪豹常@岩羊","answer":"捕食"}, // prey
+  1014: {"line":"雪豹常@ on 岩羊","answer":"捕食"}, // prey
   1015: {"line":"她转身时舞步真@","answer":"优雅"}, // elegant
   1016: {"line":"这本@杂志专登小说","answer":"文学类的"}, // literary
-  1017: {"line":"别吵，让我@做题","answer":"专心"}, // concentrate
-  1018: {"line":"他@了眼墙上的钟","answer":"瞥"}, // glance
+  1017: {"line":"别吵，让我@ on 做题","answer":"专心"}, // concentrate
+  1018: {"line":"他@ at 墙上的钟","answer":"瞥"}, // glance
   1019: {"line":"他一捐就是十万，真@","answer":"慷慨"}, // generous
   1020: {"line":"他点评自家队员也很@","answer":"客观"}, // objective
   1021: {"line":"医生说他还有醒来的@","answer":"可能性"}, // probability
@@ -1065,7 +1065,7 @@ window.learnPrompts = Object.freeze({
   1063: {"line":"@碗一落地就碎了","answer":"陶瓷"}, // ceramic
   1064: {"line":"这栋@和隔壁共用一堵墙","answer":"排屋"}, // terrace
   1065: {"line":"院里的桃树一夜就@了","answer":"开花"}, // blossom
-  1066: {"line":"教官板着脸@地训人","answer":"严厉"}, // stern
+  1066: {"line":"教官板着脸，语气很@","answer":"严厉"}, // stern
   1067: {"line":"他用糖果@孩子跟他走","answer":"引诱"}, // lure
   1068: {"line":"@摇摇摆摆地走过冰面","answer":"企鹅"}, // penguin
   1069: {"line":"两组用同一量表才@","answer":"可比"}, // comparable
@@ -1100,7 +1100,7 @@ window.learnPrompts = Object.freeze({
   1098: {"line":"合同里有@的退款条款","answer":"明确"}, // explicit
   1099: {"line":"关灯后夜光贴还在@","answer":"发光"}, // glow
   1100: {"line":"末班车开走了，@我得走回家","answer":"所以"}, // consequently
-  1101: {"line":"他俩@会在一起","answer":"注定"}, // destined
+  1101: {"line":"他俩@ to 在一起","answer":"注定"}, // destined
   1102: {"line":"她对止痛药的@越来越重","answer":"依赖"}, // reliance
   1103: {"line":"剩饭放久了会滋生@","answer":"细菌"}, // bacteria
   1104: {"line":"她宣誓后拿到了美国@","answer":"国籍"}, // citizenship
@@ -1112,7 +1112,7 @@ window.learnPrompts = Object.freeze({
   1110: {"line":"她因@的耳鸣去看医生","answer":"偶发"}, // occasional
   1111: {"line":"冰箱里还有什么@","answer":"饮料"}, // beverage
   1112: {"line":"她在信末抄了两行@","answer":"诗"}, // verse
-  1113: {"line":"孩子一哭他就@不来","answer":"应付"}, // cope
+  1113: {"line":"他没法@ with 哭闹的孩子","answer":"应付"}, // cope
   1114: {"line":"她为争抚养权提起@","answer":"诉讼"}, // proceeding
   1115: {"line":"@船长顶着浪靠岸","answer":"经验丰富的"}, // veteran
   1116: {"line":"她@骑车上班","answer":"提倡"}, // advocate
@@ -1153,7 +1153,7 @@ window.learnPrompts = Object.freeze({
   1151: {"line":"这段录音的@很高","answer":"清晰度"}, // clarity
   1152: {"line":"这事@已经定了","answer":"实际上"}, // virtually
   1153: {"line":"她终于在决赛中@了","answer":"胜出"}, // triumph
-  1154: {"line":"这批救灾物资@关税","answer":"免缴"}, // exempt
+  1154: {"line":"这批救灾物资@ from 关税","answer":"免缴"}, // exempt
   1155: {"line":"他们开着@出海兜风","answer":"游艇"}, // yacht
   1156: {"line":"地砖太@我差点摔倒","answer":"滑"}, // slippery
   1157: {"line":"他只给了@一元赔偿","answer":"象征性的"}, // token
@@ -1275,7 +1275,7 @@ window.learnPrompts = Object.freeze({
   1273: {"line":"把床单边@到床垫底下","answer":"塞"}, // tuck
   1274: {"line":"他靠冒充医生@","answer":"行骗"}, // deceive
   1275: {"line":"戴头盔已成了工地的@","answer":"规范"}, // norm
-  1276: {"line":"打过疫苗后他对麻疹@","answer":"免疫"}, // immune
+  1276: {"line":"打过疫苗后他@ to 麻疹","answer":"免疫"}, // immune
   1277: {"line":"靠三场@胜利她夺冠了","answer":"连续的"}, // consecutive
   1278: {"line":"宇宙真是@吗","answer":"无边无际的"}, // infinite
   1279: {"line":"他声音发颤紧张得很@","answer":"明显"}, // evident
@@ -1299,7 +1299,7 @@ window.learnPrompts = Object.freeze({
   1297: {"line":"他竟@替我答应了","answer":"擅自做主"}, // presume
   1298: {"line":"雪地里有棵@松树","answer":"孤零零的"}, // solitary
   1299: {"line":"两条山路的@有家茶馆","answer":"交汇处"}, // junction
-  1300: {"line":"这支小队由五个孩子@","answer":"组成"}, // consist
+  1300: {"line":"这支小队@ of 五个孩子","answer":"组成"}, // consist
   1301: {"line":"弯道还敢超车，真@","answer":"鲁莽"}, // reckless
   1302: {"line":"她哭喊个不停，已经@了","answer":"歇斯底里"}, // hysterical
   1303: {"line":"屋里@太高，墙都发霉了","answer":"湿度"}, // humidity
@@ -1383,7 +1383,7 @@ window.learnPrompts = Object.freeze({
   1381: {"line":"失业的@偏偏落到他头上","answer":"厄运"}, // misfortune
   1382: {"line":"我@了对手的实力","answer":"低估"}, // underestimate
   1383: {"line":"她@了口热茶","answer":"抿"}, // sip
-  1384: {"line":"他默默@着远去的船","answer":"凝视"}, // gaze
+  1384: {"line":"他默默@ at 远去的船","answer":"凝视"}, // gaze
   1385: {"line":"戴头盔能@受伤风险","answer":"最大限度降低"}, // minimize
   1386: {"line":"鼻塞会影响对气味的@","answer":"感知"}, // perception
   1387: {"line":"浴室的@裂了一块","answer":"瓷砖"}, // tile
@@ -1409,7 +1409,7 @@ window.learnPrompts = Object.freeze({
   1407: {"line":"遗体的@要等墓穴挖好","answer":"安葬"}, // burial
   1408: {"line":"全村人都死于那场@","answer":"大屠杀"}, // massacre
   1409: {"line":"合同都没看就签，太@了","answer":"鲁莽"}, // rash
-  1410: {"line":"油都烧光了，熄火是@","answer":"必然的"}, // inevitable
+  1410: {"line":"油都烧光了，熄火是@的","answer":"必然的"}, // inevitable
   1411: {"line":"抽屉里锁着他写来的@","answer":"信件"}, // correspondence
   1412: {"line":"店里挂着@彩灯","answer":"有异国情调的"}, // exotic
   1413: {"line":"铁匠用烧红的铁@马掌","answer":"打制"}, // forge
@@ -1421,7 +1421,7 @@ window.learnPrompts = Object.freeze({
   1419: {"line":"这行的就业@挺好","answer":"前景"}, // prospect
   1420: {"line":"楼上的@又来交租了","answer":"房客"}, // tenant
   1421: {"line":"他对自己的短处@","answer":"心知肚明"}, // conscious
-  1422: {"line":"他喝了酒@发脾气","answer":"容易"}, // apt
+  1422: {"line":"他喝了酒@ to 发脾气","answer":"容易"}, // apt
   1423: {"line":"刚上夜班他还没@","answer":"适应"}, // adjust
   1424: {"line":"这家@专做税务咨询","answer":"顾问公司","showOriginal":true}, // consultancy
   1425: {"line":"他戒酒的@只撑了三天","answer":"誓言"}, // pledge
@@ -1497,7 +1497,7 @@ window.learnPrompts = Object.freeze({
   1495: {"line":"飞机正缓缓@","answer":"下降"}, // descend
   1496: {"line":"国王握有@的权力","answer":"至高无上"}, // sovereign
   1497: {"line":"茶还在@呢，再等会儿","answer":"泡"}, // brew
-  1498: {"line":"把这些废纸都@吧","answer":"扔掉"}, // dispose
+  1498: {"line":"快@ of 这些废纸吧","answer":"扔掉"}, // dispose
   1499: {"line":"预算够，这个方案@","answer":"可行"}, // feasible
   1500: {"line":"这次@震碎了车窗","answer":"碰撞"}, // collision
   1501: {"line":"他向记者@了底价","answer":"透露"}, // disclose
@@ -1516,7 +1516,7 @@ window.learnPrompts = Object.freeze({
   1514: {"line":"宝宝在@里睡着了","answer":"摇篮"}, // cradle
   1515: {"line":"进口奶粉要交@","answer":"关税"}, // tariff
   1516: {"line":"他一落榜就@","answer":"闷闷不乐"}, // gloomy
-  1517: {"line":"他滑倒时@栏杆却扑了空","answer":"伸手去抓"}, // clutch
+  1517: {"line":"他滑倒时@ at 栏杆却扑了空","answer":"伸手去抓"}, // clutch
   1518: {"line":"冷清的夜市又@了","answer":"活过来"}, // revive
   1519: {"line":"这结论有@数据撑腰","answer":"实测的"}, // empirical
   1520: {"line":"走这条@能避开市区","answer":"绕城道"}, // bypass
@@ -1557,7 +1557,7 @@ window.learnPrompts = Object.freeze({
   1555: {"line":"海绵一下就@了桌上的水","answer":"吸收"}, // absorb
   1556: {"line":"敌军天亮前@了港口","answer":"占领"}, // occupy
   1557: {"line":"这把折叠椅的设计真@","answer":"巧妙"}, // ingenious
-  1558: {"line":"他@地交出了手机","answer":"不情愿"}, // reluctant
+  1558: {"line":"他交出手机时很@","answer":"不情愿"}, // reluctant
   1559: {"line":"他一甩锅就@了全队","answer":"惹恼"}, // annoy
   1560: {"line":"膝盖撞上桌角后起了块@","answer":"淤青"}, // bruise
   1561: {"line":"满十进一是@的规则","answer":"十进制"}, // decimal
@@ -1599,7 +1599,7 @@ window.learnPrompts = Object.freeze({
   1597: {"line":"她对观鸟@","answer":"热情十足"}, // enthusiastic
   1598: {"line":"散场后观众@出大门","answer":"涌"}, // surge
   1599: {"line":"别为@事吵架","answer":"鸡毛蒜皮的"}, // trivial
-  1600: {"line":"进泳池得@场馆规定","answer":"遵守"}, // conform
+  1600: {"line":"进泳池得@ to 场馆规定","answer":"遵守"}, // conform
   1601: {"line":"她为上夜班@了作息","answer":"调整"}, // adapt
   1602: {"line":"他把球@过了围墙","answer":"扔"}, // fling
   1603: {"line":"求婚遭到@后他哭了","answer":"拒绝"}, // rejection
@@ -1662,7 +1662,7 @@ window.learnPrompts = Object.freeze({
   1660: {"line":"大伙点蜡烛@遇难者","answer":"哀悼"}, // mourn
   1661: {"line":"先@木板再下锯","answer":"夹紧"}, // clamp
   1662: {"line":"医生给我@了化验结果","answer":"解读"}, // interpret
-  1663: {"line":"她早就@了他的借口","answer":"厌烦"}, // weary
+  1663: {"line":"她早就@ of 他的借口","answer":"厌烦"}, // weary
   1664: {"line":"他对外地人有@","answer":"偏见"}, // prejudice
   1665: {"line":"没查清就定罪太@了","answer":"草率"}, // hasty
   1666: {"line":"爸把烤火鸡@成薄片","answer":"切"}, // carve
@@ -1685,7 +1685,7 @@ window.learnPrompts = Object.freeze({
   1683: {"line":"老师@他上课插嘴","answer":"批评"}, // criticize
   1684: {"line":"他的说法跟监控画面@","answer":"相符"}, // accord
   1685: {"line":"他对公地的@惹怒了邻居","answer":"侵占"}, // appropriation
-  1686: {"line":"他连熬三夜，已@崩溃","answer":"濒临"}, // verge
+  1686: {"line":"他连熬三夜，已@ on 崩溃","answer":"濒临"}, // verge
   1687: {"line":"老师发了几道@练习题","answer":"补充"}, // supplementary
   1688: {"line":"她瞥了眼表，@我该走了","answer":"暗示"}, // imply
   1689: {"line":"裁员后，@的恐慌蔓延了","answer":"随之而来"}, // attendant
@@ -1750,7 +1750,7 @@ window.learnPrompts = Object.freeze({
   1748: {"line":"这道题考你对原文的@","answer":"理解"}, // comprehension
   1749: {"line":"工资之外还有@福利","answer":"额外的"}, // fringe
   1750: {"line":"搬家师傅很@，单手扛冰箱","answer":"强壮"}, // muscular
-  1751: {"line":"这张会员卡@有效","answer":"永久"}, // perpetual
+  1751: {"line":"这是张@会员卡","answer":"永久"}, // perpetual
   1752: {"line":"她@了两次公司重组","answer":"经历"}, // undergo
   1753: {"line":"他把香烟藏进夹层@入境","answer":"走私"}, // smuggle
   1754: {"line":"他总拿同桌的口音@","answer":"开涮"}, // trifle
@@ -1758,16 +1758,16 @@ window.learnPrompts = Object.freeze({
   1756: {"line":"护士的话@了","answer":"让我放心"}, // reassure
   1757: {"line":"旗子在风里@","answer":"扑啦啦地翻动"}, // flap
   1758: {"line":"葱香和肉香@一起","answer":"混在"}, // mingle
-  1759: {"line":"这舞步@民间祭祀","answer":"源自"}, // derive
+  1759: {"line":"这舞步@ from 民间祭祀","answer":"源自"}, // derive
   1760: {"line":"她@一款会爬墙的车","answer":"构想出"}, // conceive
   1761: {"line":"碎玻璃在阳光下@","answer":"闪闪发亮"}, // glitter
   1762: {"line":"这个比分@了全场","answer":"惊呆"}, // stun
   1763: {"line":"发烧时@速度会加快","answer":"代谢"}, // metabolic
   1764: {"line":"他昂着头@出会场","answer":"阔步走"}, // stalk
   1765: {"line":"他一头@进泳池","answer":"扎"}, // plunge
-  1766: {"line":"他买东西时很@","answer":"容易受人影响"}, // susceptible
+  1766: {"line":"他买东西很@ to 广告","answer":"容易受人影响"}, // susceptible
   1767: {"line":"他@老师说话逗我笑","answer":"模仿"}, // imitate
-  1768: {"line":"他@着救生绳","answer":"紧抓"}, // cling
+  1768: {"line":"他紧紧@ to 救生绳","answer":"紧抓"}, // cling
   1769: {"line":"老师用个故事@了我","answer":"启发"}, // enlighten
   1770: {"line":"这把@椅子踩上去也稳","answer":"结实的"}, // sturdy
   1771: {"line":"班长按人数@物资","answer":"分配"}, // allocate
@@ -1825,10 +1825,10 @@ window.learnPrompts = Object.freeze({
   1823: {"line":"圣诞树上挂满了小@","answer":"装饰品"}, // ornament
   1824: {"line":"他@很镇定，手却在抖","answer":"表面上"}, // seemingly
   1825: {"line":"他硬是@没插嘴","answer":"忍住"}, // refrain
-  1826: {"line":"那时喇叭裤很@","answer":"流行"}, // prevail
+  1826: {"line":"那时喇叭裤@起来","answer":"流行"}, // prevail
   1827: {"line":"他闯红灯，@了交规","answer":"违反"}, // violate
   1828: {"line":"他拿到通行证，@进场","answer":"凭此"}, // whereby
-  1829: {"line":"这孩子一换季就@感冒","answer":"容易"}, // prone
+  1829: {"line":"这孩子一换季就@ to 感冒","answer":"容易"}, // prone
   1830: {"line":"弹性是橡胶@性质","answer":"固有的"}, // intrinsic
   1831: {"line":"罢工靠的是工人的@","answer":"团结"}, // solidarity
   1832: {"line":"他靠读唇弥补听力@","answer":"缺陷"}, // handicap
@@ -1838,7 +1838,7 @@ window.learnPrompts = Object.freeze({
   1836: {"line":"他挥着棍子@店员","answer":"恐吓"}, // intimidate
   1837: {"line":"这件@的袖口磨破了","answer":"衣服"}, // garment
   1838: {"line":"浴缸接满了，水都@出来了","answer":"溢"}, // overflow
-  1839: {"line":"她在医学院@儿科","answer":"专攻"}, // specialize
+  1839: {"line":"她在医学院@ in 儿科","answer":"专攻"}, // specialize
   1840: {"line":"这狗很@，让坐就坐","answer":"听话"}, // obedient
   1841: {"line":"她把一生@给了山村教育","answer":"献"}, // devote
   1842: {"line":"法官驳回上诉，@了原判","answer":"维持"}, // uphold
@@ -1918,7 +1918,7 @@ window.learnPrompts = Object.freeze({
   1916: {"line":"市长当众@新桥通车","answer":"宣布"}, // proclaim
   1917: {"line":"这村子以老人@出名","answer":"长寿"}, // longevity
   1918: {"line":"这次@让他挨了处分","answer":"抗命"}, // defiance
-  1919: {"line":"尿色对判断脱水@","answer":"有提示性"}, // indicative
+  1919: {"line":"尿色很深@ of 脱水","answer":"有提示性"}, // indicative
   1920: {"line":"她每天坐地铁@","answer":"通勤"}, // commute
   1921: {"line":"他在桌上@折好的地图","answer":"摊开"}, // unfold
   1922: {"line":"他为夺权暗中@","answer":"耍诡计"}, // intrigue
@@ -1962,7 +1962,7 @@ window.learnPrompts = Object.freeze({
   1960: {"line":"她的@生活离不开游艇","answer":"奢侈"}, // extravagant
   1961: {"line":"厂里@废纸做纸盒","answer":"回收利用"}, // recycle
   1962: {"line":"经大家@他才肯去医院","answer":"劝说"}, // persuasion
-  1963: {"line":"这节目专@年轻人的口味","answer":"迎合"}, // cater
+  1963: {"line":"这节目专@ to 年轻人的口味","answer":"迎合"}, // cater
   1964: {"line":"窗外传来@狗叫","answer":"断断续续的"}, // intermittent
   1965: {"line":"飞行员用电脑@迫降","answer":"模拟"}, // simulate
   1966: {"line":"巷口的@把车挡住了","answer":"路障"}, // barricade
@@ -1997,7 +1997,7 @@ window.learnPrompts = Object.freeze({
   1995: {"line":"水管冻得@了","answer":"爆裂"}, // rupture
   1996: {"line":"这两起故障的成因很@","answer":"相似"}, // analogous
   1997: {"line":"工人用滤芯@自来水","answer":"净化"}, // purify
-  1998: {"line":"我踩了他一脚，他狠狠@我","answer":"瞪"}, // glare
+  1998: {"line":"我踩了他一脚，他狠狠@ at 我","answer":"瞪"}, // glare
   1999: {"line":"蜂鸟振翅@在花前","answer":"悬停","showOriginal":true}, // hover
   2000: {"line":"车灯@得我睁不开眼","answer":"晃"}, // dazzle
   2001: {"line":"他@足了劲才推开门","answer":"使"}, // exert
@@ -2007,7 +2007,7 @@ window.learnPrompts = Object.freeze({
   2005: {"line":"保安把闹事的@出球场","answer":"赶"}, // eject
   2006: {"line":"羊群在坡上@","answer":"吃草"}, // graze
   2007: {"line":"麻雀@进屋","answer":"扑棱着翅膀飞"}, // flutter
-  2008: {"line":"她@，三句就讲清了","answer":"善于表达"}, // articulate
+  2008: {"line":"她很@，三句就讲清了","answer":"善于表达"}, // articulate
   2009: {"line":"他当众@自己没撒谎","answer":"断言"}, // affirm
   2010: {"line":"他摸黑@进厨房","answer":"跌跌撞撞地走"}, // blunder
   2011: {"line":"他用@的口气叫人闭嘴","answer":"傲慢"}, // lofty
@@ -2020,8 +2020,8 @@ window.learnPrompts = Object.freeze({
   2018: {"line":"警方终于@了起火原因","answer":"查明"}, // ascertain
   2019: {"line":"她很@，每天早起练琴","answer":"勤奋"}, // diligent
   2020: {"line":"这段路太@，骑车直颠","answer":"不平"}, // uneven
-  2021: {"line":"她能@那对双胞胎的声音","answer":"辨别"}, // discriminate
-  2022: {"line":"成败全@最后一票","answer":"取决于"}, // hinge
+  2021: {"line":"她能@ between 双胞胎的声音","answer":"辨别"}, // discriminate
+  2022: {"line":"成败全@ on 最后一票","answer":"取决于"}, // hinge
   2023: {"line":"氧气是潜水@的","answer":"必不可少"}, // indispensable
   2024: {"line":"营地里全是@的少年","answer":"朝气蓬勃"}, // vigorous
   2025: {"line":"@的议员要求废除私产","answer":"激进"}, // militant
@@ -2038,7 +2038,7 @@ window.learnPrompts = Object.freeze({
   2036: {"line":"盖个章跑三趟真是@","answer":"官僚作风"}, // bureaucracy
   2037: {"line":"他把砖头@出去","answer":"猛掷"}, // hurl
   2038: {"line":"这条规定@了争议","answer":"引起"}, // arouse
-  2039: {"line":"在这里拍照是@","answer":"允许的"}, // permissible
+  2039: {"line":"在这里拍照是@的","answer":"允许的"}, // permissible
   2040: {"line":"这幅漫画靠@逗人笑","answer":"夸张"}, // exaggeration
   2041: {"line":"师傅把旧空调@下来","answer":"拆卸"}, // dismantle
   2042: {"line":"抗议遭到警方的@","answer":"镇压"}, // repression
@@ -2122,7 +2122,7 @@ window.learnPrompts = Object.freeze({
   2120: {"line":"他烧到四十度，@得去医院","answer":"肯定"}, // doubtless
   2121: {"line":"把毛巾整个@进水里","answer":"浸"}, // immerse
   2122: {"line":"他为脱罪@了口供","answer":"编造"}, // fabricate
-  2123: {"line":"小船被风吹得@了航线","answer":"偏离"}, // deviate
+  2123: {"line":"小船被风吹得@ from 航线","answer":"偏离"}, // deviate
   2124: {"line":"醉汉@着出了门","answer":"踉跄"}, // stagger
   2125: {"line":"逼人下跪就是在@人","answer":"羞辱"}, // degrade
   2126: {"line":"接连落榜@","answer":"让他很沮丧"}, // depress
@@ -2131,7 +2131,7 @@ window.learnPrompts = Object.freeze({
   2129: {"line":"他@说随便","answer":"耸了耸肩"}, // shrug
   2130: {"line":"春雨@着刚冒头的嫩芽","answer":"滋养"}, // nourish
   2131: {"line":"老歌@了童年的回忆","answer":"唤起"}, // evoke
-  2132: {"line":"这门手艺@于江南","answer":"起源"}, // originate
+  2132: {"line":"这门手艺@ in 江南","answer":"起源"}, // originate
   2133: {"line":"能见妈妈一面是他最大的@","answer":"心愿"}, // aspiration
   2134: {"line":"他的病情昨晚又@了","answer":"恶化"}, // deteriorate
   2135: {"line":"把瓶盖@拧紧","answer":"顺时针"}, // clockwise
@@ -2150,7 +2150,7 @@ window.learnPrompts = Object.freeze({
   2148: {"line":"螺旋桨@小船前进","answer":"推动"}, // propel
   2149: {"line":"他老摆架子，把朋友都@了","answer":"推远"}, // alienate
   2150: {"line":"救济款被吞了，大伙很@","answer":"气愤"}, // indignant
-  2151: {"line":"毕业典礼由校长@","answer":"主持"}, // preside
+  2151: {"line":"校长@ over 毕业典礼","answer":"主持"}, // preside
   2152: {"line":"那场魔术把我@了","answer":"迷住"}, // fascinate
   2153: {"line":"他们对裁员的抵制是@","answer":"公开的"}, // overt
   2154: {"line":"炉子不断向外@热量","answer":"散发"}, // radiate
@@ -2158,14 +2158,14 @@ window.learnPrompts = Object.freeze({
   2156: {"line":"争遗产引发了家族的@","answer":"分裂"}, // disintegration
   2157: {"line":"一爬楼就会@膝盖疼痛","answer":"加重"}, // aggravate
   2158: {"line":"地主仗势@佃农","answer":"压迫"}, // oppress
-  2159: {"line":"她趴在桌上@那份遗嘱","answer":"细读"}, // pore
+  2159: {"line":"她趴在桌上@ over 那份遗嘱","answer":"细读"}, // pore
   2160: {"line":"他想@各地的度量衡","answer":"统一"}, // unify
   2161: {"line":"他暗中@了一场政变","answer":"策划"}, // contrive
   2162: {"line":"海水慢慢@了船壳","answer":"腐蚀"}, // corrode
   2163: {"line":"他把失眠@于睡前喝咖啡","answer":"归因"}, // ascribe
   2164: {"line":"失踪的猫@还没找到","answer":"到现在"}, // hitherto
   2165: {"line":"刚退烧，半夜高烧又@了","answer":"复发"}, // recur
-  2166: {"line":"@年龄，谁都能报名","answer":"不论"}, // irrespective
+  2166: {"line":"@ of 年龄，谁都能报名","answer":"不论"}, // irrespective
   2167: {"line":"裁判一吹哨，争吵就@","answer":"随之而来"}, // ensue
   2168: {"line":"他@地请师父上座","answer":"恭敬"}, // deferential
   2169: {"line":"书里的@社会人人平等","answer":"乌托邦式"}, // utopian
@@ -2173,7 +2173,7 @@ window.learnPrompts = Object.freeze({
   2171: {"line":"他把沙漏@过来","answer":"倒转"}, // invert
   2172: {"line":"暴雨@了整件外套","answer":"浸透"}, // saturate
   2173: {"line":"足协把垫底队@到乙级","answer":"降"}, // relegate
-  2174: {"line":"谈判以双方签约@","answer":"告终"}, // culminate
+  2174: {"line":"谈判@ in 双方签约","answer":"告终"}, // culminate
   2175: {"line":"警报声@了恐慌","answer":"加剧"}, // heighten
   2176: {"line":"扫码支付@了现金","answer":"取代"}, // displace
   2177: {"line":"洪水正慢慢@","answer":"退去"}, // recede
@@ -2241,13 +2241,13 @@ window.learnPrompts = Object.freeze({
   2239: {"line":"这份小报的@全靠志愿者","answer":"发行"}, // circulation
   2240: {"line":"山洪一下子@了村口","answer":"淹没"}, // swamp
   2241: {"line":"拔掉塞子，把浴缸里的水@","answer":"放掉"}, // drain
-  2242: {"line":"这封道歉信@诚意","answer":"毫无"}, // void
+  2242: {"line":"这封道歉信@ of 诚意","answer":"毫无"}, // void
   2243: {"line":"两国@上立着界碑","answer":"边界"}, // border
   2244: {"line":"医生给他@了一颗新心脏","answer":"移植"}, // transplant
   2245: {"line":"别看噱头，得看方案的@","answer":"实质"}, // substance
   2246: {"line":"辞职是她@的决定","answer":"深思熟虑"}, // deliberate
   2247: {"line":"把@半径代进公式","answer":"已知"}, // given
-  2248: {"line":"招工时别@残疾人","answer":"歧视"}, // discriminate
+  2248: {"line":"招工时别@ against 残疾人","answer":"歧视"}, // discriminate
   2249: {"line":"刚要开赛，暴雨就来@","answer":"搅局"}, // intervene
   2250: {"line":"这事在会上很有@","answer":"分量"}, // consequence
   2251: {"line":"断电@了全城地铁","answer":"搞瘫"}, // cripple
@@ -2338,7 +2338,7 @@ window.learnPrompts = Object.freeze({
   2336: {"line":"容得下异见才叫@","answer":"开明"}, // enlightenment
   2337: {"line":"手册放桌上供大家@","answer":"查阅"}, // reference
   2338: {"line":"鱼钩上的@被鱼叼走了","answer":"诱饵"}, // lure
-  2339: {"line":"他只好@命运摆布","answer":"听任"}, // resign
+  2339: {"line":"他只好@ to 命运摆布","answer":"听任"}, // resign
   2340: {"line":"拍鸟得换个长焦@","answer":"镜头"}, // lens
   2341: {"line":"集团在上海开了家@","answer":"子公司"}, // subsidiary
   2342: {"line":"她在地图上用红笔@渡口","answer":"标出"}, // designate
@@ -2359,7 +2359,7 @@ window.learnPrompts = Object.freeze({
   2357: {"line":"压轴的是小提琴@","answer":"独奏"}, // solo
   2358: {"line":"她考过后协会给她@","answer":"发证"}, // certify
   2359: {"line":"学校@了助学基金","answer":"设立"}, // institute
-  2360: {"line":"这条规定也@于租客","answer":"适用"}, // apply
+  2360: {"line":"这条规定也@ to 租客","answer":"适用"}, // apply
   2361: {"line":"谁找回狗就给谁@","answer":"酬金"}, // reward
   2362: {"line":"这家的@端茶待客","answer":"女主人"}, // mistress
   2363: {"line":"他对老屋还有@","answer":"感情"}, // sentiment
@@ -2417,7 +2417,7 @@ window.learnPrompts = Object.freeze({
   2415: {"line":"法官披着黑@走进法庭","answer":"长袍"}, // gown
   2416: {"line":"他替我@了开会通知","answer":"传达"}, // convey
   2417: {"line":"我们十比零@了对手","answer":"碾压"}, // massacre
-  2418: {"line":"居民@增开夜班车","answer":"呼吁"}, // appeal
+  2418: {"line":"居民@ for 增开夜班车","answer":"呼吁"}, // appeal
   2419: {"line":"吃饭喝水是@需求","answer":"基本"}, // primary
   2420: {"line":"报上登了篇楼市@","answer":"评论"}, // commentary
   2421: {"line":"这家早点铺生意真@","answer":"红火"}, // brisk
@@ -2439,7 +2439,7 @@ window.learnPrompts = Object.freeze({
   2437: {"line":"那骗子太@从不留真名","answer":"狡猾"}, // slippery
   2438: {"line":"逆变器能@稳定电压","answer":"输出"}, // output
   2439: {"line":"窗缝透进一@光","answer":"束"}, // shaft
-  2440: {"line":"他@见刚出生的女儿","answer":"急着"}, // intent
+  2440: {"line":"他@ on 见刚出生的女儿","answer":"急着"}, // intent
   2441: {"line":"修古画得请@来","answer":"专家"}, // expert
   2442: {"line":"洪水@了桥墩的地基","answer":"冲蚀"}, // undermine
   2443: {"line":"法院@了那份合同","answer":"撤销"}, // avoid
@@ -2461,7 +2461,7 @@ window.learnPrompts = Object.freeze({
   2459: {"line":"工人一早就@了路牌","answer":"竖起"}, // erect
   2460: {"line":"铁门在风里@","answer":"砰砰作响"}, // bang
   2461: {"line":"气温出现了@波动","answer":"剧烈的"}, // drastic
-  2462: {"line":"停车只收@一块钱","answer":"象征性的"}, // nominal
+  2462: {"line":"停车只收@费用","answer":"象征性的"}, // nominal
   2463: {"line":"开家面馆是她多年的@","answer":"心愿"}, // ambition
   2464: {"line":"怀疑他总得有个@","answer":"理由"}, // warrant
   2465: {"line":"镇上有人闹事就找@","answer":"治安官"}, // magistrate
@@ -2494,10 +2494,10 @@ window.learnPrompts = Object.freeze({
   2492: {"line":"二分之一是个@","answer":"分数"}, // fraction
   2493: {"line":"聊完后思路终于@","answer":"清晰起来"}, // crystallize
   2494: {"line":"我们正站在新时代的@","answer":"起点"}, // threshold
-  2495: {"line":"他@后总跟墙说话","answer":"精神失常"}, // insane
+  2495: {"line":"他变@后总跟墙说话","answer":"精神失常"}, // insane
   2496: {"line":"这种感觉对我很@","answer":"陌生"}, // alien
   2497: {"line":"这款游戏真@","answer":"让人上瘾"}, // addict
-  2498: {"line":"这回就@你救场了","answer":"指望"}, // rely
+  2498: {"line":"这回就@ on 你救场了","answer":"指望"}, // rely
   2499: {"line":"联邦@来抓人了","answer":"执法官"}, // marshal
   2500: {"line":"别@别人做过的实验","answer":"重复"}, // duplicate
   2501: {"line":"老李出面@邻里纠纷","answer":"调停"}, // settle
@@ -2517,7 +2517,7 @@ window.learnPrompts = Object.freeze({
   2515: {"line":"她@了本方言词典","answer":"编"}, // compile
   2516: {"line":"我六月就从大学@了","answer":"毕业"}, // graduate
   2517: {"line":"祭司在神庙里主持@仪式","answer":"宗教"}, // sacred
-  2518: {"line":"他俩的立场@","answer":"截然相反"}, // polar
+  2518: {"line":"他俩站在@的两端","answer":"截然相反"}, // polar
   2519: {"line":"我得跟房东@涨租的事","answer":"交涉"}, // tackle
   2520: {"line":"她眼里满是对团圆的@","answer":"渴望"}, // anxiety
   2521: {"line":"他们把三个小组@成一个","answer":"合并"}, // consolidate
@@ -2538,7 +2538,7 @@ window.learnPrompts = Object.freeze({
   2536: {"line":"各家车企都来这场@亮新车","answer":"博览会"}, // exposition
   2537: {"line":"说闹钟坏了？这借口真@","answer":"蹩脚"}, // lame
   2538: {"line":"那@把绳子扯断了","answer":"一下猛拽"}, // jerk
-  2539: {"line":"他@催促让人心烦","answer":"频频的"}, // continual
+  2539: {"line":"他@的催促让人心烦","answer":"频频的"}, // continual
   2540: {"line":"井盖得和路面@","answer":"齐平"}, // flush
   2541: {"line":"这装置很@，就俩按钮","answer":"简单"}, // primitive
   2542: {"line":"念你初犯，我就@你的过失","answer":"原谅"}, // overlook
@@ -2642,7 +2642,7 @@ window.learnPrompts = Object.freeze({
   2640: {"line":"他受邀去王宫@","answer":"赴宴"}, // feast
   2641: {"line":"她@问了一句","answer":"壮起胆子"}, // venture
   2642: {"line":"他又@咖啡太贵了","answer":"抱怨"}, // moan
-  2643: {"line":"宪法@总统否决权","answer":"授予"}, // invest
+  2643: {"line":"宪法@总统 with 否决权","answer":"授予"}, // invest
   2644: {"line":"他们靠假罚单搞@","answer":"诈骗"}, // racket
   2645: {"line":"水温@全靠这个阀门","answer":"调节"}, // regulation
   2646: {"line":"钥匙把车门@花了","answer":"刮"}, // scratch
@@ -2650,7 +2650,7 @@ window.learnPrompts = Object.freeze({
   2648: {"line":"东南西北是四个@方位","answer":"基本"}, // cardinal
   2649: {"line":"两国签了禁捕鲸鱼的@","answer":"公约"}, // convention
   2650: {"line":"他的这次@震动了教会","answer":"皈依"}, // conversion
-  2651: {"line":"按合同你@保密","answer":"有义务"}, // bound
+  2651: {"line":"按合同你@ to 保密","answer":"有义务"}, // bound
   2652: {"line":"这幅画的蓝色有点@","answer":"灰暗"}, // muddy
   2653: {"line":"你这@又忘带钥匙了","answer":"笨蛋"}, // idiot
   2654: {"line":"他们的宗教@不同","answer":"信仰"}, // persuasion
@@ -2695,13 +2695,13 @@ window.learnPrompts = Object.freeze({
   2693: {"line":"这豆腐的@很讲究","answer":"制作工艺"}, // process
   2694: {"line":"她独自@了横渡海峡的壮举","answer":"完成"}, // attain
   2695: {"line":"他用笑容@内心的慌乱","answer":"掩饰"}, // disguise
-  2696: {"line":"这场争吵@一次误会","answer":"源于"}, // stem
+  2696: {"line":"这场争吵@ from 一次误会","answer":"源于"}, // stem
   2697: {"line":"照片拍不出雪山的@","answer":"壮美"}, // majesty
   2698: {"line":"她挺@，一人撑起全店","answer":"能干"}, // efficient
   2699: {"line":"这条金链是@","answer":"仿制品"}, // imitation
   2700: {"line":"他厉声@谁开的门","answer":"问"}, // demand
   2701: {"line":"修老钟是爷爷的@","answer":"专长"}, // specialty
-  2702: {"line":"进了考场就得@考纪","answer":"遵守"}, // adhere
+  2702: {"line":"进了考场就得@ to 考纪","answer":"遵守"}, // adhere
   2703: {"line":"大雪@了飞机起飞","answer":"阻止"}, // preclude
   2704: {"line":"重逢的喜悦在心头@","answer":"涌动"}, // surge
   2705: {"line":"树林里传来@的惨叫","answer":"吓人"}, // dreadful
@@ -2801,7 +2801,7 @@ window.learnPrompts = Object.freeze({
   2799: {"line":"僵持三天后双方终于@了","answer":"妥协"}, // compromise
   2800: {"line":"他分三点@了自己的立场","answer":"阐述"}, // formulate
   2801: {"line":"村口的@清得能看见鱼","answer":"小溪"}, // stream
-  2802: {"line":"他躲在窗后@邻居","answer":"监视"}, // spy
+  2802: {"line":"他躲在窗后@ on 邻居","answer":"监视"}, // spy
   2803: {"line":"两人的育儿观念@","answer":"起了冲突"}, // collide
   2804: {"line":"她是与我相守半生的@","answer":"伴侣"}, // companion
   2805: {"line":"这场@持续了三天","answer":"审判"}, // trial
@@ -2862,7 +2862,7 @@ window.learnPrompts = Object.freeze({
   2860: {"line":"他说能吃十碗饭那是句@","answer":"夸大之词"}, // exaggeration
   2861: {"line":"他把名下@全留给女儿","answer":"财产"}, // wealth
   2862: {"line":"有人把刚出生的婴儿@在路边","answer":"遗弃"}, // abandon
-  2863: {"line":"他气得@砸门","answer":"发疯似的"}, // frantic
+  2863: {"line":"他急得整个人都@了","answer":"发疯似的"}, // frantic
   2864: {"line":"这笔投资让他@了丰厚回报","answer":"获得"}, // reap
   2865: {"line":"咱们从@角度看房租","answer":"经济学的"}, // economical
   2866: {"line":"她救人应得这份@","answer":"赞誉"}, // credit
@@ -2884,7 +2884,7 @@ window.learnPrompts = Object.freeze({
   2882: {"line":"创可贴是家里@用品","answer":"常备的"}, // stock
   2883: {"line":"他把流感@给了我","answer":"传染"}, // transmit
   2884: {"line":"乌云压顶，暴雨@","answer":"就要来了","showOriginal":true}, // threaten
-  2885: {"line":"这道题的难点@读懂图","answer":"在于"}, // reside
+  2885: {"line":"这道题的难点@ in 读懂图","answer":"在于"}, // reside
   2886: {"line":"我没听老爸的@，亏惨了","answer":"忠告"}, // counsel
   2887: {"line":"老人没等到儿子就@了","answer":"断气"}, // expire
   2888: {"line":"大家对插队的@让人意外","answer":"容忍"}, // acceptance
@@ -2911,7 +2911,7 @@ window.learnPrompts = Object.freeze({
   2909: {"line":"别站在屋顶的@","answer":"边缘"}, // verge
   2910: {"line":"他一讲笑话@就活了","answer":"气氛"}, // atmosphere
   2911: {"line":"我犯了错他也不计较，真@","answer":"宽厚"}, // decent
-  2912: {"line":"我还在@这儿的作息","answer":"适应"}, // orient
+  2912: {"line":"我还在@ to 这儿的作息","answer":"适应"}, // orient
   2913: {"line":"那一幕深深@进了我脑子里","answer":"刻"}, // embed
   2914: {"line":"我摇了半天才@他","answer":"唤醒"}, // arouse
   2915: {"line":"州长把死刑@为无期","answer":"减"}, // commute
@@ -2981,7 +2981,7 @@ window.learnPrompts = Object.freeze({
   2979: {"line":"他每天赶羊上山@","answer":"放"}, // graze
   2980: {"line":"楼下@的狗叫吵得我头疼","answer":"没完没了"}, // perpetual
   2981: {"line":"这层油污用热水就能@洗掉","answer":"轻松"}, // readily
-  2982: {"line":"她打热线@乱收费","answer":"投诉"}, // complain
+  2982: {"line":"她打热线@ about 乱收费","answer":"投诉"}, // complain
   2983: {"line":"明天给新总统@","answer":"举行就职典礼"}, // inaugurate
   2984: {"line":"派对一直开到@午夜","answer":"过了"}, // beyond
   2985: {"line":"她努力@心里的怒火","answer":"压住"}, // restrain
@@ -2991,7 +2991,7 @@ window.learnPrompts = Object.freeze({
   2989: {"line":"这家@医院啥科都有","answer":"综合"}, // comprehensive
   2990: {"line":"那段台词太@了","answer":"露骨"}, // explicit
   2991: {"line":"节奏是舞蹈的一大@","answer":"要素"}, // essential
-  2992: {"line":"吵完架他开始@自己的态度","answer":"反省"}, // reflect
+  2992: {"line":"吵完架他开始@ on 自己的态度","answer":"反省"}, // reflect
   2993: {"line":"这两条规定有@","answer":"冲突"}, // collision
   2994: {"line":"去@里查历年人口","answer":"年鉴"}, // annual
   2995: {"line":"这座古城是个@","answer":"揽客胜地","showOriginal":true}, // magnet
@@ -3002,7 +3002,7 @@ window.learnPrompts = Object.freeze({
   3000: {"line":"老师傅正在@那幅壁画","answer":"修复"}, // restore
   3001: {"line":"校方对禁手机的@很坚决","answer":"态度"}, // posture
   3002: {"line":"在正确答案旁打个@","answer":"勾"}, // tick
-  3003: {"line":"这趟车是@成都的","answer":"开往"}, // destined
+  3003: {"line":"这趟车是@ for 成都的","answer":"开往"}, // destined
   3004: {"line":"当飞行员是他从小的@","answer":"志向"}, // aspiration
   3005: {"line":"货轮猛地@避开礁石","answer":"转向"}, // sheer
   3006: {"line":"他用胳膊肘@了我一下","answer":"轻碰"}, // jog
@@ -3012,7 +3012,7 @@ window.learnPrompts = Object.freeze({
   3010: {"line":"午睡后那股@真难得","answer":"神清气爽"}, // refreshment
   3011: {"line":"她转到建筑@学设计了","answer":"系"}, // faculty
   3012: {"line":"咳两声是撤退的@","answer":"暗号"}, // signal
-  3013: {"line":"败军派人来@停战","answer":"请求"}, // sue
+  3013: {"line":"败军派人来@ for 停战","answer":"请求"}, // sue
   3014: {"line":"按@流程得先挂号","answer":"常规"}, // conventional
   3015: {"line":"法官传@上庭","answer":"证人"}, // evidence
   3016: {"line":"他拿退休金在期货市场@","answer":"投机"}, // speculate
@@ -3032,7 +3032,7 @@ window.learnPrompts = Object.freeze({
   3030: {"line":"这种现象在村里仍然@","answer":"存在"}, // obtain
   3031: {"line":"他的笑容@几分得意","answer":"显出"}, // reveal
   3032: {"line":"这片海域靠声呐@水雷","answer":"探测"}, // detection
-  3033: {"line":"省下的电费正好@涨的房租","answer":"抵消"}, // compensate
+  3033: {"line":"省下的电费正好@ for 涨的房租","answer":"抵消"}, // compensate
   3034: {"line":"那@土匪堵住了山路","answer":"伙"}, // band
   3035: {"line":"同一件事俩人得出@结论","answer":"相反的"}, // reverse
   3036: {"line":"洗碗拖地这些@归我","answer":"家务"}, // household
@@ -3060,7 +3060,7 @@ window.learnPrompts = Object.freeze({
   3058: {"line":"这儿搞的是@农业","answer":"精耕细作的"}, // intensive
   3059: {"line":"他赢了一兜玻璃@","answer":"弹子"}, // marble
   3060: {"line":"一天搬完家真是个@","answer":"难活"}, // challenge
-  3061: {"line":"他就是@给弟弟道歉","answer":"不愿"}, // hesitate
+  3061: {"line":"他就是@ to 给弟弟道歉","answer":"不愿"}, // hesitate
   3062: {"line":"晚报@了寻人启事","answer":"刊登"}, // insert
   3063: {"line":"别把小失误@成事故","answer":"夸大"}, // magnify
   3064: {"line":"这表是@连标都印歪了","answer":"假货"}, // fake
@@ -3131,7 +3131,7 @@ window.learnPrompts = Object.freeze({
   3129: {"line":"这模型的@是看不懂图","answer":"局限"}, // limitation
   3130: {"line":"师傅一听就@是皮带松了","answer":"判定"}, // diagnose
   3131: {"line":"他在@干了十年","answer":"飞机制造业"}, // aviation
-  3132: {"line":"那次失误一直@着他","answer":"折磨"}, // prey
+  3132: {"line":"那次失误一直@ on 他","answer":"折磨"}, // prey
   3133: {"line":"她把旧信@在铁盒里","answer":"保存"}, // preserve
   3134: {"line":"他每@周值一次夜班","answer":"隔一"}, // alternate
   3135: {"line":"她把书按高矮@好","answer":"排"}, // arrange
@@ -3159,7 +3159,7 @@ window.learnPrompts = Object.freeze({
   3157: {"line":"谢谢你昨晚的盛情@","answer":"款待"}, // entertainment
   3158: {"line":"他@门是我锁的","answer":"一口咬定"}, // insist
   3159: {"line":"上班时间挺@的","answer":"灵活"}, // elastic
-  3160: {"line":"满墙奖状@他有多拼","answer":"说明"}, // testify
+  3160: {"line":"满墙奖状@ to 他有多拼","answer":"说明"}, // testify
   3161: {"line":"每批牛奶都得@送检","answer":"抽样"}, // sample
   3162: {"line":"屋里太潮会@霉菌滋生","answer":"助长"}, // encourage
   3163: {"line":"我刚读完一篇电影@","answer":"评论"}, // criticism
@@ -3225,7 +3225,7 @@ window.learnPrompts = Object.freeze({
   3223: {"line":"不撒谎是他一辈子的@","answer":"信条"}, // principle
   3224: {"line":"几个州投票组建了@","answer":"联邦"}, // federation
   3225: {"line":"那棵@梨树又开花了","answer":"不结果的"}, // barren
-  3226: {"line":"我们@筹备婚礼了","answer":"着手"}, // embark
+  3226: {"line":"我们@ on 筹备婚礼了","answer":"着手"}, // embark
   3227: {"line":"偏见是她升职的一大@","answer":"阻碍"}, // obstacle
   3228: {"line":"这笔环保@得由工厂交","answer":"税"}, // levy
   3229: {"line":"他那@嗓音让全场安静","answer":"迷人的"}, // magnetic
@@ -3265,7 +3265,7 @@ window.learnPrompts = Object.freeze({
   3263: {"line":"枝头的@还没开","answer":"花蕾"}, // bud
   3264: {"line":"这堂课只讲绘画@","answer":"基础"}, // element
   3265: {"line":"他踩到香蕉@滑倒了","answer":"皮"}, // peel
-  3266: {"line":"这种毒液一滴就能@","answer":"致命"}, // deadly
+  3266: {"line":"这种毒液一滴就很@","answer":"致命"}, // deadly
   3267: {"line":"她很快@住了局面","answer":"控制"}, // command
   3268: {"line":"决赛的@今晚播","answer":"预告"}, // preview
   3269: {"line":"这事改变了我对他的@","answer":"看法"}, // perception
@@ -3331,7 +3331,7 @@ window.learnPrompts = Object.freeze({
   3329: {"line":"把嘴比作刀这@真贴切","answer":"比喻"}, // comparison
   3330: {"line":"@老周见谁都骂","answer":"坏脾气的"}, // sour
   3331: {"line":"车顶行李架是个@","answer":"加装件"}, // addition
-  3332: {"line":"这种说法我可不@","answer":"赞同"}, // subscribe
+  3332: {"line":"我可不@ to 这种说法","answer":"赞同"}, // subscribe
   3333: {"line":"跑完马拉松他@极了","answer":"疲惫"}, // weary
   3334: {"line":"卡车把整车原木@下山","answer":"运"}, // haul
   3335: {"line":"她反复@要不要辞职","answer":"斟酌"}, // contemplate
@@ -3469,7 +3469,7 @@ window.learnPrompts = Object.freeze({
   3467: {"line":"他望着@星空发呆","answer":"浩瀚的"}, // vast
   3468: {"line":"司令刚收到前线的@","answer":"急件"}, // dispatch
   3469: {"line":"双方都接受这套停火@","answer":"方案"}, // formula
-  3470: {"line":"别@这片海的暗流","answer":"轻视"}, // trifle
+  3470: {"line":"别@ with 这片海的暗流","answer":"轻视"}, // trifle
   3471: {"line":"别拿同事的@当谈资","answer":"隐私"}, // privacy
   3472: {"line":"这次师资@花了不少钱","answer":"扩充"}, // expansion
   3473: {"line":"他对康复训练的态度很@","answer":"积极"}, // positive
@@ -3477,7 +3477,7 @@ window.learnPrompts = Object.freeze({
   3475: {"line":"山里一抬头就能看见@","answer":"银河"}, // galaxy
   3476: {"line":"病床边的心率@响了","answer":"监测仪"}, // monitor
   3477: {"line":"法院的@一下来他就哭了","answer":"裁决"}, // decree
-  3478: {"line":"这游戏的乐趣@猜词","answer":"在于"}, // consist
+  3478: {"line":"这游戏的乐趣@ in 猜词","answer":"在于"}, // consist
   3479: {"line":"孩子@我的手不放","answer":"紧握"}, // clasp
   3480: {"line":"选课得给学生一点@","answer":"自主权"}, // independence
   3481: {"line":"她挣脱了包办婚姻的@","answer":"枷锁"}, // yoke
@@ -3485,7 +3485,7 @@ window.learnPrompts = Object.freeze({
   3483: {"line":"他家开面馆，他会拉面也@","answer":"说得通"}, // figure
   3484: {"line":"他一蹬地就@了卡车","answer":"跳上"}, // hop
   3485: {"line":"每次@只用一滴药油","answer":"涂抹"}, // application
-  3486: {"line":"房租@我工资的一半","answer":"占"}, // account
+  3486: {"line":"房租@ for 我工资的一半","answer":"占"}, // account
   3487: {"line":"这家小店加入了商家@","answer":"联盟"}, // alliance
   3488: {"line":"双方约好暗号，@确认身份","answer":"借此"}, // whereby
   3489: {"line":"导播在@上切画面","answer":"控制台"}, // console
@@ -3583,7 +3583,7 @@ window.learnPrompts = Object.freeze({
   3581: {"line":"画远去的铁轨得用@","answer":"透视画法"}, // perspective
   3582: {"line":"兔子一个@就过了水沟","answer":"小跳"}, // hop
   3583: {"line":"演习@新兵应对空袭","answer":"训练"}, // brace
-  3584: {"line":"他的供词与监控录像@","answer":"吻合"}, // consist
+  3584: {"line":"他的供词@ with 监控录像","answer":"吻合"}, // consist
   3585: {"line":"她@了董事长职务","answer":"辞去"}, // resign
   3586: {"line":"碎蜡熔在一起凝成了@","answer":"一团"}, // mass
   3587: {"line":"拿@挖两个球","answer":"冰淇淋勺"}, // scoop
@@ -3649,7 +3649,7 @@ window.learnPrompts = Object.freeze({
   3647: {"line":"她用数据@老板降价","answer":"说服"}, // argue
   3648: {"line":"加点蜂蜜@柠檬的酸味","answer":"调和"}, // temper
   3649: {"line":"挨了这一记@他差点摔倒","answer":"猛推"}, // shove
-  3650: {"line":"这个游戏对孩子挺@","answer":"有吸引力"}, // appeal
+  3650: {"line":"这个游戏很@ to 孩子","answer":"有吸引力"}, // appeal
   3651: {"line":"两排白杨@一条小路","answer":"夹着"}, // flank
   3652: {"line":"车门上多了道@","answer":"划痕"}, // scratch
   3653: {"line":"路面结冰车子@打滑","answer":"因此","showOriginal":true}, // whereby
@@ -3669,11 +3669,11 @@ window.learnPrompts = Object.freeze({
   3667: {"line":"按@，每班配两部电台","answer":"装备定额"}, // complement
   3668: {"line":"爷爷用糯米@了一坛酒","answer":"酿"}, // brew
   3669: {"line":"摩托车的@漏气了","answer":"排气装置"}, // exhaust
-  3670: {"line":"这数列逐渐@于零","answer":"趋近"}, // converge
+  3670: {"line":"这数列逐渐@ to 零","answer":"趋近"}, // converge
   3671: {"line":"议会全票@了那项法案","answer":"通过"}, // adopt
   3672: {"line":"这钉枪用哪种@的钉","answer":"规格"}, // gauge
   3673: {"line":"下一个@是独唱","answer":"声乐节目"}, // vocal
-  3674: {"line":"作弊跟体育精神@","answer":"格格不入"}, // alien
+  3674: {"line":"作弊@ to 体育精神","answer":"格格不入"}, // alien
   3675: {"line":"她总算从他那儿@一句准话","answer":"讨到"}, // extract
   3676: {"line":"报销得按@走","answer":"程序"}, // process
   3677: {"line":"他按@顺序念名单","answer":"倒过来的"}, // reverse
@@ -3682,7 +3682,7 @@ window.learnPrompts = Object.freeze({
   3680: {"line":"他一谈理想就特别@","answer":"认真"}, // intense
   3681: {"line":"手机铃声我一直用@","answer":"默认设置"}, // default
   3682: {"line":"神仙会飞，我只是个@","answer":"凡人"}, // mortal
-  3683: {"line":"这个插头的尺寸@国标","answer":"符合"}, // conform
+  3683: {"line":"这个插头的尺寸@ to 国标","answer":"符合"}, // conform
   3684: {"line":"@兔子肯让人摸","answer":"家养的"}, // domestic
   3685: {"line":"牛奶搁了一宿就@了","answer":"变酸"}, // sour
   3686: {"line":"他用@怒气吓唬孩子","answer":"装出来的"}, // mock
@@ -3701,9 +3701,9 @@ window.learnPrompts = Object.freeze({
   3699: {"line":"明明都迟到，只罚他太@了","answer":"不公平"}, // shabby
   3700: {"line":"侦探顺着@追到码头","answer":"线索"}, // scent
   3701: {"line":"他为了钱@了原则","answer":"抛弃"}, // abandon
-  3702: {"line":"分手后她还@着他","answer":"依恋"}, // cling
+  3702: {"line":"分手后她还@ to 他","answer":"依恋"}, // cling
   3703: {"line":"那座铁桥@整条河","answer":"横跨"}, // span
-  3704: {"line":"她想向学校@奖学金","answer":"申请"}, // apply
+  3704: {"line":"她想向学校@ for 奖学金","answer":"申请"}, // apply
   3705: {"line":"这药是三种成分的@","answer":"混合物"}, // cocktail
   3706: {"line":"警方把画@给失主","answer":"归还"}, // restore
   3707: {"line":"她挑了件颜色@的外套","answer":"素淡"}, // sober
@@ -3871,7 +3871,7 @@ window.learnPrompts = Object.freeze({
   3869: {"line":"把这几本书@寄走","answer":"打包"}, // package
   3870: {"line":"软件把字母顺序@了","answer":"打乱"}, // scramble
   3871: {"line":"汤里有股@的姜味","answer":"淡淡"}, // subtle
-  3872: {"line":"你再@一下怎么摔的","answer":"细说"}, // elaborate
+  3872: {"line":"你再@ on 怎么摔的","answer":"细说"}, // elaborate
   3873: {"line":"迟到一次就@五十块工资","answer":"扣"}, // dock
   3874: {"line":"这孩子真@，一点就通","answer":"机灵"}, // apt
   3875: {"line":"电机的@卡住了","answer":"转轴"}, // shaft
@@ -3914,7 +3914,7 @@ window.learnPrompts = Object.freeze({
   3912: {"line":"偷拍@了她的隐私","answer":"侵犯"}, // violate
   3913: {"line":"他每一次@都很有力","answer":"划桨"}, // stroke
   3914: {"line":"部队@了救人的士兵","answer":"表彰"}, // cite
-  3915: {"line":"他这人@钻牛角尖","answer":"容易"}, // given
+  3915: {"line":"他这人@ to 钻牛角尖","answer":"容易"}, // given
   3916: {"line":"上车后记得@安全带","answer":"扣紧"}, // clasp
   3917: {"line":"她一个利落的@倒进窄车位","answer":"动作","showOriginal":true}, // maneuver
   3918: {"line":"千斤顶把车身@了","answer":"抬高"}, // elevate
@@ -4010,7 +4010,7 @@ window.learnPrompts = Object.freeze({
   4008: {"line":"牙医拔掉了那截@","answer":"残根"}, // stump
   4009: {"line":"屋顶靠两根@撑着","answer":"横梁"}, // beam
   4010: {"line":"他虐打孩子，简直是个@","answer":"恶魔"}, // monster
-  4011: {"line":"没人支持，他仍@自己的信念","answer":"坚持"}, // adhere
+  4011: {"line":"没人支持，他仍@ to 自己的信念","answer":"坚持"}, // adhere
   4012: {"line":"找工作得先投@","answer":"简历"}, // resume
   4013: {"line":"俱乐部正式@他入会","answer":"接纳"}, // initiate
   4014: {"line":"她熟练地@显微镜","answer":"操作"}, // manipulate
