@@ -837,6 +837,19 @@ function loadBookScript(bookId) {
   });
 }
 
+function loadPromptsScript(bookId) {
+  if (bookId === "cet6") return Promise.resolve();
+  window.LEARN_PROMPTS_BY_BOOK = window.LEARN_PROMPTS_BY_BOOK || {};
+  if (window.LEARN_PROMPTS_BY_BOOK[bookId]) return Promise.resolve();
+  return new Promise((resolve) => {
+    const s = document.createElement("script");
+    s.src = `prompts/${bookId}.js?v=20261221`;
+    s.onload = () => resolve();
+    s.onerror = () => resolve(); // fallback gracefully to plain card display
+    document.head.appendChild(s);
+  });
+}
+
 const GROUP_SIZE = 50;
 const CARD_LIMIT_MS = 3000;
 const BASE_STORAGE_KEY = "cet6_atomic_vocab_v1";
@@ -2511,7 +2524,8 @@ function enterLearnQuizStage() {
 }
 
 function learnPrompt(card) {
-  return activeBook === "cet6" ? window.learnPrompts?.[card.id] : null;
+  return window.LEARN_PROMPTS_BY_BOOK?.[activeBook]?.[card.id]
+    || (activeBook === "cet6" ? window.learnPrompts?.[card.id] : null);
 }
 
 function renderMixedLine(container, word, line) {
@@ -3073,7 +3087,7 @@ async function switchBook(bookId, opts = {}) {
   document.getElementById("wordText").textContent = "词库加载中…";
   document.getElementById("phoneticText").textContent = "";
   try {
-    const cards = await loadBookScript(activeBook);
+    const [cards] = await Promise.all([loadBookScript(activeBook), loadPromptsScript(activeBook)]);
     if (activeBook !== bookId) return;
     ALL_CARDS = cards;
     CARD_MAP = {};

@@ -221,9 +221,17 @@ with sync_playwright() as p:
             click("#btnLearnSpace")
             assert text("#meaningZh") == "传家宝（继承物）"
         else:
-            assert page.evaluate("ALL_CARDS.every(c => !learnPrompt(c))")
-            assert not page.is_visible("#meaningHint strong")
-            assert text("#meaningZh") == page.evaluate("ALL_CARDS[0].zh")
+            has_prompts = page.evaluate("Boolean(window.LEARN_PROMPTS_BY_BOOK?.[activeBook])")
+            if has_prompts:
+                assert page.evaluate("ALL_CARDS.every(c => Boolean(learnPrompt(c)?.line))")
+                assert page.evaluate("Boolean(document.querySelector('#meaningHint strong'))")
+                assert not page.is_visible("#meaningZh")
+                click("#btnLearnSpace")
+                assert page.is_visible("#meaningZh")
+            else:
+                assert page.evaluate("ALL_CARDS.every(c => !learnPrompt(c))")
+                assert not page.is_visible("#meaningHint strong")
+                assert text("#meaningZh") == page.evaluate("ALL_CARDS[0].zh")
         click("#recallStart")
         assert page.evaluate("rcBar.max === new Set(ALL_CARDS.map(c=>c.w)).size")
         click("#rcClose")
