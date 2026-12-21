@@ -3021,17 +3021,17 @@ document.addEventListener("keydown", (e) => {
     if (e.code === "Escape") closeSyncModal();
     return;
   }
-  if (e.target.closest("#learnMore summary") && e.key === "Enter") return;
+  if (!document.getElementById("learnMore").hidden && e.target.closest("#learnMore summary") && e.key === "Enter") return;
   if (e.code === "Space") {
     if (e.repeat) { e.preventDefault(); return; }
-    if (document.activeElement && (document.activeElement.tagName === "SELECT" || document.activeElement.tagName === "INPUT" || document.activeElement.tagName === "BUTTON")) {
+    if (document.activeElement && ["SELECT", "INPUT", "BUTTON", "SUMMARY"].includes(document.activeElement.tagName)) {
       document.activeElement.blur();
     }
     e.preventDefault();
     handleSpaceAction();
   } else if (e.code === "Enter" || e.code === "NumpadEnter") {
     if (e.repeat) { e.preventDefault(); return; }
-    if (document.activeElement && (document.activeElement.tagName === "SELECT" || document.activeElement.tagName === "INPUT" || document.activeElement.tagName === "BUTTON")) {
+    if (document.activeElement && ["SELECT", "INPUT", "BUTTON", "SUMMARY"].includes(document.activeElement.tagName)) {
       document.activeElement.blur();
     }
     e.preventDefault();
